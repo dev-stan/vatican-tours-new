@@ -19,6 +19,8 @@ Rails.application.routes.draw do
 
   # The travel newsletter: /newsletter and /newsletter/<slug>.
   resources :newsletter_articles, path: "newsletter", only: %i[index show], param: :slug
+  # The current email newsletter edition, as sent through Elastic Email, for previewing in a browser.
+  get "newsletter-preview" => "newsletter_previews#show", as: :newsletter_preview
   # Travel tips guides (header) and the blog (footer), whose posts each support a guide.
   resources :travel_tips, path: "travel-tips", only: %i[index show], param: :slug
   resources :blog_posts, path: "blog", only: %i[index show], param: :slug
