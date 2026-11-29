@@ -1,6 +1,6 @@
 <%# locals: (advice:, photo: "guides/guide.webp", region: "All Regions") -%>
 <%# Floating "Guide's advice" pill pinned to the bottom-right corner that opens a modal of local tips. %>
-<%# `advice` maps each region to { title:, tips: [] }; on the home page the tour-filter controller shows the selected region's title and tips. `region` picks the one shown first, falling back to "All Regions". %>
+<%# `advice` maps each region to { title:, tips: [] } or { title:, subtitle:, article: "partial/path" } for a longer, scrolling write-up; on the home page the tour-filter controller shows the selected region's title and tips. `region` picks the one shown first, falling back to "All Regions". %>
 <% region = "All Regions" unless advice.key?(region) %>
 <div data-controller="guide-advice">
   <button type="button" data-action="guide-advice#open" aria-haspopup="dialog"
@@ -20,8 +20,8 @@
 
   <dialog data-guide-advice-target="dialog" data-action="click->guide-advice#closeOnBackdrop" aria-labelledby="guide-advice-heading"
           class="m-auto w-[min(440px,calc(100%-32px))] rounded-[14px] bg-cream p-0 text-ink shadow-[0_12px_40px_rgba(0,0,0,.18)] backdrop:bg-[rgba(20,30,40,.35)] backdrop:backdrop-blur-[2px] md:mr-6 md:mb-24">
-    <div class="px-6 pt-5 pb-6">
-      <div class="flex items-center gap-3.5">
+    <div class="flex max-h-[calc(100dvh-32px)] flex-col md:max-h-[calc(100dvh-120px)]">
+      <div class="flex shrink-0 items-center gap-3.5 px-6 pt-5 pb-1">
         <%= image_tag photo, alt: "", class: "size-12 shrink-0 rounded-full object-cover ring-1 ring-line ring-offset-2 ring-offset-cream" %>
         <p id="guide-advice-heading" class="text-[10px] tracking-[1.5px] text-muted uppercase">Guide’s advice</p>
         <button type="button" data-action="guide-advice#close" aria-label="Close"
@@ -30,19 +30,30 @@
         </button>
       </div>
 
-      <% advice.each do |panel_region, entry| %>
-        <section data-tour-filter-target="advicePanel" data-region="<%= panel_region %>" <%= "hidden" unless panel_region == region %>>
-          <h2 class="mt-4 font-serif text-[26px] leading-[1.1] font-medium"><%= entry[:title] %></h2>
-          <ol class="mt-4 space-y-3.5 border-t border-line pt-4">
-            <% entry[:tips].each_with_index do |tip, i| %>
-              <li class="flex gap-3.5 text-[14px] leading-[1.45]">
-                <span class="mt-px w-4 shrink-0 font-serif text-[15px] text-muted-serif italic"><%= i + 1 %></span>
-                <span class="text-pretty"><%= tip %></span>
-              </li>
+      <div class="overflow-y-auto overscroll-contain px-6 pb-6">
+        <% advice.each do |panel_region, entry| %>
+          <section data-tour-filter-target="advicePanel" data-region="<%= panel_region %>" <%= "hidden" unless panel_region == region %>>
+            <h2 class="mt-3 font-serif text-[26px] leading-[1.1] font-medium"><%= entry[:title] %></h2>
+            <% if entry[:subtitle] %>
+              <p class="mt-1.5 font-serif text-[16px] text-muted-serif italic"><%= entry[:subtitle] %></p>
             <% end %>
-          </ol>
-        </section>
-      <% end %>
+            <div class="mt-4 border-t border-line pt-4">
+              <% if entry[:article] %>
+                <%= render entry[:article] %>
+              <% else %>
+                <ol class="space-y-3.5">
+                  <% entry[:tips].each_with_index do |tip, i| %>
+                    <li class="flex gap-3.5 text-[14px] leading-[1.45]">
+                      <span class="mt-px w-4 shrink-0 font-serif text-[15px] text-muted-serif italic"><%= i + 1 %></span>
+                      <span class="text-pretty"><%= tip %></span>
+                    </li>
+                  <% end %>
+                </ol>
+              <% end %>
+            </div>
+          </section>
+        <% end %>
+      </div>
     </div>
   </dialog>
 </div>

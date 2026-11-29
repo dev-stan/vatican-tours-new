@@ -145,7 +145,8 @@ class PagesController < ApplicationController
     ]
   }.freeze
 
-  # The floating guide's advice pill and its modal, per region: a short teaser title and a few local tips.
+  # The floating guide's advice pill and its modal, per region: a short teaser title and either a few local tips
+  # or, with `article:`, a partial holding a longer write-up (and an optional `subtitle:` shown under the title).
   GUIDE_ADVICE = {
     "All Regions" => {
       title: "Where to start in Italy",
@@ -156,12 +157,9 @@ class PagesController < ApplicationController
       ]
     },
     "Vatican City" => {
-      title: "Beat the Sistine crowds",
-      tips: [
-        "Take the first entry of the day and head straight for the Sistine Chapel, then work backwards through the galleries.",
-        "Cover shoulders and knees, or you’ll be turned away at St. Peter’s, and the dress code is enforced in summer too.",
-        "Wednesday mornings the Basilica is busy with the papal audience; the Museums are usually quieter then."
-      ]
+      title: "Visiting the Vatican",
+      subtitle: "So many choices, so little time!",
+      article: "shared/guide_advice/vatican_city"
     },
     "Rome" => {
       title: "Rome before 9 a.m.",
