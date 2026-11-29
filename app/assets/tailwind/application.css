@@ -48,6 +48,13 @@
   & figure.attachment img { @apply block h-auto w-full rounded-[16px]; }
   & .attachment__caption { @apply mt-3 block text-center text-sm text-muted; }
   & .attachment__name, & .attachment__size { @apply hidden; }
+
+  /* Several images dropped into the editor at once: a grid of square photos without captions (2 across, 3 when there are 3) */
+  & .attachment-gallery { @apply my-10 grid grid-cols-2 gap-3 md:gap-4; }
+  & .attachment-gallery--3 { @apply md:grid-cols-3; }
+  & .attachment-gallery figure.attachment { @apply my-0; }
+  & .attachment-gallery figure.attachment img { @apply aspect-square rounded-[12px] object-cover; }
+  & .attachment-gallery .attachment__caption { @apply hidden; }
 }
 
 .no-scrollbar {
