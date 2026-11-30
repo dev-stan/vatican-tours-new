@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_110000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -158,6 +158,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
     t.index ["tour_id"], name: "index_promoted_tours_on_tour_id"
   end
 
+  create_table "route_stops", force: :cascade do |t|
+    t.integer "tour_id", null: false
+    t.string "title", null: false
+    t.text "body"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tour_id", "position"], name: "index_route_stops_on_tour_id_and_position"
+  end
+
   create_table "ticket_types", force: :cascade do |t|
     t.integer "tour_id", null: false
     t.string "kind", null: false
@@ -185,6 +195,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["tour_id", "position"], name: "index_tour_facts_on_tour_id_and_position"
+  end
+
+  create_table "tour_faqs", force: :cascade do |t|
+    t.integer "tour_id", null: false
+    t.string "question", null: false
+    t.text "answer"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tour_id", "position"], name: "index_tour_faqs_on_tour_id_and_position"
   end
 
   create_table "tours", force: :cascade do |t|
@@ -232,6 +252,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
     t.check_constraint "status IN ('draft', 'published')", name: "travel_tips_status_valid"
   end
 
+  create_table "useful_links", force: :cascade do |t|
+    t.integer "tour_id", null: false
+    t.string "label", null: false
+    t.string "url", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tour_id", "position"], name: "index_useful_links_on_tour_id_and_position"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "blog_posts", "travel_tips", on_delete: :nullify
@@ -242,6 +272,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
   add_foreign_key "inclusions", "tours"
   add_foreign_key "newsletter_articles", "tours", on_delete: :nullify
   add_foreign_key "promoted_tours", "tours", on_delete: :cascade
+  add_foreign_key "route_stops", "tours"
   add_foreign_key "ticket_types", "tours"
   add_foreign_key "tour_facts", "tours"
+  add_foreign_key "tour_faqs", "tours"
+  add_foreign_key "useful_links", "tours"
 end

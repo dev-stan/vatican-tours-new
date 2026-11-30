@@ -44,6 +44,39 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     assert_select "dt", "Bring ID"
   end
 
+  test "tour page shows the route, answered FAQs and useful links" do
+    tour = tours(:ancient_rome)
+    tour.route_stops.create!(title: "Behind the walls", body: "Gravel paths and umbrella pines.", position: 0)
+    tour.route_stops.create!(title: "The dome from the garden", position: 1)
+    tour.tour_faqs.create!(question: "Is this tour private?", answer: "Yes.\n\nOnly your group.", position: 0)
+    tour.tour_faqs.create!(question: "How much does it cost?", position: 1)
+    tour.useful_links.create!(label: "Villa Lante", url: "/tours/villa-lante", position: 0)
+    tour.useful_links.create!(label: "Vatican site", url: "https://www.vatican.va", position: 1)
+
+    get tour_path(tour)
+
+    assert_select "#route-heading ~ ol li", 2
+    assert_select "#route-heading ~ ol h3", /Behind the walls/
+    assert_select "#route-heading ~ ol p", "Gravel paths and umbrella pines."
+    assert_select "details summary", 1
+    assert_select "details summary", /Is this tour private\?/
+    assert_select "details p", 2
+    assert_select "a[href='/tours/villa-lante']:not([target])", /Villa Lante/
+    assert_select "a[href='https://www.vatican.va'][target=_blank]", /Vatican site/
+  end
+
+  test "tour page leaves out the route, FAQ and links sections when they are empty" do
+    tour = tours(:ancient_rome)
+    tour.tour_faqs.create!(question: "Unanswered?")
+
+    get tour_path(tour)
+
+    assert_response :success
+    assert_select "#route-heading", 0
+    assert_select "#faq-heading", 0
+    assert_select "#links-heading", 0
+  end
+
   test "private-only tours sell private tours priced by party size, without the group option" do
     tour = tours(:food_tour)
     tour.ticket_types.delete_all

@@ -125,6 +125,41 @@
       </section>
     <% end %>
 
+    <%# About this tour %>
+    <% if details.any? %>
+      <section class="mt-14 lg:mt-16" aria-labelledby="details-heading">
+        <h2 id="details-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">About This Tour</h2>
+        <div class="mt-8 space-y-6 text-base leading-[1.65]">
+          <% details.each do |paragraph| %>
+            <p><%= paragraph %></p>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <%# What you'll see on the route: numbered stops on a line %>
+    <% if @tour.route_stops.any? %>
+      <section class="mt-14 lg:mt-16" aria-labelledby="route-heading">
+        <h2 id="route-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">What You’ll See on the Route</h2>
+        <ol class="mt-10">
+          <% @tour.route_stops.each.with_index(1) do |stop, number| %>
+            <li class="relative flex gap-5 pb-10 last:pb-0">
+              <% unless number == @tour.route_stops.size %>
+                <span class="absolute top-9 bottom-1 left-[15px] w-px bg-line" aria-hidden="true"></span>
+              <% end %>
+              <span class="flex size-[31px] shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-white" aria-hidden="true"><%= number %></span>
+              <div class="pt-1">
+                <h3 class="text-[17px] font-semibold"><span class="sr-only">Stop <%= number %>: </span><%= stop.title %></h3>
+                <% if stop.body.present? %>
+                  <p class="mt-2 text-base leading-[1.6] text-muted"><%= stop.body %></p>
+                <% end %>
+              </div>
+            </li>
+          <% end %>
+        </ol>
+      </section>
+    <% end %>
+
     <%# What we think, and what travellers told us %>
     <% if @tour.what_we_think.present? || @tour.what_customers_think.present? %>
       <section class="relative mt-16 overflow-hidden rounded-[24px] bg-region-soft px-6 pt-8 pb-6 sm:px-9 sm:pt-10 sm:pb-8" aria-label="Our take on this tour">
@@ -168,18 +203,6 @@
       </section>
     <% end %>
 
-    <%# Details %>
-    <% if details.any? %>
-      <section class="mt-20" aria-labelledby="details-heading">
-        <h2 id="details-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">The Finer Details</h2>
-        <div class="mt-8 space-y-6 text-base leading-[1.65]">
-          <% details.each do |paragraph| %>
-            <p><%= paragraph %></p>
-          <% end %>
-        </div>
-      </section>
-    <% end %>
-
     <%# Included %>
     <% if @tour.inclusions.any? %>
       <section class="mt-20" aria-labelledby="included-heading">
@@ -188,7 +211,7 @@
           <ul class="space-y-4">
             <% included.each do |item| %>
               <li class="flex gap-4">
-                <svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
+                <svg class="mt-1 shrink-0 text-forest" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
                 <span><span class="sr-only">Included: </span><%= item.label %></span>
               </li>
             <% end %>
@@ -196,7 +219,7 @@
           <ul class="space-y-4 text-muted">
             <% excluded.each do |item| %>
               <li class="flex gap-4">
-                <svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+                <svg class="mt-1 shrink-0 text-red-600" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
                 <span><span class="sr-only">Not included: </span><%= item.label %></span>
               </li>
             <% end %>
@@ -217,6 +240,47 @@
             </div>
           <% end %>
         </dl>
+      </section>
+    <% end %>
+
+    <%# FAQ: only questions with an answer %>
+    <% faqs = @tour.tour_faqs.select { |faq| faq.answer.present? } %>
+    <% if faqs.any? %>
+      <section class="mt-20" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">Frequently Asked Questions</h2>
+        <div>
+          <% faqs.each do |faq| %>
+            <details class="group border-b border-line">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-semibold [&::-webkit-details-marker]:hidden">
+                <%= faq.question %>
+                <svg class="shrink-0 transition-transform duration-200 group-open:rotate-45" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>
+              </summary>
+              <div class="space-y-4 pb-6 text-base leading-[1.6]">
+                <% faq.answer.split(/\n\s*\n/).each do |paragraph| %>
+                  <p class="whitespace-pre-line"><%= paragraph.strip %></p>
+                <% end %>
+              </div>
+            </details>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <%# Useful links %>
+    <% if @tour.useful_links.any? %>
+      <section class="mt-20" aria-labelledby="links-heading">
+        <h2 id="links-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">Useful Links</h2>
+        <ul class="max-w-[440px]">
+          <% @tour.useful_links.each do |link| %>
+            <li class="border-b border-line">
+              <%= link_to link.url, class: "group flex items-center justify-between gap-6 py-4 text-base hover:text-region",
+                    **(link.external? ? { target: "_blank", rel: "noopener" } : {}) do %>
+                <%= link.label %>
+                <svg class="shrink-0 transition-transform duration-200 group-hover:translate-x-1" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
       </section>
     <% end %>
   </div>

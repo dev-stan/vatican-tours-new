@@ -2,7 +2,7 @@ class ToursController < ApplicationController
   MORE_TOURS = 3
 
   def show
-    @tour = Tour.published.with_attached_photos.includes(:highlights, :inclusions, :tour_facts, :ticket_types)
+    @tour = Tour.published.with_attached_photos.includes(:highlights, :route_stops, :inclusions, :tour_facts, :tour_faqs, :useful_links, :ticket_types)
                 .find_by!(slug: params[:slug])
     ticket_types = @tour.ticket_types.to_a
     # The booking card sells group tickets priced from an adult ticket, a private option, or both.

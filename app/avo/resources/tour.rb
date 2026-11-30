@@ -31,7 +31,7 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :what_customers_think, as: :textarea, hide_on: :index, help: "A traveller quote for the same card. Leave out the quotation marks."
     field :customer_name, as: :text, hide_on: :index, help: "Who said it, e.g. Betty & Peter."
     field :customer_origin, as: :text, hide_on: :index, help: "Where they are from, e.g. London, UK."
-    field :finer_details, as: :textarea, hide_on: :index, help: "Shown under \"The Finer Details\". Leave a blank line between paragraphs."
+    field :finer_details, as: :textarea, hide_on: :index, help: "Shown under \"About This Tour\". Leave a blank line between paragraphs."
     field :meeting_point, as: :text, hide_on: :index
     field :languages, as: :select, multiple: true, hide_on: :index,
           options: ToursHelper::LANGUAGE_NAMES.invert.slice(*ToursHelper::LANGUAGE_NAMES.values_at(*::Tour::LANGUAGES))
@@ -45,7 +45,10 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :departures, as: :has_many
     field :highlights, as: :has_many
     field :inclusions, as: :has_many
+    field :route_stops, as: :has_many, name: "What you’ll see on the route"
     field :tour_facts, as: :has_many, name: "Good to know"
+    field :tour_faqs, as: :has_many, name: "FAQ"
+    field :useful_links, as: :has_many
     field :bookings, as: :has_many
   end
 end

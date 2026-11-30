@@ -15,6 +15,9 @@ class Tour < ApplicationRecord
   has_many :highlights, -> { order(:position) }, dependent: :destroy
   has_many :inclusions, -> { order(:position) }, dependent: :destroy
   has_many :tour_facts, -> { order(:position) }, dependent: :destroy
+  has_many :route_stops, -> { order(:position) }, dependent: :destroy
+  has_many :tour_faqs, -> { order(:position) }, dependent: :destroy
+  has_many :useful_links, -> { order(:position) }, dependent: :destroy
   has_many :ticket_types, -> { order(:position) }, dependent: :destroy
   has_many :departures, dependent: :restrict_with_error
   has_many :bookings, dependent: :restrict_with_error

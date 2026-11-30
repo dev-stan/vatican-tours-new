@@ -1,4 +1,4 @@
-<%# locals: (variant: :floating, accent: nil) -%>
+<%# locals: (variant: :floating, accent: nil, logo: "VATICAN TOURS INC") -%>
 <%# Two variants:
     :floating (default) — transparent; nav links sit on a cream card. The logo inherits the surrounding
                           text color, so it reads white inside a hero photo and ink on the cream page.
@@ -18,7 +18,7 @@
                style: ("--region: #{accent}" if band && accent) do %>
   <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 mx-auto w-full max-w-[1180px] px-6">
     <%= link_to root_path, class: "flex items-center gap-3" do %>
-      <span class="text-[15px] font-medium tracking-[3px]">VATICAN TOURS INC</span>
+      <span class="text-[15px] font-medium tracking-[3px]"><%= logo %></span>
     <% end %>
 
     <%# Same padding in both variants so the links never shift between pages; only :floating paints the card. %>

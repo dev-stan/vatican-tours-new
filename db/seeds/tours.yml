@@ -2040,11 +2040,24 @@
     Your guide leads you past the Fountain of the Eagle, the Lourdes Grotto, and the Casina of Pius IV, a Renaissance summer house hidden in the trees, with views of the dome from angles you won’t find on any postcard.
 
     The tour ends back inside the Vatican Museums, and your skip-the-line ticket lets you stay and explore the galleries and the Sistine Chapel on your own for the rest of the day.
-  highlights:
-    Behind the walls: Fifty acres of papal gardens, with a guide of your own.
-    The Casina of Pius IV: A Renaissance summer house hidden in the woods.
-    The dome from the garden: Views of Michelangelo’s dome that few visitors see.
-    The Museums afterwards: Your ticket covers the Vatican Museums and Sistine Chapel for the rest of the day.
+  route:
+    Behind the walls: "The gardens sit inside the Leonine Walls, built in the 9th century after Saracen raiders sacked the old St Peter’s. Your guide explains how a defensive enclosure turned into a papal retreat. It’s quiet here: no crowds, no queues, just gravel paths, cypress and umbrella pines."
+    Fountains and grottoes: "The Fountain of the Eagle, built for Pope Paul V in the early 1600s, celebrates the aqueduct that brought fresh water to this hill. The Lourdes Grotto, added in 1902, is a full-size replica of the French shrine and still a place of prayer."
+    The Casina of Pius IV: "A Renaissance summer house designed by Pirro Ligorio, decorated with stucco reliefs, mosaics and a courtyard fountain. It now houses the Pontifical Academy of Sciences, so the interior is closed, but you see the façade up close."
+    The dome from the garden: "From the upper paths, Michelangelo’s dome rises above the trees with no square or crowds in front of it. The best photo stop of the tour."
+    The Museums afterwards: "The tour ends near the Vatican Museums. You continue inside on your own, with no time limit, to the Raphael Rooms, the galleries and the Sistine Chapel."
+  faqs:
+    Can I visit the Vatican Gardens without a tour?: "No. The Vatican Gardens are private property of the Holy See, so you can’t wander in on your own. Every visit is guided: either a group visit booked through the Vatican Museums, often by open-top electric bus with an audio guide, or a private walking visit like this one, with a dedicated guide and a permit the Vatican issues for each booking."
+    Is this tour private?: "Yes. Only your group and your guide take part, up to 6 guests. You walk at your own pace, stop where you like and ask questions along the way."
+    How long does the tour last?: "About 2 hours in the gardens with your guide. Afterwards you continue into the Vatican Museums on your own, with no time limit."
+    Do we see the Sistine Chapel?: "Yes. Your skip-the-line Vatican Museums ticket includes the Sistine Chapel. You visit it on your own after the garden walk, together with the Raphael Rooms and the galleries. The guide doesn’t come inside the Museums."
+    Is the tour suitable for children or older visitors?: "Yes, for anyone comfortable walking about 2 km outdoors, partly on slopes and gravel paths, at a gentle pace with stops. Children are welcome. If anyone in your group has limited mobility, contact us before booking and we’ll tell you whether the route suits them."
+    How much does it cost?: "The price is per group, not per person: €400 for 1 or 2 guests, rising to €480 for a group of 6. It includes the private guide, the Vatican Gardens permit, headsets and your Vatican Museums and Sistine Chapel ticket."
+    What languages are available?: "English, Spanish, Italian and German. Choose your language when you book."
+  links:
+    Papal Gardens in Castel Gandolfo: /newsletter/gardens-fit-for-popes-and-cardinals
+    Gardens of Tivoli: /tours/tivoli-and-hadrians-villa
+    Villa Lante: /tours/rome-countryside-palaces-and-gardens
   included:
     - Vatican Gardens access
     - Skip-the-line Vatican Museums and Sistine Chapel ticket

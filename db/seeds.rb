@@ -53,7 +53,20 @@ YAML.load_file(Rails.root.join("db/seeds/tours.yml")).each do |data|
 
   # Content blocks are replaced wholesale so re-running the seeds never duplicates them.
   tour.highlights.delete_all
-  data["highlights"].each_with_index { |(title, body), position| tour.highlights.create!(title:, body:, position:) }
+  data.fetch("highlights", {}).each_with_index { |(title, body), position| tour.highlights.create!(title:, body:, position:) }
+
+  tour.route_stops.delete_all
+  data.fetch("route", {}).each_with_index { |(title, body), position| tour.route_stops.create!(title:, body:, position:) }
+
+  # FAQ answers filled in the admin survive a re-seed while the question is unchanged.
+  answers = tour.tour_faqs.pluck(:question, :answer).to_h
+  tour.tour_faqs.delete_all
+  data.fetch("faqs", {}).each_with_index do |(question, answer), position|
+    tour.tour_faqs.create!(question:, answer: answer.presence || answers[question], position:)
+  end
+
+  tour.useful_links.delete_all
+  data.fetch("links", {}).each_with_index { |(label, url), position| tour.useful_links.create!(label:, url:, position:) }
 
   tour.inclusions.delete_all
   inclusions = data["included"].map { |label| [ label, true ] } + data["excluded"].map { |label| [ label, false ] }

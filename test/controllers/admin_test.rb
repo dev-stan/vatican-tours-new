@@ -24,6 +24,9 @@ class AdminTest < ActionDispatch::IntegrationTest
     records << tours(:ancient_rome).highlights.create!(title: "Palatine Hill")
     records << tours(:ancient_rome).inclusions.create!(label: "Licensed guide")
     records << tours(:ancient_rome).tour_facts.create!(label: "Bring ID", body: "Checked at the gate.")
+    records << tours(:ancient_rome).route_stops.create!(title: "Behind the walls")
+    records << tours(:ancient_rome).tour_faqs.create!(question: "Is this tour private?")
+    records << tours(:ancient_rome).useful_links.create!(label: "Villa Lante", url: "/tours/villa-lante")
 
     records.each do |record|
       base = "/admin/resources/#{record.model_name.route_key}"

@@ -38,9 +38,12 @@
            data-tour-filter-target="hero">
     <div class="pointer-events-none absolute inset-0 bg-[rgba(20,30,40,.32)]"></div>
 
-    <%= render "shared/header" %>
+    <%= render "shared/header", logo: "A VATICAN TOURS INC COMPANY" %>
 
     <div class="relative my-auto flex flex-col items-center px-6 pb-10 text-center md:px-16">
+      <p class="text-[clamp(22px,2.6vw,32px)] font-medium tracking-[6px]">VATICAN TOURS</p>
+      <p class="mt-2 text-[clamp(13px,1.3vw,17px)] tracking-[6px] text-white/90">AND BEYOND</p>
+      <span class="mt-5 mb-4 block h-px w-28 bg-white/60" aria-hidden="true"></span>
       <h1 class="mt-3.5 font-serif text-[clamp(48px,7.5vw,96px)] leading-none font-medium tracking-[-1px]"><span data-tour-filter-target="place"><%= @hero_places[@region] || @region %></span>, Seen Up Close</h1>
       <p class="mt-3 max-w-[760px] text-base" data-tour-filter-target="subtitle"><%= @hero_subtitles[@region] || "Expert-led tours in #{@region}" %></p>
     </div>
