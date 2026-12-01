@@ -1,0 +1,179 @@
+# Venice. Transfers skip the generated "Is this tour private?" question (no_private_question), since they sell
+# group and private tickets but aren't group tours.
+
+- slugs: [essential-venice]
+  route:
+    Under the Clock Tower: Meet your guide in Piazza San Marco, the square Napoleon called the finest drawing room in Europe.
+    St. Mark’s Basilica and the Campanile: The golden mosaics of the façade and the story of the saint the Venetians stole from Alexandria.
+    The Doge’s Palace: The pink-and-white seat of the Venetian Republic, seen from the square and the waterfront.
+    The Bridge of Sighs: The covered bridge between the palace and the prisons, and the view the prisoners had.
+    The Mercerie: The old shopping street, winding through the lanes from San Marco to the Rialto.
+    The Rialto Bridge: The Grand Canal from its most famous bridge, above the market that has traded since the 1100s.
+  faqs:
+    How long does the tour last?: About 2 hours, ending at the Rialto Bridge.
+    Do we go inside St. Mark’s Basilica or the Doge’s Palace?: No. The tour shows you both from outside and explains them. Entry isn’t included; for the Basilica, look at our Venice in Depth tour.
+    What about acqua alta?: In autumn and winter, high tides can flood the square. The tour still runs, and we provide boot covers if needed.
+    How much walking is there?: About 2 km, with several bridges and steps.
+    Is the tour suitable for children?: Yes. It’s short, and the pigeons, gondolas and bridges keep children busy. Strollers are hard work over the bridges; a baby carrier is easier.
+
+- slugs: [hidden-venice]
+  route:
+    Campo Santa Maria Formosa: Meet by the church steps, in one of the city’s liveliest neighbourhood squares.
+    Castello: The lanes where Venetians still live and work, away from the crowds of San Marco.
+    Marco Polo’s courtyard: The hidden Corte Seconda del Milion, where the traveller grew up.
+    The gondola bookshop: The bookshop that keeps its books in a gondola and a bathtub, safe from the tides.
+    A bacaro stop: A cicchetto and an ombra, the small glass of wine Venetians drink standing at the bar.
+    The Jewish Ghetto: In Cannaregio, the world’s first ghetto and its five historic synagogues.
+  faqs:
+    How long does the tour last?: About 2 hours, ending in the Ghetto.
+    Is food included?: Yes, a cicchetto and a glass of wine. Children get a soft drink instead.
+    Do we go inside a synagogue?: Synagogue entry isn’t included. The Jewish Museum runs guided visits; your guide can tell you how to join one.
+    How much walking is there?: About 3 km with many bridges. Comfortable shoes recommended.
+    Is the tour suitable for children?: Yes. The bookshop and the hidden corners are a favourite.
+
+- slugs: [venice-in-depth-grand-canal]
+  route:
+    Piazza San Marco: Meet under the Clock Tower and hear how a republic of merchants built an empire on a lagoon.
+    Through the old city: A walk through the lanes and over the bridges around San Marco.
+    St. Mark’s Basilica: Skip-the-line entry and the thousand-year-old golden mosaics.
+    Aboard the water taxi: A polished wooden water taxi, just for your group.
+    The Grand Canal: Four kilometres of palaces, past the Ca’ d’Oro, the Rialto and the houses where Byron and Wagner lived.
+    To the station and back: Up to Santa Lucia station and back down the canal.
+  faqs:
+    How long does the tour last?: About 4 hours, half on foot and half on the water.
+    What should we wear?: Shoulders and knees must be covered in St. Mark’s Basilica. Large bags and backpacks aren’t allowed inside.
+    Is the Doge’s Palace included?: No. Entry to the Doge’s Palace isn’t included.
+    How many people fit in the water taxi?: Up to 10. Boarding is by a short step from the dock.
+    Is the tour suitable for children?: Yes. The boat ride is the highlight for children.
+    Is it wheelchair accessible?: Not easily. Bridges have steps, and boarding the water taxi needs a step down. Contact us before booking.
+
+- slugs: [murano-and-burano-water-taxi]
+  route:
+    Fondamenta Nove: Meet at the water taxi stand in Cannaregio and set off across the northern lagoon.
+    A Murano glass furnace: Watch a master glassmaker shape molten glass in front of you, where Venice moved its furnaces in 1291 for fear of fire.
+    The canal of workshops: Stroll Murano’s canal lined with glass studios.
+    Burano’s colours: Every house painted a different colour, along the brightest streets in Italy.
+    Lace and bussolai: The lacemakers who still work by hand, and Burano’s butter biscuits, before the water taxi back.
+  faqs:
+    How long does the tour last?: About 4 hours, including the boat crossings.
+    Will we be pushed to buy glass?: No. The furnace visit is a demonstration, not a sales pitch.
+    Is lunch included?: No. Burano has good seafood trattorias, and your guide will suggest one.
+    How many people fit in the water taxi?: Up to 10. Boarding is by a short step from the dock.
+    Is the tour suitable for children?: Yes. Watching glass blown and racing between coloured houses is a children’s favourite.
+    Is the Lace Museum included?: No, it has its own ticket.
+
+- slugs: [marco-polo-airport-hotel-transfer]
+  no_private_question: true
+  route:
+    Met in arrivals: Your driver waits in the arrivals hall at Marco Polo airport with a name sign.
+    The walk to the dock: Five minutes along a covered walkway to the airport’s water taxi dock, with help for your bags.
+    Across the lagoon: Thirty minutes by private water taxi across the open lagoon, with Venice rising ahead.
+    Into the canals: The first sight of the city as the boat swings into the canals.
+    Your landing: You step off at the landing nearest your hotel.
+  faqs:
+    Where do we meet the driver?: In the arrivals hall, by the water taxi desk. Your driver holds a sign with your name.
+    What if our flight is late?: We track your flight. If it’s late, your driver waits at no extra cost. Send us your flight number when you book.
+    Does the boat take us to the hotel door?: To the landing nearest your hotel. Some hotels have their own water door; many are a short walk from the landing. A porter isn’t included, but we can arrange one.
+    How much luggage can we bring?: One large suitcase and one carry-on per guest. Let us know if you’re bringing more.
+    How long does it take?: About 30 minutes on the water, plus the five-minute walk to the dock.
+    Is it suitable for children?: Yes. Tell us about strollers and car seats when you book.
+
+- slugs: [santa-lucia-arrival-transfer]
+  no_private_question: true
+  route:
+    On the platform: Your assistant meets you at the end of your train’s platform with a name sign.
+    Help with your bags: Your assistant helps with your luggage, so there’s no dragging suitcases over bridges.
+    The station dock: A short walk to the water taxi waiting at the dock in front of Santa Lucia.
+    Down the Grand Canal: The best possible arrival in Venice, down the Grand Canal by private boat.
+    To the front desk: Your assistant sees you and your luggage all the way to your hotel’s front desk.
+  faqs:
+    Where do we meet the assistant?: At the end of your train’s platform at Venezia Santa Lucia. Send us your train number when you book.
+    What if our train is late?: We track your train. If it’s late, your assistant waits at no extra cost.
+    How much luggage can we bring?: One large suitcase and one carry-on per guest. Let us know if you’re bringing more.
+    How long does it take?: Usually 20 to 40 minutes, depending on where your hotel is.
+    Is it suitable for travellers with limited mobility?: Yes; that’s what the assistant is for. Tell us when you book so we plan the easiest route to your hotel.
+
+- slugs: [venice-lagoon-and-winery]
+  route:
+    Fondamenta Nove: Meet at the water taxi stand in Cannaregio and cross the lagoon by private water taxi.
+    Burano: The painted houses and lacemakers of the lagoon’s brightest island.
+    Over to Mazzorbo: A wooden bridge to the next island and a walled vineyard replanted with Dorona, the golden grape of the old Republic.
+    A lagoon wine tasting: After a tour of the vines, lagoon wines with cicchetti.
+    The northern lagoon: The long way back to Venice, past salt marshes and abandoned islands.
+  faqs:
+    How long does the tour last?: About 6 hours, including the boat crossings.
+    Is lunch included?: No, but the tasting comes with cicchetti. Your guide can book a lunch table on Burano.
+    Can children come?: Yes. Guests must be 18 or over to drink; children get juice.
+    What should we bring?: A layer; it can be breezy on the open lagoon, even in summer. Comfortable shoes for the vineyard.
+    Can we buy the wine?: Lagoon wines are made in tiny quantities. Ask at the tasting; some bottles are usually available.
+
+- slugs: [venice-lagoon-murano-burano-torcello]
+  route:
+    Fondamenta Nove: Meet at the water taxi stand in Cannaregio for a full day on the northern lagoon.
+    Murano glass: A master glassmaker at work in a furnace.
+    Burano: Painted houses, lace, and a lunch of lagoon seafood.
+    The salt marshes: The wild, quiet lagoon most visitors never see.
+    Torcello Cathedral: Santa Maria Assunta, older than St. Mark’s, with Byzantine mosaics and a vast golden Last Judgment.
+  faqs:
+    How long does the tour last?: About 6 hours, including lunch on Burano.
+    Is lunch included?: No. Your guide will book a seafood trattoria on Burano.
+    Is Torcello Cathedral included?: Yes, entry is included.
+    How many people fit in the water taxi?: Up to 10. Boarding is by a short step from the dock.
+    What should we bring?: A layer; it can be breezy on the open lagoon, even in summer.
+    Is the tour suitable for children?: Yes. A day on a boat between islands suits children well.
+
+- slugs: [ravenna-cruise-transfer-venice]
+  no_private_question: true
+  route:
+    Met at the ship: Your driver waits at the passenger exit of the Porto Corsini cruise terminal with a name sign and loads your luggage.
+    Through the Po Delta: North along the flat, wild coast road between Ravenna and the lagoon.
+    A coffee stop: A break on the way, whenever you’d like one.
+    Piazzale Roma: The car drops you at the last point a car can reach in Venice, where a porter or water taxi can take you on to your hotel.
+  faqs:
+    Where do we meet the driver?: At the passenger exit of the Porto Corsini cruise terminal in Ravenna. Send us your ship’s name when you book.
+    What if disembarkation runs late?: Your driver waits until you’re off the ship, even if disembarkation runs late.
+    How long does it take?: About 3 hours, with a coffee stop.
+    Can you take us to our hotel in Venice?: Cars can only reach Piazzale Roma. We can book a water taxi from there to your hotel; it isn’t included in the price.
+    How much luggage can we bring?: One large suitcase and one carry-on per guest. Let us know if you’re bringing more.
+
+- slugs: [venice-to-milan-transfer]
+  no_private_question: true
+  route:
+    Piazzale Roma: Your driver meets you at the car terminal, the last point a car can reach in Venice, with a sign with your name.
+    Across the Veneto: West across the plain past Padua and Verona on the motorway.
+    A stop if you like: Coffee or lunch on the way, at your pace.
+    Your hotel in Milan: Door to door, with all your luggage, in about 3 hours.
+  faqs:
+    How long does it take?: About 3 hours, depending on traffic around Milan.
+    Can you pick us up at our hotel in Venice?: Cars can only reach Piazzale Roma. We can book a water taxi from your hotel to the car; it isn’t included in the price.
+    How much luggage can we bring?: One large suitcase and one carry-on per guest. Let us know if you’re bringing more.
+    Are tolls and fuel included?: Yes, both are in the price.
+    Can we stop on the way?: Yes, for coffee or lunch. For a longer stop with a guide, look at our transfer with Verona and Franciacorta.
+
+- slugs: [venice-to-lake-como-transfer]
+  no_private_question: true
+  route:
+    Piazzale Roma: Your driver meets you at the car terminal and loads your luggage.
+    Across the Po Valley: West across the plain of the Veneto and Lombardy.
+    Up into the hills: Past Bergamo, the road leaves the plain and climbs towards the lake.
+    The lake road: The last stretch along the water, with villas on every bend, to your hotel’s door in Como, Cernobbio or Bellagio.
+  faqs:
+    How long does it take?: About 3 hours 30 minutes to Como, longer to Bellagio.
+    Can you pick us up at our hotel in Venice?: Cars can only reach Piazzale Roma. We can book a water taxi from your hotel to the car; it isn’t included in the price.
+    How much luggage can we bring?: One large suitcase and one carry-on per guest. Let us know if you’re bringing more.
+    Are tolls and fuel included?: Yes, both are in the price.
+    Why not take the train?: The train means a change in Milan and a ferry or taxi at the other end, all with luggage. The car takes you door to door.
+
+- slugs: [venice-to-milan-verona-franciacorta]
+  no_private_question: true
+  route:
+    Piazzale Roma: Your driver meets you at the car terminal and loads your luggage, which stays locked in the car all day.
+    Verona: A walk with a local guide past the Roman Arena, Piazza delle Erbe and the courtyard of Juliet’s house, with time for lunch.
+    Franciacorta: A cellar tour and tasting of Italy’s answer to Champagne.
+    Into Milan: The last hour into the city and your hotel’s door.
+  faqs:
+    How long does it take?: About 8 hours, door to door.
+    Is lunch included?: No. There’s time for lunch in Verona, and your guide will suggest a place.
+    Can children come?: Yes. Guests must be 18 or over to drink at the tasting.
+    Is our luggage safe?: Yes. Your bags stay locked in the car all day.
+    Can we do it from Milan to Venice?: Ask us. The route works in both directions.

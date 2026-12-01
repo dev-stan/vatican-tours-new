@@ -1,0 +1,211 @@
+# Sicily. The cruise transfer skips the generated "Is this tour private?" question (no_private_question).
+
+- slugs: [essential-palermo]
+  route:
+    The Fontana Pretoria: Meet at the “Fountain of Shame”, whose nude statues scandalised Palermo’s nuns.
+    Quattro Canti: The Baroque crossroads that divides the old city into four.
+    La Martorana: Golden Byzantine mosaics in a Norman church.
+    San Cataldo: Three red Arab domes on a Norman chapel next door.
+    Palermo Cathedral: Part mosque, part Norman fortress, part Baroque church, with the tombs of Sicily’s kings inside.
+  faqs:
+    How long does the tour last?: About 3 hours, ending at the Cathedral.
+    Are entry fees included?: No. The churches and the Cathedral charge small entry fees, paid on the day.
+    What should we wear?: Shoulders and knees must be covered in the churches.
+    How much walking is there?: About 3 km on flat streets.
+    Is the tour suitable for children?: Yes. It’s flat and short, and there’s always a cannolo nearby.
+
+- slugs: [palermo-in-depth]
+  route:
+    The Royal Palace: Meet at the entrance in Piazza della Vittoria, at the palace of the Norman kings.
+    The Palatine Chapel: Byzantine mosaics under a carved Arab wooden ceiling, the most beautiful room in Sicily.
+    Palermo Cathedral: The tombs of Sicily’s Norman and Swabian kings.
+    Quattro Canti and La Martorana: The Baroque crossroads and the golden mosaics of the Norman church.
+    Ballarò market: Palermo’s oldest market, loud and colourful, with an arancina along the way.
+    The Kalsa: The old Arab quarter, its street plan and hidden palaces.
+  faqs:
+    How long does the tour last?: About 5 hours, with a street food stop.
+    Are entry tickets included?: The Royal Palace and the Palatine Chapel are. Other church entries are paid on the day.
+    Is food included?: A street food tasting is. Lunch isn’t.
+    What should we wear?: Shoulders and knees must be covered in the Palatine Chapel and the churches.
+    How much walking is there?: About 5 km on flat streets.
+    Is the tour suitable for children?: Older children, yes. The market is a favourite.
+
+- slugs: [jewish-palermo]
+  route:
+    Piazza Bellini: Meet in front of San Cataldo, at the edge of the old Jewish quarter.
+    The Giudecca: The streets where Jewish merchants, doctors and craftsmen lived and worked, on their medieval plan.
+    The mikveh: A ritual bath discovered beneath a Baroque palace.
+    The site of the Great Synagogue: Once one of the largest synagogues in medieval Europe.
+    Santa Maria del Sabato: The church that took the name of the Sabbath, and how Arab, Norman and Jewish Palermo lived side by side.
+  faqs:
+    How long does the tour last?: About 3 hours, ending in the old Jewish quarter.
+    Are entry fees included?: No. Some sites charge small entry fees, paid on the day.
+    What if a site is closed?: Some sites keep irregular hours. Your guide adapts the route on the day.
+    How much walking is there?: About 2 km on flat streets.
+    Is the tour suitable for children?: Older children interested in history, yes.
+
+- slugs: [palermo-food-tour]
+  route:
+    Teatro Massimo: Meet on the front steps of the largest opera house in Italy.
+    The Capo market: Arancine, panelle and sfincione, fried and baked in front of you.
+    Pane con la milza: Palermo’s favourite street sandwich, for the adventurous.
+    Ballarò market: The city’s oldest market, loud, colourful and still where Palermitans shop.
+    Cannoli and granita: A cannolo filled to order and a granita, the Sicilian way to end any meal.
+  faqs:
+    How long does the tour last?: About 3 hours, eating all the way.
+    How much food is there?: Come hungry. The tastings add up to a full meal, with a drink.
+    Are there vegetarian options?: Yes. Most Palermo street food is vegetarian already. Let us know about allergies when you book.
+    Do we have to try the milza?: Not at all. It’s for the adventurous, and there’s plenty else.
+    Is the tour suitable for children?: Yes. Arancine and cannoli are popular with children.
+    How much walking is there?: About 3 km on flat streets through the markets.
+
+- slugs: [marsala-wine-tour-from-palermo]
+  route:
+    West from Palermo: Your driver collects you from your hotel for the hour-and-a-half drive to the west coast.
+    A historic Marsala cellar: A tour of the barrels and the story of Marsala wine, and the English merchants who made it famous.
+    A guided tasting: Marsala from dry to sweet, with local cheeses.
+    The salt pans: Windmills that still pump seawater into shallow pools, glowing pink at the end of the day, before the drive back to Palermo.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door.
+    Is lunch included?: No. Your driver will suggest a place for fresh fish on the coast.
+    Can children come?: Yes. Guests must be 18 or over to drink.
+    Can we buy wine?: Yes, at the cellar. It isn’t included in the price.
+    When is the best time to see the salt pans?: Late afternoon, when the light turns the pools pink. We plan the day so you see them on the way back.
+
+- slugs: [monreale-and-cefalu-from-palermo]
+  route:
+    Monreale Cathedral: On the hill above Palermo, walls covered in more than 6,000 square metres of golden mosaics.
+    The cloister: 228 carved columns, no two alike, many inlaid with glittering mosaic.
+    Along the coast: The drive east, about an hour, with the sea on your left.
+    Cefalù Cathedral: The cathedral King Roger II built after surviving a storm at sea, under the town’s great rock.
+    Time by the sea: Lunch and a stroll on Cefalù’s beach before the drive back.
+  faqs:
+    How long does the tour last?: About 6 hours, door to door.
+    Are entry fees included?: No. The cathedrals and the cloister charge small entry fees, paid on the day.
+    What should we wear?: Shoulders and knees must be covered in both cathedrals.
+    Is lunch included?: No. Your guide will suggest a place in Cefalù.
+    Is the tour suitable for children?: Yes. The beach at Cefalù makes a good reward.
+
+- slugs: [best-of-palermo-port-of-call]
+  route:
+    Met at the ship: Your guide and driver wait at the passenger exit of the Palermo cruise terminal.
+    Monreale: Golden mosaics on the hill above the city.
+    Palermo Cathedral and the Palatine Chapel: The tombs of the kings and the jewel of Norman Palermo.
+    Quattro Canti: The Baroque crossroads that divides the old city into four.
+    Ballarò market: A taste of street food in Palermo’s oldest market, before the car takes you back to the ship.
+  faqs:
+    Will we be back in time for the ship?: Yes. We plan around your all-aboard time and have you back at least an hour before departure.
+    Where do we meet?: At the passenger exit of the Palermo cruise terminal. Send us your ship’s name when you book.
+    How long does the tour last?: About 7 hours, depending on your ship’s schedule.
+    Are entry fees included?: No. Entry fees and lunch are paid on the day.
+    What should we wear?: Shoulders and knees must be covered in churches.
+    Is the tour suitable for children?: Yes. Tell us their ages so we can bring child seats.
+
+- slugs: [catania-and-taormina-port-of-call]
+  route:
+    Met at the ship: Your guide meets you at the passenger exit of the Catania cruise terminal.
+    Catania’s Baroque centre: A city rebuilt in black lava stone, with the Cathedral of Sant’Agata and the elephant fountain.
+    The fish market: Catania’s morning theatre, loud and full of swordfish.
+    Up to Taormina: An hour’s drive up the coast to the hilltop town.
+    The Greek theatre: Etna and the sea framed by Taormina’s ancient stage, then lunch and Corso Umberto before the drive back to the ship.
+  faqs:
+    Will we be back in time for the ship?: Yes. We plan around your all-aboard time and have you back at least an hour before departure.
+    Where do we meet?: At the passenger exit of the Catania cruise terminal. Send us your ship’s name when you book.
+    Is the Greek theatre included?: No. Entry and lunch are paid on the day.
+    When is the fish market open?: In the morning, Monday to Saturday. On Sundays we spend more time in Taormina.
+    Is the tour suitable for children?: Yes. Tell us their ages so we can bring child seats.
+
+- slugs: [syracuse-and-noto-port-of-call]
+  route:
+    Met at the ship: Your driver meets you at the passenger exit of the Catania cruise terminal for the hour’s drive south.
+    Ortigia: The island at the heart of Greek Syracuse.
+    Syracuse Cathedral: A Baroque church built around a Greek temple, its Doric columns still standing in the walls.
+    The Fountain of Arethusa: A freshwater spring by the sea, full of papyrus.
+    Noto: After lunch, Corso Vittorio Emanuele and its churches and palaces glowing honey-gold, before the drive back to the ship.
+  faqs:
+    Will we be back in time for the ship?: Yes. We plan around your all-aboard time and have you back at least an hour before departure.
+    Where do we meet?: At the passenger exit of the Catania cruise terminal. Send us your ship’s name when you book.
+    How long does the tour last?: About 8 hours, depending on your ship’s schedule.
+    Are entry fees included?: No. Entry fees and lunch are paid on the day.
+    What should we wear?: Shoulders and knees covered for the cathedral, and a hat in summer.
+
+- slugs: [etna-wineries-port-of-call]
+  route:
+    Met at the ship: Your driver meets you at the passenger exit of the Catania cruise terminal and climbs through the lava fields.
+    The Silvestri craters: Walk the rim of a crater formed in 1892, on Etna’s southern slope.
+    The lava fields: The landscape of recent eruptions, up close.
+    A volcanic winery: Down to the northern slope for a cellar visit and a tasting of Etna Rosso and Bianco, with a light lunch of local produce, before the drive back to the ship.
+  faqs:
+    Will we be back in time for the ship?: Yes. We plan around your all-aboard time and have you back at least an hour before departure.
+    Do we go to the summit?: No. The Silvestri craters are at about 1,900 metres. The cable car and summit excursions aren’t included.
+    Is lunch included?: Yes, a light lunch with the tasting.
+    Can children come?: Yes. Guests must be 18 or over to drink.
+    What should we bring?: A layer, as it’s cooler on the volcano, even in summer, and sturdy shoes for the crater rim.
+
+- slugs: [catania-to-taormina-transfer]
+  no_private_question: true
+  route:
+    Met on arrival: Your driver waits in the arrivals hall at Catania airport, or at your Catania hotel, with a name sign.
+    The coast road: North with Etna on one side and the sea on the other.
+    Your hotel in Taormina: Dropped at your hotel’s door, or as close as the town’s limited traffic zone allows.
+  faqs:
+    How long does it take?: About 1 hour, depending on traffic.
+    What if our flight is late?: We track your flight. If it’s late, your driver waits at no extra cost. Send us your flight number when you book.
+    How much luggage can we bring?: One large suitcase and one carry-on per guest. Let us know if you’re bringing more.
+    Do you need child seats?: Tell us your children’s ages when you book and we’ll have the right seats in the car.
+    Can you take us to the hotel door?: Taormina’s centre is a limited traffic zone. Your driver takes you as close as the rules allow, usually right to the door.
+
+- slugs: [godfather-tour-from-taormina]
+  route:
+    The drive to Savoca: Your driver collects you from your hotel for the 30-minute drive into the hills.
+    Bar Vitelli: A granita at the bar where Michael asks for Apollonia’s hand.
+    The wedding church: Santa Lucia in Savoca, as it was on screen.
+    Forza d’Agrò: A village of stone lanes and sea views, which stood in for Corleone in The Godfather Part II.
+  faqs:
+    How long does the tour last?: About 6 hours, door to door.
+    Do we need to have seen the films?: It helps, but the villages are worth the trip on their own.
+    Is there a guide?: Your driver knows the villages and the filming locations well.
+    Is food included?: No. Food and drinks at Bar Vitelli are paid on the day.
+    How much walking is there?: Steep cobbled lanes in both villages. Comfortable shoes recommended.
+
+- slugs: [syracuse-and-noto-from-taormina]
+  route:
+    South past Etna: Your driver collects you from your hotel for the hour-and-a-half drive to Syracuse.
+    Ortigia: Your guide leads you around the island at the heart of Greek Syracuse.
+    Syracuse Cathedral: A Baroque church built around a Greek temple.
+    The Fountain of Arethusa: A freshwater spring by the sea, full of papyrus.
+    Noto: Corso Vittorio Emanuele and its golden Baroque churches and palaces, before the drive back to Taormina.
+  faqs:
+    How long does the tour last?: About 6 hours with your guide and driver, plus the drive.
+    Are entry fees included?: No. Entry fees and lunch are paid on the day.
+    What should we wear?: Shoulders and knees must be covered in churches.
+    Is lunch included?: No. Your guide will suggest a place in Ortigia.
+    Is the tour suitable for children?: Yes. Tell us their ages so we can bring child seats.
+
+- slugs: [etna-wineries-from-taormina]
+  route:
+    Into the hills: Your driver collects you from your hotel in Taormina and drives towards Castiglione di Sicilia and Randazzo.
+    The first winery: A tour of the vines and cellars on Etna’s northern slope.
+    Ancient vines: Terraces of old, ungrafted vines on black lava soil.
+    A winery lunch: Local cheeses, salumi and olive oil with the wine.
+    The second winery: Etna Rosso, Bianco and Rosato, before the drive back to Taormina.
+  faqs:
+    How long does the tour last?: About 6 hours, door to door.
+    Is lunch included?: Yes, a light lunch of local produce at one of the wineries.
+    Can children come?: Yes. Guests must be 18 or over to drink.
+    Do we go up to the craters?: No. This tour is about the vineyards on the slopes.
+    What should we bring?: A layer; it’s cooler on the volcano, even in summer.
+
+- slugs: [taormina-to-amalfi-coast-transfer]
+  no_private_question: true
+  route:
+    Pickup in Taormina: Your driver collects you and your luggage from your hotel.
+    Across the Strait: The ferry from Sicily to the mainland, without leaving the car.
+    Up through Calabria: North up the length of Calabria, with stops for coffee and lunch when you want them.
+    Your hotel on the coast: Dropped at your hotel’s door in Positano, Amalfi, Ravello or Sorrento.
+  faqs:
+    How long does it take?: About 7 to 8 hours, depending on traffic and the ferry.
+    Are the ferry, tolls and fuel included?: Yes. Meals aren’t.
+    How much luggage can we bring?: One large suitcase and one carry-on per guest. Let us know if you’re bringing more.
+    Can we stop on the way?: Yes, for coffee or lunch, at your pace.
+    Do you need child seats?: Tell us your children’s ages when you book and we’ll have the right seats.

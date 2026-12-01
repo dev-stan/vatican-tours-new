@@ -1,0 +1,126 @@
+# Milan and Lake Como.
+
+- slugs: [essential-milan]
+  route:
+    Milan Cathedral: Meet in Piazza del Duomo and step inside the cathedral that took nearly six centuries to finish, with its stained glass and forest of marble columns.
+    Galleria Vittorio Emanuele II: The glass-roofed arcade the Milanese call their drawing room.
+    La Scala: The world’s most famous opera house, where Verdi and Puccini premiered their works.
+    Piazza dei Mercanti: The medieval square at the heart of the old city.
+    Brera: Milan’s artists’ quarter, with its cafés, galleries and quiet courtyards.
+    Castello Sforzesco: The tour ends at the fortress of the dukes who ruled Renaissance Milan.
+  faqs:
+    How long does the tour last?: About 3 hours, ending at the Castello Sforzesco.
+    Is the cathedral ticket included?: Yes, entry to the cathedral is included. The rooftop terraces aren’t.
+    What should we wear?: Shoulders and knees must be covered inside the cathedral, for men and women alike.
+    How much walking is there?: About 3 km on flat, paved streets.
+    Is the tour suitable for children and wheelchair users?: Yes. The route is flat, and the cathedral is step-free.
+    Do we see the Last Supper?: No. Look at our Essential Milan and Last Supper tour for that.
+
+- slugs: [essential-milan-and-last-supper]
+  route:
+    Santa Maria delle Grazie: Meet in front of the Renaissance church built around the refectory, and hear how Leonardo painted the Last Supper in the 1490s and how it survived a bomb in 1943.
+    The Last Supper: Your reserved, timed entry for fifteen minutes in front of Leonardo’s masterpiece.
+    Corso Magenta and the Castello Sforzesco: Past the fortress of the dukes who brought Leonardo to Milan.
+    La Scala and the Galleria: A stop outside the opera house, then a stroll through Milan’s grandest arcade.
+    Piazza del Duomo: The tour ends in front of the great Gothic cathedral.
+  faqs:
+    How long does the tour last?: About 3 hours, ending in Piazza del Duomo.
+    How long do we spend with the Last Supper?: Exactly 15 minutes. Visits are strictly timed by the museum, for small groups, to protect the painting.
+    What if we’re late?: Latecomers can’t be let in, and the slot can’t be moved. Be at the church 20 minutes before the start.
+    Can we bring a bag?: Bags larger than a handbag must be left in the cloakroom before you go in.
+    Does the tour run every day?: Tuesday to Sunday. The Last Supper is closed on Mondays.
+    Is the cathedral included?: No. We stop in front of it; entry isn’t included.
+    Can we take photos?: Yes, without flash, in front of the Last Supper.
+
+- slugs: [milan-in-depth-and-last-supper]
+  route:
+    The Last Supper: Your driver and guide collect you from your hotel for fifteen minutes in front of Leonardo’s masterpiece at Santa Maria delle Grazie.
+    Sant’Ambrogio: Milan’s oldest church, founded by its patron saint in the 4th century.
+    Castello Sforzesco: The fortress of the Sforza dukes, who brought Leonardo to Milan.
+    The Duomo, the Galleria and La Scala: The cathedral, the glass-roofed arcade and the opera house, on foot.
+    The Navigli: By car to the canals Leonardo helped design.
+    Porta Nuova and the Bosco Verticale: The new skyline, where a forest grows up the side of two apartment towers, before the drive back to your hotel.
+  faqs:
+    How long does the tour last?: About 5 hours, door to door.
+    How long do we spend with the Last Supper?: Exactly 15 minutes. Visits are strictly timed by the museum.
+    Does the tour run every day?: Tuesday to Sunday. The Last Supper is closed on Mondays.
+    Is the cathedral included?: No. Entry to Milan Cathedral isn’t included.
+    What should we wear?: Shoulders and knees must be covered in the churches.
+    Can we bring a bag?: Bags larger than a handbag must be left in the Last Supper cloakroom. Anything else can stay in the car.
+    Is the tour suitable for children and wheelchair users?: Yes. The car does the long distances. Tell us about wheelchairs when you book so we send the right car.
+
+- slugs: [day-on-lake-como-from-milan]
+  route:
+    Como: Your driver collects you in Milan for the hour’s drive to Como, its lakefront promenade and its white marble cathedral.
+    The western shore: Up the lake road past the villas of Cernobbio.
+    Villa Carlotta at Tremezzo: Terraced gardens and a sculpture collection above the water.
+    The car ferry to Bellagio: From Cadenabbia across to Bellagio, where the lake’s three branches meet.
+    Bellagio: Lunch, stepped lanes and the lakeside promenade, before the drive back to Milan in the late afternoon.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door.
+    Is there a guide?: Your driver knows the lake well but isn’t licensed to guide inside the villas or towns. You explore on your own with their tips.
+    Is Villa Carlotta included?: No. Entry is paid on the day. The car ferry to Bellagio is included.
+    Is lunch included?: No. Your driver will suggest a place in Bellagio.
+    What if we visit in winter?: Villa Carlotta is open from late March to early November. Out of season, we suggest another stop.
+    Is the tour suitable for children?: Yes. Tell us their ages so we can bring child seats.
+
+- slugs: [lake-como-water-taxi-cruise-from-milan]
+  route:
+    Como: Your driver collects you in Milan for the hour’s drive to Como and a short walk along the lakefront.
+    Aboard your water taxi: A classic wooden boat, just for your party, sets off up the lake.
+    Villa d’Este and Laglio: The grand villas of Cernobbio and Laglio, seen from the water.
+    Isola Comacina: The lake’s only island, once a medieval stronghold.
+    Villa del Balbianello: Round the point of Lavedo for the view of the lake’s loveliest villa.
+    Bellagio: The cruise ends here, with lunch and free time before your driver takes you back to Milan.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door, with about 1 hour 30 minutes on the water.
+    How many people fit in the boat?: Up to 6 guests, so the boat is yours alone.
+    What if the lake is rough?: If it’s too rough to sail, we drive to Bellagio instead and refund the cruise.
+    Do we go inside the villas?: No. You see them from the water. Villa entries aren’t included.
+    Is lunch included?: No. Your driver will suggest a place in Bellagio.
+    What should we bring?: A light jacket; it can be cool and breezy on the water.
+
+- slugs: [day-on-lake-como-from-bellagio]
+  route:
+    The car ferry to the western shore: Your driver collects you from your hotel in Bellagio and crosses to the western shore.
+    Villa Carlotta at Tremezzo: Terraced gardens and a sculpture collection above the water.
+    Villa del Balbianello: From Lenno, a lakeside path to the villa on its own wooded headland.
+    Lunch in Menaggio: The main town of the western shore, with its lakeside piazza.
+    Varenna: Across on the car ferry to the eastern shore, its pastel lanes and the gardens of Villa Monastero, before the short crossing back to Bellagio.
+  faqs:
+    How long does the tour last?: About 8 hours, from your hotel and back.
+    Is there a guide?: Your driver knows the lake well but isn’t licensed to guide inside the villas. You explore on your own with their tips.
+    Are villa entries included?: No, they’re paid on the day. Car ferries are included.
+    How much walking is there?: The path to Villa del Balbianello is about 1 km each way, with some steep sections. The rest is gentle.
+    What if we visit in winter?: The villas are open from late March to early November. Out of season, we suggest other stops.
+    Is lunch included?: No. Your driver will suggest a place in Menaggio.
+
+- slugs: [lake-como-by-water-taxi-from-bellagio]
+  route:
+    Bellagio harbour: Meet your captain at the water taxi pier.
+    Villa Melzi: Out past the gardens of Villa Melzi on the Bellagio shore.
+    Tremezzo and Villa Carlotta: Across to the western shore, where Villa Carlotta rises above the water.
+    Villa del Balbianello: Round the headland of Lavedo for the view of the lake’s most beautiful villa.
+    Varenna: A stop to stroll the waterfront and pastel lanes, then back to Bellagio across the widest part of the lake.
+  faqs:
+    How long does the tour last?: About 3 hours on the water, including the stop in Varenna.
+    How many people fit in the boat?: Up to 8 guests, so the boat is yours alone.
+    What if the lake is rough?: If it’s too rough to sail, we offer another time or a full refund.
+    Do we go inside the villas?: No. You see them from the water. Villa entries aren’t included.
+    What should we bring?: A light jacket; it can be cool on the water. Sunscreen in summer.
+    Is it suitable for children?: Yes. Tell us their ages and we’ll have life jackets in the right sizes.
+
+- slugs: [barolo-wine-tour-from-milan]
+  route:
+    Into the Langhe: Your driver collects you in Milan for the two-hour drive south-west into the hills.
+    The first family winery: Vineyards and cellars with the family, and a tasting of their Barolo with the younger Nebbiolo and Dolcetto.
+    La Morra: The terrace with the best view over the whole Barolo area.
+    Lunch in a village trattoria: Piedmontese cooking, with the wines of the hills.
+    Barolo and the second winery: The village that gave the wine its name and its castle, then another tasting before the drive back to Milan.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door.
+    Does the tour run every day?: Monday to Saturday. Most wineries close on Sundays.
+    Is lunch included?: No. Your driver will suggest a village trattoria.
+    Can children come?: Guests must be 18 or older to taste. It’s a wine-focused day.
+    Can we add truffles?: From October to December, Alba’s white truffle fair is nearby. Ask us to add a stop.
+    Can we buy or ship wine?: Yes, at the wineries. Wine and shipping aren’t included in the price.

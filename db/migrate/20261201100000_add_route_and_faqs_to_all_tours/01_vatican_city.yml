@@ -1,0 +1,255 @@
+# Vatican City. Production still has the tours under their pre-November slugs (vatican-city-essentials,
+# st-peters-in-depth, …); those that are the same tour share an entry, the rest have their own.
+
+- slugs: [guided-tour-essential-vatican-priority-passes, vatican-city-essentials]
+  route:
+    Through security with your guide: Your guide meets you opposite the entrance on Viale Vaticano and takes you past the queue that runs along the Vatican walls, through security and up into the Museums.
+    The classical sculpture courtyards: The Pinecone Courtyard and the Octagonal Court of the Pio-Clementino, home to the Laocoön and the Apollo Belvedere. Your guide explains how statues dug up in Renaissance Rome taught Michelangelo to carve.
+    The Gallery of Maps: 120 metres of painted Italy under a gilded ceiling, each region drawn for Pope Gregory XIII in the 1580s. Look for your own destinations on the walls as you walk.
+    The Raphael Rooms: The four rooms Raphael and his workshop painted for Pope Julius II, with the School of Athens, where Plato, Aristotle and a brooding Michelangelo share one fresco.
+    The Sistine Chapel: Your guide explains the ceiling and the Last Judgment before you go in, since talking isn’t allowed inside. Then you stand under Michelangelo’s Creation of Adam for as long as you like.
+    Straight into St. Peter’s Basilica: A passage from the chapel takes you into the Basilica without queuing again in the square. You finish under Michelangelo’s dome, a few steps from the Pietà he carved at twenty-four.
+  faqs:
+    How long does the tour last?: About 4 hours, most of it indoors. You can stay on in St. Peter’s Basilica after the guide leaves you.
+    Do we skip the line?: Yes. Your ticket is reserved for a set time, so you walk past the ticket queue outside the Museums. Everyone still goes through the airport-style security check at the entrance, which usually takes a few minutes.
+    Is St. Peter’s Basilica included?: Yes. The tour ends inside the Basilica, reached by the passage from the Sistine Chapel, so you don’t queue again in the square. The dome climb isn’t included.
+    What should we wear?: Shoulders and knees must be covered to enter the Sistine Chapel and the Basilica, for men and women alike. A light scarf or shawl over a summer top works. Guards do turn visitors away at the door.
+    Can we take photos?: Yes, without flash, almost everywhere in the Museums and the Basilica. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is the tour suitable for children?: Yes. The route is about 2 km, mostly indoors, and guides keep children engaged with stories of popes, artists and secret passages. Strollers are allowed. Bring a snack, as there’s no food stop during the tour.
+    Is the tour wheelchair accessible?: Yes. The Museums have lifts and ramps along the route, and wheelchairs can be borrowed free at the entrance. Tell us when you book so your guide plans the accessible route.
+    Is the tour available on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded. Pick another day if you can.
+    Can we bring a bag?: Small bags and backpacks are fine. Large bags, suitcases and umbrellas must be left at the free cloakroom by the entrance, which means coming back out the same way to collect them.
+
+- slugs: [essential-vatican-priority-passes]
+  route:
+    Meet your host: Our host meets you opposite the Museums entrance 15 minutes before your slot, hands over your tickets and a printed map, and sees you through security.
+    The Pinecone Courtyard: Start under the giant bronze pinecone, a Roman fountain from the 1st century, then wander the classical sculpture of the Pio-Clementino at your own pace.
+    The Gallery of Maps: 120 metres of painted Italy under a gilded ceiling, commissioned by Pope Gregory XIII in the 1580s.
+    The Raphael Rooms: The rooms Raphael painted for Pope Julius II, with the School of Athens, marked on your map so you don’t miss them.
+    The Sistine Chapel: Michelangelo’s ceiling and Last Judgment, for as long as you want to look up. There’s no group to hurry you along.
+    St. Peter’s Basilica: Use your priority pass for the Basilica, with Michelangelo’s Pietà, Bernini’s bronze canopy and the light falling through the dome.
+  faqs:
+    Is this a guided tour?: No, it’s self-guided. Our host meets you at the entrance, hands you your tickets and a printed map, and sees you through security. Inside, you explore on your own, at your own pace.
+    How long does it take?: Allow about 3 hours to see the main rooms, the Sistine Chapel and the Basilica. There’s no time limit, so you can stay in the Museums until closing.
+    Do we skip the line?: Yes. Your Museums ticket is reserved for a set time, so you walk past the ticket queue, and your priority pass saves the wait at St. Peter’s Basilica. Security checks still apply at both.
+    How do we get from the Sistine Chapel to St. Peter’s?: Your map shows the way. When the passage from the chapel to the Basilica is open, it’s a few steps; when it isn’t, it’s a 15-minute walk around the Vatican walls to St. Peter’s Square, where you use your priority entry.
+    What should we wear?: Shoulders and knees must be covered in the Sistine Chapel and the Basilica, for men and women alike. A scarf over a summer top works.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is it suitable for children and wheelchair users?: Yes. The route is mostly indoors with lifts and ramps, wheelchairs can be borrowed free at the entrance, and strollers are allowed. With no group to keep up with, you can stop whenever the children need a break.
+    Is it open on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [self-guided-vatican-museums-sistine-chapel]
+  route:
+    Meet your host: Our host meets you opposite the Museums entrance 15 minutes before your slot, hands over your tickets and a printed map, and sees you through security.
+    The Pinecone Courtyard: Start under the giant bronze pinecone, a Roman fountain from the 1st century, then wander the Pio-Clementino’s classical sculpture, with the Laocoön and the Apollo Belvedere.
+    The Gallery of Maps: 120 metres of painted Italy under a gilded ceiling, commissioned by Pope Gregory XIII in the 1580s.
+    The Raphael Rooms: The rooms Raphael painted for Pope Julius II, with the School of Athens, marked on your map so you don’t miss them.
+    The Sistine Chapel: The route ends with Michelangelo’s ceiling and the Last Judgment. Stay as long as you like.
+  faqs:
+    Is this a guided tour?: No, it’s self-guided. Our host meets you at the entrance, hands you your tickets and a printed map, and sees you through security. Inside, you explore on your own.
+    How long does it take?: Allow about 3 hours for the main route. Your ticket has no time limit once you’re in, so you can stay until closing.
+    Do we skip the line?: Yes. Your ticket is reserved for a set time, so you walk past the ticket queue. Everyone still goes through the security check at the entrance.
+    Is St. Peter’s Basilica included?: No. This ticket covers the Vatican Museums and the Sistine Chapel. Entry to the Basilica itself is free, but you queue in St. Peter’s Square. For priority entry, look at our Vatican Museums, Sistine Chapel and St. Peter’s tours.
+    What should we wear?: Shoulders and knees must be covered to enter the Sistine Chapel, for men and women alike.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is it suitable for children and wheelchair users?: Yes. The route is indoors with lifts and ramps, wheelchairs can be borrowed free at the entrance, and strollers are allowed.
+    Is it open on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [self-guided-all-vatican-priority-passes]
+  route:
+    Meet your host: Our host meets you opposite the Museums entrance 15 minutes before your slot with your tickets and a printed route, and sees you through security.
+    The classical sculpture: The Pinecone Courtyard and the Pio-Clementino, with the Laocoön and the Apollo Belvedere. Press play on the audio guide for the stories behind them.
+    The Gallery of Maps and the Raphael Rooms: 120 metres of painted Italy, then the School of Athens and the rooms Raphael painted for Pope Julius II.
+    The Sistine Chapel: Michelangelo’s ceiling and the Last Judgment, with no group to hurry you along.
+    St. Peter’s Basilica: Use your priority pass for the Basilica, with Michelangelo’s Pietà, Bernini’s bronze canopy and the largest church interior in the world.
+  faqs:
+    Is this a guided tour?: No, it’s self-guided. You get priority tickets, a printed route and an audio guide app that plays on your phone. There’s no live guide inside.
+    How long does it take?: Allow about 4 hours for the Museums, the Sistine Chapel and the Basilica. There’s no time limit.
+    How does the audio guide work?: It’s an app on your own phone, in your language. Download it before you arrive, bring headphones, and press play at each stop on the route.
+    Do we skip the line?: Yes, at both the Museums and St. Peter’s Basilica. Security checks still apply at each.
+    Is the dome climb included?: No. You can buy a dome ticket at the Basilica on the day if you’d like to climb it.
+    What should we wear?: Shoulders and knees must be covered in the Sistine Chapel and the Basilica, for men and women alike.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is it suitable for children?: Yes. With no group to keep up with, you set the pace. The Museums are indoors with lifts and ramps, and strollers are allowed.
+    Is it open on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [essential-vatican-museums]
+  route:
+    Through security with your guide: Your guide meets you opposite the entrance on Viale Vaticano and takes you past the queue along the Vatican walls and into the Museums.
+    The Pio-Clementino: The Laocoön, the Apollo Belvedere and the Belvedere Torso, the ancient statues that taught Michelangelo how to carve.
+    The Gallery of Maps: 120 metres of painted Italy under a gilded ceiling, each region drawn for Pope Gregory XIII.
+    The Raphael Rooms: The School of Athens and the frescoes that made Raphael’s name, painted for Pope Julius II.
+    The Sistine Chapel: Your guide explains the ceiling before you go in, since talking isn’t allowed inside, so you know exactly what you’re looking at.
+  faqs:
+    How long does the tour last?: About 3 hours. Your ticket is valid until closing, so you can stay on in the Museums after the tour.
+    Do we skip the line?: Yes. Your entry is reserved, so you walk past the ticket queue. Everyone still goes through the security check at the entrance.
+    Is St. Peter’s Basilica included?: No. The tour ends in the Sistine Chapel. Entry to the Basilica is free but means queuing in St. Peter’s Square.
+    What should we wear?: Shoulders and knees must be covered to enter the Sistine Chapel, for men and women alike.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is the tour suitable for children and wheelchair users?: Yes. The route is indoors with lifts and ramps, wheelchairs can be borrowed free at the entrance, and strollers are allowed.
+    Is the tour available on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [guided-in-depth-vatican-priority-passes]
+  route:
+    Classical sculpture and the Gallery of Maps: Your guide takes you past the queue and into the Pio-Clementino, with the Laocoön and the Apollo Belvedere, then down 120 metres of painted Italy.
+    The Pinacoteca: The picture gallery most tours skip, with Raphael’s Transfiguration, Caravaggio’s Deposition and Leonardo’s unfinished St. Jerome.
+    The Raphael Rooms and a coffee break: The School of Athens and the rooms painted for Pope Julius II, then a break for coffee before the second half.
+    The Sistine Chapel: Michelangelo’s ceiling, and the Last Judgment he painted on the altar wall thirty years later, explained before you walk in.
+    St. Peter’s Basilica: Straight in from the chapel, past the queue in the square, for the Pietà and Bernini’s bronze canopy over the papal altar.
+    The papal tombs and the dome: Down to the Vatican Grottoes, where popes from St. Peter to John Paul II lie, then a lift to the roof and 320 steps to the lantern for the best view in Rome.
+  faqs:
+    How long does the tour last?: About 5 hours, with a coffee break halfway. Wear comfortable shoes.
+    What’s the difference from the essential Vatican tour?: Time and depth. This tour adds the Pinacoteca picture gallery, the Vatican Grottoes with the papal tombs and the dome climb, and leaves more time in each room.
+    How hard is the dome climb?: After a lift to the roof terrace, it’s 320 steps between the inner and outer shells of the dome, some in narrow, sloping passages. It’s not suitable for anyone with heart conditions, vertigo or claustrophobia. You can stay on the roof terrace, or wait below, and rejoin the group.
+    Is the tour suitable for children?: For active children who enjoy a long day, yes. Five hours and the dome climb are a lot for younger children; our 4-hour essential Vatican tour is a better fit for them.
+    Is the tour wheelchair accessible?: Only partly. The Museums and the Basilica have lifts and ramps, but the dome steps and parts of the Grottoes don’t. Contact us before booking and we’ll suggest an adapted route.
+    What should we wear?: Shoulders and knees must be covered in the Sistine Chapel and the Basilica, for men and women alike.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is food included?: A coffee break is. Lunch isn’t, so have a good breakfast or bring a snack.
+    Is the tour available on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [vatican-city-in-depth]
+  route:
+    Classical sculpture and the Gallery of Maps: Your guide takes you past the queue and into the Pio-Clementino, then down 120 metres of painted Italy under a gilded ceiling.
+    The Pinacoteca: Raphael’s Transfiguration, Caravaggio’s Deposition and Leonardo’s unfinished St. Jerome, in the gallery most tours skip.
+    The Borgia Apartments: Pinturicchio’s frescoes for Pope Alexander VI, and the modern religious art collection with Matisse and Van Gogh. A coffee break comes halfway.
+    The Sistine Chapel: Michelangelo’s ceiling, and the Last Judgment he painted thirty years later, explained before you walk in.
+    St. Peter’s Basilica: Straight in from the chapel, past the queue in the square, for the Pietà, Bernini’s canopy and the tomb of St. Peter beneath the high altar.
+  faqs:
+    How long does the tour last?: About 5 hours, with a coffee break halfway. The route is about 4 km, mostly indoors.
+    What’s the difference from the essential Vatican tour?: Time and depth. This tour adds the Pinacoteca, the Borgia Apartments and the modern art collection, and leaves more time in each room.
+    Is the dome climb included?: No. You can buy a dome ticket at the Basilica after the tour if you’d like to climb it.
+    Is the tour wheelchair accessible?: Yes. The route has lifts throughout and wheelchairs can be borrowed free at the Museums entrance. Tell us when you book.
+    Is the tour suitable for children?: For older children who enjoy art, yes. Five hours is long for younger ones.
+    What should we wear?: Shoulders and knees must be covered in the Sistine Chapel and the Basilica, for men and women alike.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is the tour available on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [all-day-in-vatican-city]
+  route:
+    A morning in the Museums: Your guide takes you past the queue and through the classical sculpture, the Gallery of Maps and the Raphael Rooms, at an unhurried pace.
+    The Pinacoteca: Raphael’s Transfiguration, Caravaggio and Leonardo, in the picture gallery most tours skip.
+    The Sistine Chapel: Michelangelo’s ceiling and the Last Judgment, explained before you walk in.
+    Lunch in Borgo Pio: A long lunch with a glass of wine in a local trattoria in the old neighbourhood beneath the Vatican walls.
+    St. Peter’s and the Grottoes: The Pietà and Bernini’s canopy in the Basilica above, then the papal tombs below.
+    The dome: A lift to the roof, then 320 steps to the lantern, and the view over the square and the city that ends the day.
+  faqs:
+    How long does the tour last?: About 7 hours, including lunch. It’s about 8 km on foot with stairs, so wear comfortable shoes.
+    Is lunch included?: Yes, a lunch in a local trattoria in Borgo Pio with a glass of wine. Tell us about allergies or dietary needs when you book.
+    How hard is the dome climb?: After a lift to the roof terrace, it’s 320 steps, some in narrow, sloping passages. You can skip it and wait on the roof terrace or below.
+    Is the tour suitable for children?: For active older children, yes. A full day is a lot for younger ones.
+    What should we wear?: Shoulders and knees must be covered in the Sistine Chapel and the Basilica, for men and women alike.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is the tour available on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [top-vatican-sites-priority-passes]
+  route:
+    Timed entry to the Museums: Meet our host opposite the entrance 15 minutes before your slot, collect your tickets and printed route, and walk past the queue.
+    Sculpture, maps and Raphael: The Pinecone Courtyard, the Gallery of Maps and the Raphael Rooms, at whatever speed suits you, with the audio guide on your phone.
+    The Sistine Chapel: Michelangelo’s ceiling, with no group to hurry you along.
+    St. Peter’s Basilica: Use your priority pass for the Pietà and Bernini’s bronze canopy over the papal altar.
+    The papal tombs: Down to the Vatican Grottoes beneath the Basilica floor, where popes from St. Peter to John Paul II are buried.
+    Michelangelo’s dome: A lift to the roof terrace, then 320 steps to the lantern, with Rome laid out below.
+  faqs:
+    Is this a guided tour?: No, it’s self-guided. You get priority tickets, a printed route and an audio guide app on your own phone. There’s no live guide inside.
+    How long does it take?: Allow about 6 hours for everything, with a break for lunch whenever you like. There’s no time limit.
+    How does the audio guide work?: It’s an app on your own phone, in your language. Download it before you arrive, bring headphones, and press play at each stop.
+    How hard is the dome climb?: After the lift, it’s 320 steps, some in narrow, sloping passages. Not suitable for anyone with heart conditions, vertigo or claustrophobia. You can skip it and use the rest of the pass.
+    Is lunch included?: No. There are cafés inside the Museums and plenty of trattorias in Borgo Pio, between the Museums and St. Peter’s.
+    What should we wear?: Shoulders and knees must be covered in the Sistine Chapel and the Basilica, for men and women alike.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is it suitable for children?: For active children, yes. With no group to keep up with, you can take breaks whenever you need them.
+    Is it open on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [self-guided-all-day-in-vatican-city]
+  route:
+    Timed entry to the Museums: Meet our host opposite the entrance 15 minutes before your slot, collect your tickets and printed route, and walk past the queue.
+    The galleries and the Sistine Chapel: The classical sculpture, the Gallery of Maps, the Raphael Rooms and Michelangelo’s ceiling, with the audio guide on your phone.
+    Lunch, whenever you like: Your map marks the cafés inside the Museums and the trattorias just outside in Borgo Pio.
+    St. Peter’s Basilica: Use your priority pass for the Pietà and Bernini’s canopy in the afternoon.
+    The dome climb: The roof terrace, then the lantern, with Rome laid out below.
+  faqs:
+    Is this a guided tour?: No, it’s self-guided. You get priority tickets, a printed route and an audio guide app on your own phone.
+    How long does it take?: It’s designed as a full day, about 7 hours, with lunch in the middle. There’s no time limit.
+    How does the audio guide work?: It’s an app on your own phone, in your language. Download it before you arrive and bring headphones.
+    How hard is the dome climb?: After the lift, it’s 320 steps, some in narrow, sloping passages. You can skip it and use the rest of the pass.
+    Is lunch included?: No. Your map marks the cafés inside the Museums and the trattorias in Borgo Pio.
+    What should we wear?: Shoulders and knees must be covered in the Sistine Chapel and the Basilica, for men and women alike.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is it open on Sundays?: The Vatican Museums close on Sundays, except the last Sunday of each month, when entry is free and very crowded.
+
+- slugs: [all-vatican-priority-passes]
+  route:
+    Timed entry to the Museums: Meet our host opposite the entrance 15 minutes before your slot, collect your tickets and printed route, and walk past the queue.
+    The galleries and the Sistine Chapel: The classical sculpture, the Gallery of Maps, the Raphael Rooms and Michelangelo’s ceiling, with the audio guide on your phone.
+    The Vatican Gardens: Fifty acres of lawns, woods and fountains behind the Vatican walls, normally closed to visitors without a reservation.
+    St. Peter’s Basilica: Use your priority pass for the Pietà and Bernini’s bronze canopy over the papal altar.
+    The papal tombs and the dome: Down to the Vatican Grottoes for the papal tombs, then up to the roof terrace and the lantern for the view over Rome.
+  faqs:
+    Is this a guided tour?: No, it’s self-guided. You get priority tickets, a printed route and an audio guide app on your own phone. There’s no live guide inside.
+    How do we visit the Vatican Gardens?: The Vatican doesn’t let visitors wander the Gardens alone, so your Gardens visit is at a set time, with the Vatican’s own escort or open-top bus and audio commentary. Your booking confirmation gives the time; plan the Museums around it.
+    How long does it take?: Allow at least 4 hours, more if you take your time in the Museums. There’s no time limit.
+    How hard is the dome climb?: After the lift, it’s 320 steps, some in narrow, sloping passages. You can skip it and use the rest of the pass.
+    Is lunch included?: No. There are cafés inside the Museums and trattorias in Borgo Pio, between the Museums and St. Peter’s.
+    What should we wear?: Shoulders and knees must be covered in the Sistine Chapel and the Basilica. In summer, bring a hat and water for the Gardens.
+    Can we take photos?: Yes, without flash, almost everywhere. Photos and talking aren’t allowed in the Sistine Chapel.
+    Is it open on Sundays?: The Vatican Museums and Gardens close on Sundays, except the last Sunday of each month for the Museums.
+
+- slugs: [necropolis-st-peters-tomb-skip-line-st-peters, vatican-scavi-st-peters-tomb]
+  route:
+    The Swiss Guard post: Meet your guide at the Arco delle Campane, left of the Basilica. The Swiss Guards check your names against the Vatican’s list and let you into the city.
+    Down into the necropolis: Stairs take you below the Basilica floor into a Roman street of tombs, buried when Constantine built the first St. Peter’s on top of it in the 4th century.
+    Pagan and Christian mausoleums: Family tombs still decorated with frescoes, stucco and mosaics, including one of the earliest Christian mosaics ever found.
+    St. Peter’s tomb: The red wall, the graffiti scratched by early pilgrims, and the bones found beside it, directly beneath the papal altar.
+    The Grottoes and the Basilica: You come up among the papal tombs beneath the high altar and walk straight into St. Peter’s Basilica, with no second queue.
+  faqs:
+    How long does the tour last?: About 1 hour 30 minutes underground with your guide, after which you can stay in St. Peter’s Basilica as long as you like.
+    How do the tickets work?: Only around 250 people a day are let into the Scavi, and the Vatican’s Excavations Office confirms every booking itself. We apply for your date as soon as you book. If your date isn’t granted, we offer you another or a full refund.
+    Is there an age limit?: Yes. The Excavations Office doesn’t admit children under 15, with no exceptions.
+    Do we need ID?: Yes. Tickets are issued in each guest’s name, and the Swiss Guards check the list at the gate. Bring a passport or ID card.
+    Is the tour suitable for people with limited mobility or claustrophobia?: No. The passages are narrow, low, warm and humid, with stairs, and there’s no lift. It isn’t suitable for wheelchairs or for anyone with claustrophobia.
+    What should we wear?: Shoulders and knees covered, as for the Basilica. Leave large bags at your hotel; there’s nowhere to store them.
+    Can we take photos?: No. Photos aren’t allowed in the Scavi. You can take photos again once you’re in the Basilica.
+    Do we see the Vatican Museums or the Sistine Chapel?: No. This tour is under and in St. Peter’s Basilica. The Museums are a separate visit.
+
+- slugs: [highlights-st-peters-basilica-dome-papal-tombs, st-peters-in-depth]
+  route:
+    Bernini’s colonnade: Your guide meets you at the end of Via della Conciliazione and walks you into St. Peter’s Square, held in the two arms of Bernini’s colonnade.
+    The Pietà: Michelangelo’s marble masterpiece, carved when he was twenty-four, the only work he ever signed.
+    Under the canopy: Bernini’s bronze baldacchino over the papal altar, the Chair of St. Peter, and the story of how a pope tore down a 1,200-year-old church to build this one.
+    The Vatican Grottoes: Down beneath the Basilica floor to the tombs of the popes, from St. Peter to John Paul II.
+    The dome climb: A lift to the roof, then 320 steps between the inner and outer shells to the lantern and the best view in Rome.
+  faqs:
+    How long does the tour last?: About 2 hours. After the dome you’re free to stay in the Basilica.
+    How hard is the dome climb?: After the lift to the roof terrace, it’s 320 steps, some in narrow passages that lean with the curve of the dome. It isn’t suitable for anyone with heart conditions, vertigo or claustrophobia. You can stop at the roof terrace instead.
+    Do we see the Sistine Chapel?: No. The Sistine Chapel is inside the Vatican Museums, a separate visit. This tour covers the Basilica, the Grottoes and the dome.
+    Do we skip the line?: Yes. Priority entry takes you past the queue in the square. Everyone still goes through the security check.
+    What should we wear?: Shoulders and knees must be covered, for men and women alike. Guards turn visitors away at the door.
+    Is the tour available on Wednesdays?: Yes, in the afternoon. The Basilica opens late on Wednesdays because of the Papal Audience in the square, so Wednesday tours start after it.
+    Is the tour suitable for children?: Yes, for children happy to climb stairs. The dome climb is the part they usually remember.
+    Is the tour wheelchair accessible?: The Basilica floor is, and the lift goes up to the roof terrace, but the dome steps and parts of the Grottoes aren’t. Contact us before booking.
+
+- slugs: [guided-vatican-gardens-skip-line-vatican-museums, vatican-gardens-in-depth]
+  faqs:
+    Where do we meet?: Opposite the Vatican Museums entrance at Viale Vaticano 100, 20 minutes before the start for security. Your guide will hold a Vatican Tours Inc sign.
+    Do we need ID?: Yes. Garden tickets are issued in each guest’s name and checked against a passport or ID card.
+    What should we wear?: Comfortable shoes for gravel paths and slopes, and a hat and water in summer. Shoulders and knees must be covered for the Sistine Chapel afterwards.
+    What happens if it rains?: The gardens stay open in light rain. In storms the Vatican may close them, and we’ll offer you a new date or a full refund.
+    Can we take photos?: Yes, throughout the gardens. In the Museums, photos are fine without flash, except in the Sistine Chapel.
+
+- slugs: [audience-tickets-assistance-on-site, papal-audience-tickets-assistance]
+  route:
+    Meet your assistant: At 07:30 at Piazza Pio XII, at the end of Via della Conciliazione. Your assistant hands you your tickets and an earpiece radio.
+    Through security: Your assistant knows which gate opens first and walks you through the airport-style checks before the crowds build up.
+    Find your place: Seats in the square are first come, first served. Arriving early means a good spot along the route of the Popemobile.
+    The Popemobile: Before the audience, the Pope rides through the square, often stopping to greet the crowd.
+    The audience and the blessing: A short teaching, greetings in several languages, and the Apostolic Blessing, which extends to the rosaries, medals and religious objects you bring.
+  faqs:
+    When does the Papal Audience take place?: On Wednesday mornings, usually at 09:00, in St. Peter’s Square or, in winter and bad weather, in the Paul VI Audience Hall. There are no audiences in July, and none when the Pope is travelling.
+    How long does it last?: Plan on about 3 hours. We meet at 07:30, the gates open around then, and the audience itself lasts about 1 hour 30 minutes from 09:00.
+    What if the audience is cancelled?: If the Vatican cancels your audience, because the Pope is travelling or unwell, we refund you in full.
+    Are the tickets free?: The Vatican doesn’t charge for audience tickets. What you pay for is our service; we apply for the tickets, collect them from the Prefecture of the Papal Household, meet you on the morning and see you through security and to your place.
+    Do we get seats near the front?: Seating is first come, first served, and reserved seats near the front aren’t included. Your assistant gets you in early, which gives you the best chance of a good spot.
+    What should we wear and bring?: Shoulders and knees covered, as in any Vatican basilica. Bring a hat, sunscreen and water in summer and a light jacket in winter; the square has little shade. Leave large bags, umbrellas and anything sharp at your hotel, as they won’t pass security.
+    Can our religious objects be blessed?: Yes. The Apostolic Blessing at the end of the audience extends to the rosaries, medals and crosses you bring with you.
+    Is it suitable for children and wheelchair users?: Yes. Children are welcome, and there’s a dedicated area for wheelchair users. Tell us when you book so we can request it.

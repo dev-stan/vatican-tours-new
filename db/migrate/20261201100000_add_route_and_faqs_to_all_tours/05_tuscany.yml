@@ -1,0 +1,87 @@
+# Tuscany, from Florence.
+
+- slugs: [tuscan-classic-towns-villages-countryside]
+  route:
+    Pickup in Florence: Your driver collects you from your hotel in central Florence and heads south into the Chianti hills.
+    Monteriggioni: A tiny village still enclosed by its 13th-century walls and towers.
+    Siena: Walk into the shell-shaped Piazza del Campo, where the Palio horse race is run, and on to the striped marble Cathedral with your guide.
+    Lunch in the hills: Your driver suggests a trattoria for lunch.
+    San Gimignano: The town of towers, for a gelato from one of Italy’s most famous gelaterias and the view over the Val d’Elsa, before the drive back to Florence.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door. Siena is about an hour’s drive from Florence.
+    Is lunch included?: No. Your driver will suggest a trattoria, and lunch is at your own expense.
+    Do we go inside Siena Cathedral?: Entry isn’t included, but you can buy a ticket on the day and go in. Shoulders and knees must be covered.
+    How much walking is there?: Mostly short walks in town centres, with some steep streets in Siena and San Gimignano.
+    Is the tour suitable for children?: Yes. The walls of Monteriggioni and the gelato in San Gimignano go down well. Tell us their ages so we can bring child seats.
+    Can we change the route?: On the private tour, yes. Tell your driver what interests you and the day bends to it.
+
+- slugs: [short-chianti-day-lunch-and-winery]
+  route:
+    The Via Chiantigiana: Out of Florence on the old Chianti road, through vineyards, olive groves and cypress-lined hills.
+    Greve and Panzano: Two Chianti villages, with stops for the views.
+    A family winery: A cellar tour and tasting with the people who make the wine.
+    A long Tuscan lunch: Pasta, local olive oil and the estate’s wine on a terrace above the vines, then back to Florence by mid-afternoon.
+  faqs:
+    How long does the tour last?: About 5 hours, door to door, so you’re back in Florence by mid-afternoon.
+    Is lunch included?: Yes, lunch with wine at the winery. Let us know about allergies or vegetarian diets when you book.
+    Can children come?: Yes. Guests under 18 get juice and local snacks instead of wine.
+    Can we buy wine to take home?: Yes, at the winery. It isn’t included in the price.
+    How much walking is there?: Very little; the cellar tour and short strolls in the villages.
+
+- slugs: [tuscan-classic-winery-tour-and-tasting]
+  route:
+    Siena: Piazza del Campo and the striped marble Cathedral, with a licensed guide.
+    Into the countryside: The drive through the vineyards to a family estate.
+    A private winery visit: A walk through the vineyard and the cellars with the family who makes the wine.
+    Tasting lunch: Chianti and Vernaccia, with Tuscan cheese and cured meats, at the winery.
+    San Gimignano: The town of towers above the vines, before the drive back to Florence.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door.
+    Is lunch included?: Yes, a tasting lunch at the winery. Let us know about allergies or vegetarian diets when you book.
+    Can children come?: Yes. Guests under 18 get juice and local snacks instead of wine.
+    Do we go inside Siena Cathedral?: Entry isn’t included, but you can buy a ticket on the day. Shoulders and knees must be covered.
+    Can we buy wine to take home?: Yes, at the winery. It isn’t included in the price.
+    How much walking is there?: Short walks in Siena and San Gimignano, with some steep streets.
+
+- slugs: [serious-wine-maker-brunello-and-chianti]
+  route:
+    A Chianti Classico estate: A walk through the vines and a barrel tasting in the cellar with the winemaker.
+    South to Montalcino: The road through the Val d’Orcia to the home of Brunello, made from Sangiovese alone and aged for at least five years before release.
+    A paired lunch among the vines: Lunch at a Montalcino estate, matched to their wines.
+    A vertical Brunello tasting: The same wine across several vintages, and what the years do to it.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door. Montalcino is about two hours’ drive from Florence.
+    Who is the guide?: A qualified sommelier who comes with you all day, not just a driver.
+    Is it suitable for beginners?: It’s designed for people who already enjoy wine and want to go deeper, but your sommelier will happily start from the basics.
+    Can children come?: It’s a wine-focused day, recommended for guests 18 and over.
+    Is lunch included?: Yes, a paired lunch at a Montalcino estate.
+    Can we ship wine home?: Most estates can ship wine for you; ask the winery on the day. Wine and shipping aren’t included in the price.
+
+- slugs: [lucca-pisa-and-leaning-tower]
+  route:
+    The Field of Miracles: In Pisa, your guide walks you across the green lawn that holds the Cathedral, the Baptistery and the Leaning Tower.
+    The Leaning Tower: Why it leans, why it hasn’t fallen, time for the photo everyone takes, and an optional climb to the top.
+    Lucca’s walls: The Renaissance ramparts, tree-lined and four kilometres round, to walk or cycle.
+    Piazza dell’Anfiteatro: An oval square built inside a Roman arena, before the drive back to Florence.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door. Pisa is about an hour’s drive from Florence.
+    Can we climb the Leaning Tower?: Yes, if you add it when you book; climb slots are limited. Children under 8 can’t climb.
+    Is lunch included?: No. Lucca has plenty of good trattorias, and your driver will suggest one.
+    Can we cycle in Lucca?: Yes. Bikes can be rented by the walls; rental isn’t included.
+    Is the tour suitable for children?: Yes. It’s mostly flat walking, Lucca is easy with strollers, and children love the tower.
+
+- slugs: [cinque-terre-adventure]
+  route:
+    The drive to La Spezia: Your driver collects you in Florence for the two-hour drive to the coast.
+    Riomaggiore: The harbour of the southernmost village, with your guide.
+    Manarola: The famous viewpoint over the coloured houses stacked on the rocks.
+    The coastal path or the boat: Fitter travellers can walk a path between two villages; weather permitting, part of the route is by boat.
+    Vernazza: The little square on the sea, with time for focaccia, pesto and a swim in summer.
+  faqs:
+    How long does the tour last?: About 8 hours, door to door. La Spezia is about two hours’ drive from Florence.
+    How do we get between the villages?: By the local train, with the Cinque Terre train pass included, and by boat when the sea allows.
+    Do we have to hike?: No. The coastal path is optional, for those who want it. Everyone else takes the train.
+    What if the sea is rough?: Boats don’t run in rough seas. Your guide adjusts the route on the day, using the train.
+    Is lunch included?: No. Boat tickets and lunch aren’t included.
+    Can we swim?: Yes, in summer. Bring swimwear and a towel.
+    How much walking is there?: Lots of steps and steep lanes in the villages. Wear comfortable shoes. It’s not suitable for wheelchairs or strollers.

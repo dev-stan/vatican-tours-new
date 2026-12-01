@@ -1,0 +1,154 @@
+# Florence.
+
+- slugs: [academy-self-guided-skip-the-line]
+  route:
+    Meet your host on Via Ricasoli: Our host waits at the Accademia’s reserved-entry door 15 minutes before your slot, with your tickets and a short printed guide.
+    The Prisoners: Michelangelo’s unfinished figures, struggling out of the marble along the gallery that leads to the David.
+    Michelangelo’s David: Stay as long as you like, circling the statue under the skylight of the Tribune built for it.
+    Florentine painting: The gallery of gold-ground altarpieces and early Renaissance panels, marked in your printed guide.
+    The musical instruments: The Medici collection of instruments, with a Stradivarius.
+  faqs:
+    Is this a guided tour?: No, it’s self-guided. Our host meets you at the door with your tickets and a printed guide, and inside you explore on your own.
+    How long does it take?: Most people spend 1 hour 30 minutes to 2 hours. There’s no time limit once you’re in.
+    Do we skip the line?: Yes. We book your time slot in advance, so you skip the ticket queue, which can take hours in high season. Everyone still goes through a short security check.
+    What if we’re late?: Timed slots can’t be moved on the day, and late arrivals may not be admitted. Aim to be at the door 15 minutes early.
+    Is the Accademia open every day?: It’s closed on Mondays.
+    Is it suitable for children and wheelchair users?: Yes. The gallery is step-free and small enough for children to enjoy. Strollers are allowed.
+    Can we take photos?: Yes, without flash.
+
+- slugs: [uffizi-self-guided-skip-the-line]
+  route:
+    Meet your host at door 1: Our host waits at the reserved entrance in Piazzale degli Uffizi 15 minutes before your slot, with your tickets and a printed guide.
+    The first rooms: Giotto’s gold-ground Madonna and the start of the Renaissance, room by room.
+    The Botticelli rooms: The Birth of Venus and Primavera, for as long as you like.
+    Leonardo and Michelangelo: Leonardo’s Annunciation and Michelangelo’s Doni Tondo, marked in your guide.
+    The windows over the Arno: Views of the river and the Ponte Vecchio from the top-floor corridor.
+  faqs:
+    Is this a guided tour?: No, it’s self-guided. Our host meets you at the door with your tickets and a printed guide, and inside you explore on your own.
+    How long does it take?: Allow at least 2 hours for the highlights. Your ticket lets you stay until closing.
+    Do we skip the line?: Yes. Your entry is reserved for a set time, so you skip the ticket queue. Everyone still goes through a security check.
+    What if we’re late?: Timed slots can’t be moved on the day, and late arrivals may not be admitted. Aim to be at the door 15 minutes early.
+    Is the Vasari Corridor included?: No. Look at our VIP Uffizi and Vasari Corridor tour for that.
+    Is the Uffizi open every day?: It’s closed on Mondays.
+    Is it suitable for children and wheelchair users?: Yes. There are lifts throughout and strollers are allowed. A café on the terrace makes a good break.
+    Can we take photos?: Yes, without flash.
+
+- slugs: [uffizi-masterpieces-small-group]
+  route:
+    Piazza della Signoria: Meet by the Fountain of Neptune, then walk past the queue into the Uffizi with your reserved entry.
+    Giotto and the gold grounds: Where the Renaissance begins, with Giotto’s Madonna and the altarpieces before him.
+    Botticelli: The Birth of Venus and Primavera, and the Medici who paid for them.
+    Leonardo da Vinci: The Annunciation and the unfinished Adoration of the Magi.
+    Michelangelo and Titian: The Doni Tondo, his only finished panel painting in Florence, and Titian’s Venus of Urbino.
+  faqs:
+    How long does the tour last?: About 2 hours. Your ticket is valid until closing, so you can stay on after the tour.
+    Do we skip the line?: Yes. Your entry is reserved, so you walk past the ticket queue. Everyone still goes through a security check.
+    Is the Vasari Corridor included?: No. Look at our VIP Uffizi and Vasari Corridor tour for that.
+    Is the Uffizi open every day?: It’s closed on Mondays, so the tour doesn’t run then.
+    Is the tour suitable for children and wheelchair users?: Yes. There are lifts throughout and strollers are allowed. Two hours is about right for children who enjoy art.
+    Can we take photos?: Yes, without flash.
+
+- slugs: [david-and-uffizi-small-group]
+  route:
+    The David at opening time: We start at the Accademia as the doors open, while it’s at its quietest, with the Prisoners and Michelangelo’s David.
+    Past the Duomo: A short walk past Brunelleschi’s dome and the Baptistery to the Uffizi.
+    Giotto and Botticelli: The Uffizi’s essentials begin with Giotto, then the Birth of Venus and Primavera.
+    Leonardo, Raphael and Caravaggio: The rest of the Renaissance and beyond, ending with Caravaggio’s Medusa.
+  faqs:
+    How long does the tour last?: About 3 hours, about half in each museum.
+    Do we skip the lines?: Yes, with reserved entry at both museums. Everyone still goes through the security checks.
+    Do we need ID?: Yes. Museum tickets are named. Bring a passport or ID card.
+    Does the tour run every day?: Not on Mondays, when both museums are closed.
+    Is the tour wheelchair accessible?: Yes. Both museums are step-free with lifts, and the walk between them is flat.
+    Is the tour suitable for children?: Older children, yes. It’s a full morning of art.
+    Where do we meet?: Piazza San Marco, by the statue of General Manfredo Fanti, 15 minutes before the start.
+
+- slugs: [vip-uffizi-and-vasari-corridor]
+  route:
+    The Uffizi highlights: Botticelli, Leonardo and Michelangelo, before you head for the corridor.
+    Into the Vasari Corridor: The Medici’s private passage, built in 1565 so the dukes could cross the city without meeting their subjects, open to a handful of small groups a day.
+    Over the Ponte Vecchio: Through the corridor’s small round windows you see the bridge and the Arno as the Medici saw them.
+    The Boboli Gardens: You come out in the Boboli Gardens behind Palazzo Pitti, where the tour ends.
+  faqs:
+    How long does the tour last?: About 2 hours 30 minutes. It ends at the Boboli Gardens, a 10-minute walk from the Ponte Vecchio.
+    How many people are in a group?: No more than 8 guests, as the corridor only lets in very small groups.
+    Is Palazzo Pitti included?: No. The tour ends at the Boboli Gardens. Palazzo Pitti and the gardens need their own ticket.
+    Is the tour wheelchair accessible?: Yes. The corridor has been adapted with lifts and is step-free. Tell us when you book.
+    Does the tour run every day?: Not on Mondays, when the Uffizi and the corridor are closed.
+    Can we take photos?: Yes, without flash, including through the corridor windows.
+
+- slugs: [vip-duomo-terraces-and-brunelleschi-dome]
+  route:
+    The Porta della Mandorla: Meet on the cathedral’s north side and go in through the side door with your guide.
+    The secret terraces: Walk the terraces along the cathedral roof, closed to regular visitors, with views straight down into the nave.
+    Vasari’s Last Judgment: The inner gallery around the base of the dome, with the fresco close enough to see brushstrokes.
+    Between the two shells: Climb between Brunelleschi’s inner and outer domes and see how he built it without scaffolding from the ground.
+    The lantern: The top of the dome, with all of Florence and the hills beyond.
+  faqs:
+    How long does the tour last?: About 2 hours, most of it climbing and on the terraces.
+    How hard is the climb?: 463 steps, some in narrow, steep passages. It isn’t suitable for anyone with heart conditions, vertigo or claustrophobia, and there’s no lift.
+    Is there an age limit?: Yes. Children under 8 can’t take part.
+    What should we wear?: Shoulders and knees must be covered. Comfortable shoes with a good grip.
+    Does the tour run every day?: Not on Sundays or religious holidays, when the dome climb is closed.
+    Is Giotto’s Bell Tower included?: No, it has a separate climb and ticket.
+    Can we bring a bag?: Only a small one. Large bags and backpacks aren’t allowed on the climb.
+
+- slugs: [essential-florence-part-one-academy]
+  route:
+    Into the Accademia: Your timed entry takes you straight into the gallery from Piazza San Marco.
+    The Prisoners: Michelangelo’s unfinished figures, and what they reveal about how he carved.
+    Michelangelo’s David: How a 26-year-old turned a block other sculptors had given up on into the symbol of a city, with time to circle the statue.
+    The Medici quarter: Down past the workshops and palaces of the Medici to the Duomo.
+    The Duomo and the Baptistery: Brunelleschi’s dome and Ghiberti’s Gates of Paradise from the best angles.
+    Piazza della Signoria: Florence’s civic heart, where the copy of the David stands on the spot the original was first unveiled.
+  faqs:
+    How long does the tour last?: About 3 hours, ending in Piazza della Signoria.
+    Do we go inside the Duomo?: No. You see the Duomo, the dome and the Baptistery from outside. Entry to the interiors isn’t included.
+    Does the tour run every day?: Not on Mondays, when the Accademia is closed.
+    How much walking is there?: About 2 km on flat, paved streets.
+    Is the tour suitable for children and wheelchair users?: Yes. The Accademia is fully step-free and the route is flat. Strollers are fine.
+    What are the other Essential Florence tours?: Four tours that together cover the city. Part One is the David and the centre; Part Two the Uffizi; Part Three the Oltrarno; Part Four Fra Angelico, Donatello and Giotto. Each stands alone.
+
+- slugs: [essential-florence-part-two-uffizi]
+  route:
+    Piazza della Repubblica: Meet under the arch in the old Roman forum, the centre of the city for two thousand years.
+    Orsanmichele: The grain market turned church, whose niches hold statues by Donatello and Verrocchio.
+    Piazza della Signoria: The Palazzo Vecchio and the statues of the Loggia, a few steps from the Uffizi.
+    The Uffizi without the queue: Reserved entry, then Giotto’s Madonna, Botticelli’s Birth of Venus and Primavera, Leonardo’s Annunciation and Michelangelo’s Doni Tondo.
+    The Ponte Vecchio view: The tour ends at the Uffizi’s top-floor windows above the Arno.
+  faqs:
+    How long does the tour last?: About 3 hours. Your Uffizi ticket is valid until closing, so you can stay on afterwards.
+    Do we need ID?: Yes. Uffizi tickets are named. Bring a passport or ID card.
+    Does the tour run every day?: Not on Mondays, when the Uffizi is closed.
+    Is the Vasari Corridor included?: No. Look at our VIP Uffizi and Vasari Corridor tour for that.
+    Is the tour suitable for children and wheelchair users?: Yes. The route is flat and the Uffizi has lifts throughout. Strollers are fine.
+    Can we take photos?: Yes, without flash.
+
+- slugs: [essential-florence-part-three-oltrarno]
+  route:
+    Ponte Santa Trinita: Meet on the Oltrarno side of the most elegant bridge in Florence, with the best view of the Ponte Vecchio.
+    Santo Spirito: Brunelleschi’s last church, and the piazza where the Oltrarno meets for an aperitivo.
+    The Brancacci Chapel: Masaccio’s frescoes, which taught the Renaissance to paint people with weight and feeling, and which Michelangelo came to copy.
+    An artisan workshop: A visit to a family workshop still working the old way.
+    Via Maggio: Florence’s street of palaces and antique dealers, ending near Palazzo Pitti.
+  faqs:
+    How long does the tour last?: About 3 hours, ending near Palazzo Pitti.
+    What if the Brancacci Chapel is closed?: Chapel visits are timed and limited to small groups. When it’s closed, we visit the frescoes of Santa Felicita instead.
+    Are Palazzo Pitti and the Boboli Gardens included?: No. The tour ends nearby, so they’re easy to visit afterwards with your own ticket.
+    How much walking is there?: About 3 km on flat streets, with cobblestones in places.
+    Is the tour suitable for children?: Yes. The workshop visit is a favourite with children. Strollers are fine.
+    What should we wear?: Shoulders and knees covered for the churches on the route.
+
+- slugs: [essential-florence-part-four-grand-masters]
+  route:
+    The Convent of San Marco: Fra Angelico painted a fresco in each friar’s cell to help them pray, and his Annunciation waits at the top of the stairs.
+    The Bargello: The old city prison turned sculpture museum, with Donatello’s bronze David, the first free-standing nude since antiquity.
+    Santa Croce: Giotto’s frescoes of St. Francis, which broke with the Middle Ages.
+    The tombs of the greats: Michelangelo, Galileo and Machiavelli, buried under one roof in Santa Croce.
+  faqs:
+    How long does the tour last?: About 3 hours, ending in Santa Croce.
+    Are entry tickets included?: Yes, entry to San Marco, the Bargello and Santa Croce.
+    What if a museum is closed?: San Marco and the Bargello close on some Mondays and Sundays. When one is closed, we adjust the route and let you know in advance.
+    What should we wear?: Santa Croce is a church, so shoulders and knees must be covered.
+    Is the tour wheelchair accessible?: Partly. The upper floor of San Marco, with the friars’ cells, is up a staircase. Contact us before booking and we’ll adapt the route.
+    Is the tour suitable for children?: Older children who enjoy art, yes.
