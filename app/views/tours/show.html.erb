@@ -1,4 +1,5 @@
-<% content_for :title, "#{@tour.title} — Vatican Tours Inc" %>
+<% faqs = @tour.tour_faqs.select { |faq| faq.answer.present? } %>
+<% tour_page_meta @tour, faqs: faqs %>
 <% if @booking_options %>
   <%# Room for the fixed mobile booking bar so it never covers the footer %>
   <% content_for :body_class, "max-lg:pb-[73px]" %>
@@ -7,403 +8,272 @@
 <% details = tour_finer_details(@tour) %>
 <% included, excluded = @tour.inclusions.partition(&:included) %>
 <% photos = @tour.photos.to_a %>
-<% tiles = photos.first(5) %>
-<% gallery_layout = case tiles.size
-                    when 1 then "grid-cols-1 grid-rows-1"
-                    when 2 then "grid-cols-2 grid-rows-1"
-                    when 3 then "grid-cols-[1.6fr_1fr] grid-rows-2"
-                    else "grid-cols-[1.6fr_1fr_1fr] grid-rows-2"
-                    end %>
-
-<%# Quick facts: [label, icon, value], shown in the strip under the gallery %>
-<% quick_facts = [
-     (["Format", '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 14c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4"/><path d="M10.5 2.7a2.5 2.5 0 0 1 0 4.6"/><path d="M12.3 10.3c1.1.6 1.9 1.8 2.2 3.7"/></svg>', tour_format(@tour)] if tour_format(@tour)),
-     ["Duration", '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4v4.3l2.6 1.6"/></svg>', tour_duration(@tour)],
-     ["Location", '<svg width="14" height="16" viewBox="0 0 14 15" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 14s5-4.6 5-8.2A5 5 0 0 0 2 5.8C2 9.4 7 14 7 14z"/><circle cx="7" cy="6" r="1.8"/></svg>', @tour.region],
-     (["Languages", '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 1.5c3.6 0 6.5 2.6 6.5 5.8S11.6 13 8 13c-.8 0-1.6-.1-2.3-.4L2 14.5l1-3.2C2.1 10.2 1.5 8.8 1.5 7.3 1.5 4.1 4.4 1.5 8 1.5z"/></svg>', "Live guide in #{tour_languages(@tour)}"] if @tour.languages.any?)
-   ].compact %>
+<% thumbs = photos.drop(1).first(3) %>
+<% reviews = @tour.reviews.to_a %>
+<% rating = @tour.average_rating %>
+<% sources = reviews.filter_map { |review| review.source.presence }.uniq %>
+<% guides = @tour.planning_guides.first(3) %>
+<% chips = tour_chips(@tour, group_capacity: @booking_options&.dig(:group, :max_guests)) %>
+<% section_class = "mt-14 border-t border-line pt-12 lg:mt-16 lg:pt-14" %>
+<% heading_class = "font-serif text-[clamp(26px,2.6vw,30px)] leading-[1.15] font-medium tracking-[-.3px]" %>
 
 <%# Header %>
 <%= render "shared/header", variant: :band, accent: @tour.region_color %>
 
-<%= tag.div class: "mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] px-6 lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-x-14", style: region_style(@tour),
+<%= tag.div class: "mx-auto max-w-[1180px] px-6 pb-20 lg:pb-28", style: region_style(@tour),
             data: (@booking_options ? { controller: "booking", booking_options_value: @booking_options.to_json,
                                         booking_today_value: Date.current.iso8601 } : {}) do %>
 
-  <%# Title, spanning both columns so the gallery and booking card line up beneath it %>
-  <div class="pt-8 pb-7 lg:col-span-2 lg:pt-10">
-    <nav aria-label="Breadcrumb">
-      <ol class="flex flex-wrap items-center gap-3 text-sm text-muted">
-        <li><%= link_to "Home", root_path, class: "hover:text-ink" %></li>
-        <li aria-hidden="true" class="text-[#c4bdb5]">/</li>
-        <li><%= link_to @tour.region, root_path(anchor: "tours"), class: "hover:text-ink" %></li>
-        <li aria-hidden="true" class="text-[#c4bdb5]">/</li>
-        <li class="text-ink" aria-current="page"><%= @tour.title %></li>
-      </ol>
-    </nav>
-
-    <p class="mt-6 text-sm font-semibold tracking-[.16em] text-region uppercase"><%= @tour.title %></p>
-    <h1 class="mt-4 font-serif text-[clamp(32px,4vw,46px)] leading-[1.1] font-medium tracking-[-.5px] text-pretty">
-      <%= @tour.subtitle.presence || @tour.title %>
-    </h1>
-  </div>
-
-  <%# Tour details %>
-  <div class="pb-16 lg:pb-28">
-    <%# Gallery %>
-    <% if photos.any? %>
-      <div data-controller="gallery">
-        <%# Phones: a swipeable row %>
-        <div class="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:hidden" role="group" aria-label="Tour photos">
-          <% photos.each_with_index do |photo, i| %>
-            <button type="button" class="h-[260px] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-[16px]"
-                    aria-label="View photo <%= i + 1 %> of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="<%= i %>">
-              <%= image_tag photo, alt: "", loading: (i.zero? ? "eager" : "lazy"), class: "size-full object-cover" %>
-            </button>
-          <% end %>
-        </div>
-
-        <%# Wider screens: one large photo beside a grid of up to four more %>
-        <div class="hidden h-[440px] gap-2 overflow-hidden rounded-[18px] md:grid <%= gallery_layout %>" role="group" aria-label="Tour photos">
-          <% tiles.each_with_index do |photo, i| %>
-            <button type="button" class="group relative cursor-pointer overflow-hidden <%= "row-span-2" if i.zero? && tiles.size >= 3 %> <%= "col-span-2" if i == 1 && tiles.size == 4 %>"
-                    aria-label="View photo <%= i + 1 %> of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="<%= i %>">
-              <%= image_tag photo, alt: "#{@tour.title}, photo #{i + 1}", loading: (i.zero? ? "eager" : "lazy"),
-                    class: "size-full object-cover transition-[filter] duration-200 group-hover:brightness-90" %>
-              <% if i == tiles.size - 1 && photos.size > tiles.size %>
-                <span class="absolute right-3 bottom-3 flex items-center gap-2 rounded-[10px] bg-ink/70 px-3 py-2 text-[15px] font-semibold text-white">
-                  +<%= photos.size - tiles.size %>
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.5" cy="6.5" r="1.3"/><path d="M14.5 11l-4-4-6.5 6.5"/></svg>
-                </span>
-              <% end %>
-            </button>
-          <% end %>
-        </div>
-
-        <%# Every photo, opened from any tile %>
-        <dialog class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ink p-0 text-white backdrop:bg-black/70"
-                aria-label="All photos of <%= @tour.title %>" data-gallery-target="dialog" data-action="close->gallery#closed">
-          <div class="sticky top-0 z-10 flex items-center justify-between gap-4 bg-ink/95 px-6 py-4">
-            <p class="text-[15px]"><%= @tour.title %> <span class="text-white/60">· <%= pluralize(photos.size, "photo") %></span></p>
-            <button type="button" class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
-                    aria-label="Close photos" autofocus data-action="gallery#close">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
-            </button>
-          </div>
-          <div class="mx-auto max-w-[960px] space-y-4 px-6 pb-12">
-            <% photos.each_with_index do |photo, i| %>
-              <%= image_tag photo, alt: "#{@tour.title}, photo #{i + 1}", loading: "lazy",
-                    class: "aspect-[3/2] w-full scroll-mt-20 rounded-[12px] object-cover", data: { gallery_target: "photo" } %>
+  <%# The top of the page: title, photos and the tour summary beside the booking card %>
+  <div class="grid grid-cols-[minmax(0,1fr)] <%= "lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-14" if @booking_options %>">
+    <div class="pt-8 lg:pt-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <% crumbs = tour_breadcrumbs(@tour) %>
+          <% crumbs.each_with_index do |(name, url), i| %>
+            <% if i == crumbs.size - 1 %>
+              <li class="text-ink" aria-current="page"><%= name %></li>
+            <% else %>
+              <li><%= link_to name, url, class: "underline decoration-1 underline-offset-2 hover:text-ink" %></li>
+              <li aria-hidden="true" class="text-[#b5ada5]">›</li>
             <% end %>
-          </div>
-        </dialog>
-      </div>
-    <% end %>
-
-    <%# Quick facts %>
-    <ul class="flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-line pb-6 text-[15px] <%= photos.any? ? "mt-6" : "mt-0" %>" aria-label="Tour at a glance">
-      <% quick_facts.each do |label, icon, value| %>
-        <li class="flex items-center gap-2.5">
-          <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-region-soft text-region"><%= icon.html_safe %></span>
-          <span><span class="sr-only"><%= label %>: </span><%= value %></span>
-        </li>
-      <% end %>
-    </ul>
-
-    <%# Highlights %>
-    <% if @tour.highlights.any? %>
-      <section class="mt-14 lg:mt-16" aria-labelledby="highlights-heading">
-        <h2 id="highlights-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">Tour Highlights</h2>
-        <div class="mt-12 grid gap-x-14 gap-y-10 sm:grid-cols-2">
-          <% @tour.highlights.each do |highlight| %>
-            <div>
-              <h3 class="text-[17px] font-semibold"><%= highlight.title %></h3>
-              <p class="mt-3 text-base leading-[1.5]"><%= highlight.body %></p>
-            </div>
-          <% end %>
-        </div>
-      </section>
-    <% end %>
-
-    <%# About this tour %>
-    <% if details.any? %>
-      <section class="mt-14 lg:mt-16" aria-labelledby="details-heading">
-        <h2 id="details-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">About This Tour</h2>
-        <div class="mt-8 space-y-6 text-base leading-[1.65]">
-          <% details.each do |paragraph| %>
-            <p><%= paragraph %></p>
-          <% end %>
-        </div>
-      </section>
-    <% end %>
-
-    <%# What you'll see on the route: numbered stops on a line %>
-    <% if @tour.route_stops.any? %>
-      <section class="mt-14 lg:mt-16" aria-labelledby="route-heading">
-        <h2 id="route-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">What You’ll See on the Route</h2>
-        <ol class="mt-10">
-          <% @tour.route_stops.each.with_index(1) do |stop, number| %>
-            <li class="relative flex gap-5 pb-10 last:pb-0">
-              <% unless number == @tour.route_stops.size %>
-                <span class="absolute top-9 bottom-1 left-[15px] w-px bg-line" aria-hidden="true"></span>
-              <% end %>
-              <span class="flex size-[31px] shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-white" aria-hidden="true"><%= number %></span>
-              <div class="pt-1">
-                <h3 class="text-[17px] font-semibold"><span class="sr-only">Stop <%= number %>: </span><%= stop.title %></h3>
-                <% if stop.body.present? %>
-                  <p class="mt-2 text-base leading-[1.6] text-muted"><%= stop.body %></p>
-                <% end %>
-              </div>
-            </li>
           <% end %>
         </ol>
-      </section>
-    <% end %>
+      </nav>
 
-    <%# What we think, and what travellers told us %>
-    <% if @tour.what_we_think.present? || @tour.what_customers_think.present? %>
-      <section class="relative mt-16 overflow-hidden rounded-[24px] bg-region-soft px-6 pt-8 pb-6 sm:px-9 sm:pt-10 sm:pb-8" aria-label="Our take on this tour">
-        <%# A Roman arch, drawn faintly behind the copy %>
-        <svg class="pointer-events-none absolute -top-8 -right-14 h-[240px] w-[212px] text-region/20 sm:-right-4" viewBox="0 0 300 340" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M30 340V150a120 120 0 0 1 240 0v190"/>
-          <path d="M70 340V155a80 80 0 0 1 160 0v185"/>
-          <path d="M110 340V160a40 40 0 0 1 80 0v180"/>
-        </svg>
+      <p class="mt-6 text-[13px] font-semibold tracking-[.16em] text-region uppercase"><%= @tour.tagline.presence || @tour.region %></p>
+      <h1 class="mt-3 font-serif text-[clamp(32px,4vw,44px)] leading-[1.12] font-medium tracking-[-.5px] text-pretty">
+        <%= @tour.title %><% if @tour.subtitle.present? %>: <%= @tour.subtitle %><% end %>
+      </h1>
 
-        <% if @tour.what_we_think.present? %>
-          <div class="relative max-w-[620px]">
-            <p class="flex items-center gap-3 text-[13px] font-semibold tracking-[.16em] text-ink/70 uppercase">
-              <span class="h-px w-8 bg-region" aria-hidden="true"></span>Our take
-            </p>
-            <h2 class="mt-3 font-serif text-[clamp(24px,2.6vw,30px)] leading-[1.15] font-medium tracking-[-.4px] text-balance">What we think about this tour</h2>
-            <p class="mt-3 text-base leading-[1.6] whitespace-pre-line"><%= @tour.what_we_think %></p>
+      <%# Rating summary, linked to the reviews %>
+      <% if rating %>
+        <p class="mt-4 flex flex-wrap items-center gap-2 text-[15px]">
+          <%= star_rating(rating, size: 16) %>
+          <span class="font-semibold"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></span>
+          <a href="#reviews" class="underline decoration-1 underline-offset-2 hover:text-region"><%= pluralize(reviews.size, "traveller review") %></a>
+        </p>
+      <% end %>
+
+      <%# Tour at a glance %>
+      <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tour at a glance">
+        <% chips.each do |chip| %>
+          <li class="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm"><%= chip %></li>
+        <% end %>
+      </ul>
+
+      <%# Gallery %>
+      <% if photos.any? %>
+        <div class="mt-7" data-controller="gallery">
+          <%# Phones: a swipeable row %>
+          <div class="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:hidden" role="group" aria-label="Tour photos">
+            <% photos.each_with_index do |photo, i| %>
+              <button type="button" class="h-[260px] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-[12px]"
+                      aria-label="View photo <%= i + 1 %> of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="<%= i %>">
+                <%= image_tag photo, alt: @tour.photo_alt(i), loading: (i.zero? ? "eager" : "lazy"), class: "size-full object-cover" %>
+              </button>
+            <% end %>
           </div>
-        <% end %>
 
-        <% if @tour.what_customers_think.present? %>
-          <figure class="relative rounded-[18px] bg-white px-5 pt-8 pb-5 sm:px-8 sm:pt-9 sm:pb-6 <%= @tour.what_we_think.present? ? "mt-8" : "mt-3" %>">
-            <span class="pointer-events-none absolute -top-7 left-4 font-serif text-[88px] leading-none text-region select-none sm:left-6" aria-hidden="true">“</span>
-            <h2 class="mt-3 font-serif text-[clamp(24px,2.6vw,30px)] leading-[1.15] font-medium tracking-[-.4px] text-balance">What travellers shared with us about this tour</h2>
-            <blockquote class="mt-3 border-l-2 border-region pl-4 text-base leading-[1.6] text-pretty italic">
-              <%= @tour.what_customers_think %>
-            </blockquote>
-            <% if @tour.customer_name.present? || @tour.customer_origin.present? %>
-              <figcaption class="mt-5 flex items-center gap-3">
-                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-region font-serif text-base font-medium text-white" aria-hidden="true">
-                  <%= (@tour.customer_name.presence || @tour.customer_origin).strip.first.upcase %>
-                </span>
-                <div>
-                  <% if @tour.customer_name.present? %><p class="text-[15px] font-semibold"><%= @tour.customer_name %></p><% end %>
-                  <% if @tour.customer_origin.present? %><p class="text-sm text-muted"><%= @tour.customer_origin %></p><% end %>
-                </div>
-              </figcaption>
-            <% end %>
-          </figure>
-        <% end %>
-      </section>
-    <% end %>
-
-    <%# Included %>
-    <% if @tour.inclusions.any? %>
-      <section class="mt-20" aria-labelledby="included-heading">
-        <h2 id="included-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">What’s Included</h2>
-        <div class="mt-8 grid gap-x-14 gap-y-4 text-base leading-[1.4] sm:grid-cols-2">
-          <ul class="space-y-4">
-            <% included.each do |item| %>
-              <li class="flex gap-4">
-                <svg class="mt-1 shrink-0 text-forest" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
-                <span><span class="sr-only">Included: </span><%= item.label %></span>
-              </li>
-            <% end %>
-          </ul>
-          <ul class="space-y-4 text-muted">
-            <% excluded.each do |item| %>
-              <li class="flex gap-4">
-                <svg class="mt-1 shrink-0 text-red-600" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
-                <span><span class="sr-only">Not included: </span><%= item.label %></span>
-              </li>
-            <% end %>
-          </ul>
-        </div>
-      </section>
-    <% end %>
-
-    <%# Good to know %>
-    <% if @tour.tour_facts.any? %>
-      <section class="mt-20" aria-labelledby="know-heading">
-        <h2 id="know-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">Good to Know</h2>
-        <dl>
-          <% @tour.tour_facts.each do |fact| %>
-            <div class="grid gap-2 border-b border-line py-5 sm:grid-cols-[35%_1fr] sm:gap-6">
-              <dt class="text-base font-semibold"><%= fact.label %></dt>
-              <dd class="text-base leading-[1.5] whitespace-pre-line"><%= fact.body %></dd>
-            </div>
-          <% end %>
-        </dl>
-      </section>
-    <% end %>
-
-    <%# FAQ: only questions with an answer %>
-    <% faqs = @tour.tour_faqs.select { |faq| faq.answer.present? } %>
-    <% if faqs.any? %>
-      <section class="mt-20" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">Frequently Asked Questions</h2>
-        <div>
-          <% faqs.each do |faq| %>
-            <details class="group border-b border-line">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-semibold [&::-webkit-details-marker]:hidden">
-                <%= faq.question %>
-                <svg class="shrink-0 transition-transform duration-200 group-open:rotate-45" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>
-              </summary>
-              <div class="space-y-4 pb-6 text-base leading-[1.6]">
-                <% faq.answer.split(/\n\s*\n/).each do |paragraph| %>
-                  <p class="whitespace-pre-line"><%= paragraph.strip %></p>
+          <%# Wider screens: one wide photo above a row of up to three more %>
+          <div class="hidden space-y-2 md:block" role="group" aria-label="Tour photos">
+            <button type="button" class="group block h-[380px] w-full cursor-pointer overflow-hidden rounded-[12px]"
+                    aria-label="View photo 1 of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="0">
+              <%= image_tag photos.first, alt: @tour.photo_alt(0), loading: "eager", fetchpriority: "high",
+                    class: "size-full object-cover transition-[filter] duration-200 group-hover:brightness-90" %>
+            </button>
+            <% if thumbs.any? %>
+              <div class="grid gap-2" style="grid-template-columns: repeat(<%= thumbs.size %>, minmax(0, 1fr))">
+                <% thumbs.each.with_index(1) do |photo, i| %>
+                  <button type="button" class="group relative h-[140px] cursor-pointer overflow-hidden rounded-[12px]"
+                          aria-label="View photo <%= i + 1 %> of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="<%= i %>">
+                    <%= image_tag photo, alt: @tour.photo_alt(i), loading: "lazy",
+                          class: "size-full object-cover transition-[filter] duration-200 group-hover:brightness-90" %>
+                    <% if i == thumbs.size && photos.size > thumbs.size + 1 %>
+                      <span class="absolute right-3 bottom-3 flex items-center gap-2 rounded-[8px] bg-ink/70 px-3 py-1.5 text-sm font-semibold text-white">
+                        +<%= photos.size - thumbs.size - 1 %>
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="5.5" cy="6.5" r="1.3"/><path d="M14.5 11l-4-4-6.5 6.5"/></svg>
+                      </span>
+                    <% end %>
+                  </button>
                 <% end %>
               </div>
-            </details>
-          <% end %>
-        </div>
-      </section>
-    <% end %>
+            <% end %>
+          </div>
 
-    <%# Useful links %>
-    <% if @tour.useful_links.any? %>
-      <section class="mt-20" aria-labelledby="links-heading">
-        <h2 id="links-heading" class="border-b border-ink/25 pb-4 font-serif text-[23px] font-medium text-muted-serif">Useful Links</h2>
-        <ul class="max-w-[440px]">
-          <% @tour.useful_links.each do |link| %>
-            <li class="border-b border-line">
-              <%= link_to link.url, class: "group flex items-center justify-between gap-6 py-4 text-base hover:text-region",
-                    **(link.external? ? { target: "_blank", rel: "noopener" } : {}) do %>
-                <%= link.label %>
-                <svg class="shrink-0 transition-transform duration-200 group-hover:translate-x-1" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          <%# Every photo, opened from any tile %>
+          <dialog class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ink p-0 text-white backdrop:bg-black/70"
+                  aria-label="All photos of <%= @tour.title %>" data-gallery-target="dialog" data-action="close->gallery#closed">
+            <div class="sticky top-0 z-10 flex items-center justify-between gap-4 bg-ink/95 px-6 py-4">
+              <p class="text-[15px]"><%= @tour.title %> <span class="text-white/60">· <%= pluralize(photos.size, "photo") %></span></p>
+              <button type="button" class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+                      aria-label="Close photos" autofocus data-action="gallery#close">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+              </button>
+            </div>
+            <div class="mx-auto max-w-[960px] space-y-4 px-6 pb-12">
+              <% photos.each_with_index do |photo, i| %>
+                <%= image_tag photo, alt: @tour.photo_alt(i), loading: "lazy",
+                      class: "aspect-[3/2] w-full scroll-mt-20 rounded-[12px] object-cover", data: { gallery_target: "photo" } %>
               <% end %>
-            </li>
-          <% end %>
-        </ul>
-      </section>
-    <% end %>
-  </div>
-
-  <% if @booking_options %>
-  <%# Booking card %>
-  <aside class="pb-28" aria-label="Book this tour">
-    <div class="sticky scroll-mt-6 rounded-[22px] bg-white p-[26px] transition-[top] duration-200" data-booking-target="card">
-      <%# Group/private toggle, only for tours that sell both %>
-      <% if @group_tickets.any? && @private_tickets.any? %>
-        <div class="mb-6 grid grid-cols-2 rounded-full bg-stepper p-1 text-sm" role="group" aria-label="Tour type">
-          <% { "group" => "Small Group", "private" => "Private" }.each do |mode, label| %>
-            <button type="button" class="cursor-pointer rounded-full py-2 transition-colors aria-pressed:bg-white aria-pressed:shadow-[0_1px_3px_rgba(0,0,0,.1)]"
-                    aria-pressed="<%= mode == "group" %>" data-mode="<%= mode %>"
-                    data-booking-target="mode" data-action="booking#selectMode"><%= label %></button>
-          <% end %>
+            </div>
+          </dialog>
         </div>
       <% end %>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 text-[15px] text-muted">
-        <span data-booking-target="fromPrice">Starting from <%= euros((@group_tickets.find(&:adult?) || @private_tickets.first).price_cents) %></span>
+      <%# About this tour %>
+      <% if details.any? %>
+        <section class="mt-12 border-t border-line pt-12" aria-labelledby="details-heading">
+          <h2 id="details-heading" class="<%= heading_class %>">About this tour</h2>
+          <div class="mt-6 space-y-5 text-base leading-[1.65]">
+            <% details.each do |paragraph| %>
+              <p><%= paragraph %></p>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+    </div>
+
+    <% if @booking_options %>
+      <%= render "tours/booking_card", tour: @tour, quote: reviews.first %>
+    <% end %>
+  </div>
+
+  <%# What you'll see on the route %>
+  <% if @tour.route_stops.any? %>
+    <section class="<%= section_class %>" aria-labelledby="route-heading">
+      <h2 id="route-heading" class="<%= heading_class %>">What you’ll see on the route</h2>
+      <ol class="mt-8 max-w-[720px] space-y-6">
+        <% @tour.route_stops.each.with_index(1) do |stop, number| %>
+          <li class="flex gap-4">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-stepper text-sm font-semibold" aria-hidden="true"><%= number %></span>
+            <div class="pt-1">
+              <h3 class="text-base font-semibold"><span class="sr-only">Stop <%= number %>: </span><%= stop.title %></h3>
+              <% if stop.body.present? %>
+                <p class="mt-1 text-[15px] leading-[1.55] text-muted"><%= stop.body %></p>
+              <% end %>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    </section>
+  <% end %>
+
+  <%# What travellers say %>
+  <% if reviews.any? %>
+    <section id="reviews" class="<%= section_class %> scroll-mt-6" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading" class="<%= heading_class %>">What travellers say</h2>
+      <div class="mt-6 flex items-center gap-4">
+        <p class="font-serif text-[44px] leading-none font-medium"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></p>
+        <div>
+          <%= star_rating(rating, size: 16) %>
+          <p class="mt-1 text-sm text-muted">
+            from <%= pluralize(reviews.size, "review") %><% if sources.any? %> · source: <%= sources.join(" / ") %><% end %>
+          </p>
+        </div>
       </div>
 
-      <div class="mt-5 space-y-5 border-b border-line pb-6">
-        <%# One stepper per group ticket type, or a single one for a private-only tour; in private mode the counts make up the party size. %>
-        <% @booking_options[:guests].each do |guest| %>
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <p id="guests-<%= guest[:id] %>-label" class="text-base"><%= guest[:name].pluralize %></p>
-              <p class="mt-0.5 text-[13px] text-muted" data-booking-target="note" data-guest="<%= guest[:id] %>"></p>
-            </div>
-            <div class="flex items-center" role="group" aria-labelledby="guests-<%= guest[:id] %>-label">
-              <button type="button" class="flex size-[34px] cursor-pointer items-center justify-center rounded-[6px] bg-stepper text-lg transition-opacity disabled:cursor-default disabled:opacity-40"
-                      aria-label="Remove one <%= guest[:name].downcase %>" data-step="down"
-                      data-booking-target="step" data-booking-guest-param="<%= guest[:id] %>" data-action="booking#decrement">–</button>
-              <span class="w-[38px] text-center text-lg" aria-live="polite" data-booking-target="count" data-guest="<%= guest[:id] %>"></span>
-              <button type="button" class="flex size-[34px] cursor-pointer items-center justify-center rounded-[6px] bg-stepper text-lg transition-opacity disabled:cursor-default disabled:opacity-40"
-                      aria-label="Add one <%= guest[:name].downcase %>" data-step="up"
-                      data-booking-target="step" data-booking-guest-param="<%= guest[:id] %>" data-action="booking#increment">+</button>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <% reviews.first(3).each do |review| %>
+          <figure class="flex flex-col rounded-[12px] border border-line bg-white p-5">
+            <p class="sr-only"><%= review.rating %> out of 5 stars</p>
+            <%= star_rating(review.rating) %>
+            <blockquote class="mt-3 text-[15px] leading-[1.55]"><%= review.body %></blockquote>
+            <figcaption class="mt-4 text-[13px] text-muted"><%= review.byline %></figcaption>
+          </figure>
+        <% end %>
+      </div>
+
+      <%# Not wired up yet: the full list comes later %>
+      <button type="button" class="mt-6 cursor-pointer rounded-[8px] border border-ink/40 bg-white px-5 py-2.5 text-sm font-semibold transition-colors hover:border-ink">
+        Show all <%= pluralize(reviews.size, "review") %>
+      </button>
+    </section>
+  <% end %>
+
+  <%# What's included / Not included %>
+  <% if @tour.inclusions.any? %>
+    <section class="<%= section_class %> grid gap-10 md:grid-cols-2" aria-label="What’s included">
+      <% [ [ "What’s included", included, "included-heading" ], [ "Not included", excluded, "excluded-heading" ] ].each do |title, items, id| %>
+        <% next if items.empty? %>
+        <div>
+          <h2 id="<%= id %>" class="<%= heading_class %>"><%= title %></h2>
+          <ul class="mt-5 list-disc space-y-2 pl-5 text-[15px] leading-[1.5] marker:text-muted">
+            <% items.each do |item| %>
+              <li><%= item.label %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+
+  <%# Good to know: three across, a short last row stretches to fill %>
+  <% if @tour.tour_facts.any? %>
+    <% facts = @tour.tour_facts.to_a %>
+    <% last_row = facts.size % 3 %>
+    <section class="<%= section_class %>" aria-labelledby="know-heading">
+      <h2 id="know-heading" class="<%= heading_class %>">Good to know</h2>
+      <dl class="mt-8 grid gap-3 md:grid-cols-6">
+        <% facts.each_with_index do |fact, i| %>
+          <% span = if i < facts.size - last_row then "md:col-span-2"
+                    elsif last_row == 2 then "md:col-span-3"
+                    else "md:col-span-6"
+                    end %>
+          <div class="rounded-[12px] bg-white p-5 <%= span %>">
+            <dt class="text-[15px] font-semibold"><%= fact.label %></dt>
+            <dd class="mt-1.5 text-sm leading-[1.55] whitespace-pre-line text-muted"><%= fact.body %></dd>
+          </div>
+        <% end %>
+      </dl>
+    </section>
+  <% end %>
+
+  <%# Plan your visit: Travel Advisor guides picked in the admin %>
+  <% if guides.any? %>
+    <section class="<%= section_class %>" aria-labelledby="plan-heading">
+      <h2 id="plan-heading" class="<%= heading_class %>">Plan your visit</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <% guides.each do |planning| %>
+          <%= link_to polymorphic_path(planning.article), class: "group flex flex-col rounded-[12px] border border-line bg-white p-5 transition-colors hover:border-ink/40" do %>
+            <span class="text-[11px] font-semibold tracking-[.14em] text-muted uppercase"><%= planning.kicker %></span>
+            <span class="mt-3 font-serif text-[19px] leading-[1.35] font-medium text-pretty"><%= planning.article.title %></span>
+            <span class="mt-auto pt-4 text-sm font-semibold">
+              Read the <%= planning.kicker.downcase %> <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <%# FAQ: every question a heading, all answers on the page %>
+  <% if faqs.any? %>
+    <section class="<%= section_class %>" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="<%= heading_class %>">Frequently asked questions</h2>
+      <div class="mt-6 gap-x-12 md:columns-2">
+        <% faqs.each do |faq| %>
+          <div class="break-inside-avoid border-b border-line py-4">
+            <h3 class="text-[15px] font-semibold"><%= faq.question %></h3>
+            <div class="mt-1 space-y-3 text-[15px] leading-[1.55] text-muted">
+              <% faq.answer.split(/\n\s*\n/).each do |paragraph| %>
+                <p class="whitespace-pre-line"><%= paragraph.strip %></p>
+              <% end %>
             </div>
           </div>
         <% end %>
       </div>
+    </section>
+  <% end %>
 
-      <%# Calendar %>
-      <div class="mt-6 rounded-[20px] border border-line px-3 pt-4 pb-2">
-        <div class="flex items-center justify-between px-2">
-          <button type="button" class="flex size-8 cursor-pointer items-center justify-center rounded-full hover:bg-stepper disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
-                  aria-label="Previous month" data-booking-target="prev" data-action="booking#previousMonth">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
-          </button>
-          <p class="text-[17px]" aria-live="polite" data-booking-target="month"></p>
-          <button type="button" class="flex size-8 cursor-pointer items-center justify-center rounded-full hover:bg-stepper disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
-                  aria-label="Next month" data-booking-target="next" data-action="booking#nextMonth">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-          </button>
-        </div>
-        <div class="mt-4 grid grid-cols-7 text-center text-[13px] text-muted" aria-hidden="true">
-          <% %w[Sun Mon Tue Wed Thu Fri Sat].each do |day| %><span><%= day %></span><% end %>
-        </div>
-        <div class="mt-2 grid grid-cols-7" data-booking-target="days"></div>
+  <% if @booking_options %>
+    <%# Mobile booking bar, hidden while the card itself is on screen %>
+    <div class="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 border-t border-line bg-white px-6 py-3 transition-transform duration-300 lg:hidden" data-booking-target="bar">
+      <div>
+        <p class="text-[17px] font-semibold" data-booking-target="barTotal"></p>
+        <p class="text-[13px] text-muted" data-booking-target="barDate"></p>
       </div>
-
-      <p class="mt-7 border-b border-line pb-4 text-[15px] font-medium tracking-[.12em] uppercase" aria-live="polite" data-booking-target="dateLabel"></p>
-
-      <%# Start times %>
-      <p id="times-label" class="mt-5 text-base">Start times</p>
-      <div class="mt-3 space-y-2.5" role="group" aria-labelledby="times-label" data-booking-target="slots"></div>
-
-      <div class="mt-6 flex items-baseline justify-between border-t border-line pt-6">
-        <span class="text-[15px] text-muted" data-booking-target="totalLabel"></span>
-        <span class="text-[24px] font-semibold" aria-live="polite" data-booking-target="total"></span>
-      </div>
-
-      <button type="button" class="mt-5 h-[52px] w-full cursor-pointer rounded-full bg-region text-base text-white transition-colors hover:bg-region-deep disabled:cursor-default disabled:opacity-40"
-              data-booking-target="bookButton" data-action="booking#book">Book Now</button>
-
-      <%# Contact details, expanded by Book Now. Turbo sets aria-busy on the form while it submits. %>
-      <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out data-expanded:grid-rows-[1fr]" data-booking-target="details" inert>
-        <div class="overflow-hidden">
-          <%= form_with scope: :booking, url: bookings_path, class: "group", data: { booking_target: "form" } do |form| %>
-            <div data-booking-target="fields"></div>
-
-            <p class="mt-6 text-base">Your details</p>
-            <div class="mt-3 space-y-3">
-              <% input_class = "mt-1 h-12 w-full rounded-[12px] border border-line bg-white px-4 text-base outline-none transition-colors placeholder:text-[#b5ada5] focus:border-ink/60" %>
-              <div>
-                <%= form.label :name, "Full name", class: "text-[13px] text-muted" %>
-                <%= form.text_field :name, required: true, autocomplete: "name", class: input_class, data: { booking_target: "name" } %>
-              </div>
-              <div>
-                <%= form.label :email, class: "text-[13px] text-muted" %>
-                <%= form.email_field :email, required: true, autocomplete: "email", class: input_class %>
-              </div>
-              <div>
-                <%= form.label :phone, "Phone", class: "text-[13px] text-muted" %>
-                <%= form.telephone_field :phone, required: true, autocomplete: "tel", placeholder: "Include your country code", class: input_class %>
-              </div>
-            </div>
-
-            <p id="booking-error" class="mt-4 text-[14px] leading-[1.4] text-terracotta-deep empty:hidden" role="alert"></p>
-
-            <button type="submit" class="mt-5 flex h-[52px] w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-region text-base text-white transition-colors hover:bg-region-deep group-aria-busy:cursor-wait group-aria-busy:bg-region/85">
-              <svg class="hidden size-5 animate-spin group-aria-busy:block" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-opacity=".3" stroke-width="2.5"/>
-                <path d="M21.5 12A9.5 9.5 0 0 0 12 2.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-              <span class="group-aria-busy:hidden">Request Booking · <span data-booking-target="submitTotal"></span></span>
-              <span class="hidden group-aria-busy:inline" role="status">Sending your request…</span>
-            </button>
-          <% end %>
-        </div>
-      </div>
+      <button type="button" class="h-12 cursor-pointer rounded-full bg-region px-7 text-base text-white transition-colors hover:bg-region-deep" data-action="booking#reveal">Choose a time</button>
     </div>
-  </aside>
-
-  <%# Mobile booking bar, hidden while the card itself is on screen %>
-  <div class="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 border-t border-line bg-white px-6 py-3 transition-transform duration-300 lg:hidden" data-booking-target="bar">
-    <div>
-      <p class="text-[17px] font-semibold" data-booking-target="barTotal"></p>
-      <p class="text-[13px] text-muted" data-booking-target="barDate"></p>
-    </div>
-    <button type="button" class="h-12 cursor-pointer rounded-full bg-region px-7 text-base text-white transition-colors hover:bg-region-deep" data-action="booking#reveal">Choose a time</button>
-  </div>
   <% end %>
 <% end %>

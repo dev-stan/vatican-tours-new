@@ -101,4 +101,84 @@ module ToursHelper
   def tour_finer_details(tour)
     tour.finer_details.to_s.split(/\n{2,}/).map(&:strip).compact_blank
   end
+
+  # The chips under the tour title: format (with group size), duration, guide languages, and whether entry is included.
+  # Kept in step with the booking card and the FAQ, which read the same records.
+  def tour_chips(tour, group_capacity: nil)
+    kinds = tour.offered_kinds
+    format =
+      if tour.tags.include?("self_guided") then "Self-guided"
+      elsif kinds.include?("group") && kinds.include?("private") then "Small group or private"
+      elsif kinds.include?("group") then [ "Small group", ("up to #{group_capacity}" if group_capacity) ].compact.join(" · ")
+      elsif kinds.include?("private") then "Private tour"
+      end
+    languages = tour.languages.map { |code| LANGUAGE_NAMES.fetch(code, code) }.join(" / ")
+    entry = tour.inclusions.any? { |item| item.included && item.label.match?(/\b(entry|admission|tickets?)\b/i) && !item.label.match?(/train/i) }
+
+    [ format, tour_duration(tour),
+      ("#{tour.tags.include?("self_guided") ? "Languages" : "Live guide"}: #{languages}" if languages.present?),
+      ("Entry tickets included" if entry) ].compact
+  end
+
+  # Five stars, the first `rating` (rounded) filled. Decorative: callers state the score in text.
+  def star_rating(rating, size: 14)
+    filled = rating.to_f.round
+    tag.span(class: "inline-flex gap-px text-star", aria: { hidden: true }) do
+      safe_join(5.times.map do |i|
+        tag.svg(tag.path(d: "M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z"),
+                width: size, height: size, viewBox: "0 0 16 16", fill: "currentColor",
+                class: ("text-line" if i >= filled))
+      end)
+    end
+  end
+
+  # Title, search snippet, canonical, Open Graph and structured data (Product with reviews, BreadcrumbList, FAQPage).
+  def tour_page_meta(tour, faqs:)
+    description = tour.meta_description.presence || tour.subtitle.presence || tour.tagline
+    description = description&.truncate(155, separator: " ")
+    title = tour.meta_title.presence || "#{tour.title} — #{PostsHelper::SITE_NAME}"
+    images = tour.photos.map { |photo| rails_blob_url(photo) }
+
+    content_for :title, title
+    content_for :description, description if description.present?
+    content_for :head, tag.link(rel: "canonical", href: tour_url(tour))
+    { "og:type" => "website", "og:site_name" => PostsHelper::SITE_NAME, "og:title" => title, "og:description" => description,
+      "og:url" => tour_url(tour), "og:image" => images.first }.each do |property, content|
+      content_for :head, tag.meta(property:, content:) if content.present?
+    end
+    content_for :head, tag.meta(name: "twitter:card", content: images.any? ? "summary_large_image" : "summary")
+    content_for :head, tour_structured_data(tour, description, images, faqs)
+  end
+
+  def tour_breadcrumbs(tour)
+    [ [ "Home", root_url ], [ tour.region, root_url(anchor: "tours") ], [ tour.title, tour_url(tour) ] ]
+  end
+
+  private
+    def tour_structured_data(tour, description, images, faqs)
+      price = tour.starting_price_cents
+      product = {
+        "@context": "https://schema.org", "@type": "Product",
+        name: tour.title, description: description.presence, image: images.presence, url: tour_url(tour),
+        brand: { "@type": "Organization", name: PostsHelper::SITE_NAME },
+        offers: ({ "@type": "Offer", price: format("%.2f", price / 100.0), priceCurrency: "EUR",
+                   availability: "https://schema.org/InStock", url: tour_url(tour) } if price),
+        aggregateRating: ({ "@type": "AggregateRating", ratingValue: tour.average_rating, reviewCount: tour.reviews.size,
+                            bestRating: 5 } if tour.reviews.any?),
+        review: tour.reviews.map do |review|
+          { "@type": "Review", author: { "@type": "Person", name: review.author_name }, reviewBody: review.body,
+            datePublished: review.reviewed_on&.iso8601, reviewRating: { "@type": "Rating", ratingValue: review.rating, bestRating: 5 } }.compact
+        end.presence
+      }.compact
+      breadcrumbs = {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: tour_breadcrumbs(tour).each_with_index.map { |(name, url), i| { "@type": "ListItem", position: i + 1, name:, item: url } }
+      }
+      faq = ({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: faqs.map { |item| { "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } } }
+      } if faqs.any?)
+      # to_json escapes <, > and &, so the JSON can't close the script tag.
+      tag.script([ product, breadcrumbs, faq ].compact.to_json.html_safe, type: "application/ld+json")
+    end
 end

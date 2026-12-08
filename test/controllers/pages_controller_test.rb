@@ -46,8 +46,13 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     Tour.published.each do |tour|
-      assert_select "article a[href=?]", tour_path(tour), text: tour.title
+      assert_select "article a[href=?]", tour_path(tour, guests: 1), text: tour.title
     end
+  end
+
+  test "card links carry the travellers picker's party to the tour page" do
+    get root_path(guests: 3, children: 1)
+    assert_select "article a[data-tour-link][href=?]", tour_path(tours(:ancient_rome), guests: 3, children: 1)
   end
 
   test "?region= opens the home page on that region's tab" do
@@ -79,7 +84,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       get path
       assert_select "header nav a[href=?]", travel_tips_path
       assert_select "header nav a[href=?]", newsletter_articles_path
-      assert_select "header nav a[href=?]", blog_posts_path, count: 0
+      assert_select "header nav a[href=?]", blog_posts_path
       assert_select "footer a[href=?]", travel_tips_path
       assert_select "footer a[href=?]", blog_posts_path
       assert_select "header nav a[href=?]", about_path

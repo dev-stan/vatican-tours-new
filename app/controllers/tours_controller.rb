@@ -2,7 +2,8 @@ class ToursController < ApplicationController
   MORE_TOURS = 3
 
   def show
-    @tour = Tour.published.with_attached_photos.includes(:highlights, :route_stops, :inclusions, :tour_facts, :tour_faqs, :useful_links, :ticket_types)
+    @tour = Tour.published.with_attached_photos.includes(:route_stops, :inclusions, :tour_facts, :tour_faqs, :ticket_types, :reviews,
+                          planning_articles: :article)
                 .find_by!(slug: params[:slug])
     ticket_types = @tour.ticket_types.to_a
     # The booking card sells group tickets priced from an adult ticket, a private option, or both.
@@ -11,6 +12,7 @@ class ToursController < ApplicationController
     @private_tickets = @tour.private_tickets
     if @group_tickets.any? || @private_tickets.any?
       @booking_options = booking_options(@tour, @group_tickets, @private_tickets)
+      @booking_options[:party] = party_from_params if params[:guests].present?
     end
   end
 
@@ -26,6 +28,13 @@ class ToursController < ApplicationController
   end
 
   private
+    # The party picked on the home page (?guests= is the whole party, ?children= how many of them are children),
+    # which the booking card starts with. Bounds as PagesController's; the card clamps it to the tour's own limits.
+    def party_from_params
+      guests = params[:guests].to_i.clamp(1, PagesController::MAX_GROUP_SIZE)
+      { guests:, children: params[:children].to_i.clamp(0, guests - 1) }
+    end
+
     # Everything the booking card needs: ticket prices per kind the tour sells and the bookable departures,
     # grouped by Rome date. Party-size checks against seats_left happen in the browser and again in Bookings::Create.
     # `guests` are the steppers: the group tickets, or a single "Guest" for a private-only tour.

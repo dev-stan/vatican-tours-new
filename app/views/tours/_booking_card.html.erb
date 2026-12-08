@@ -1,0 +1,127 @@
+<%# locals: (tour:, quote: nil) -%>
+<%# The booking card beside the tour summary. Driven by the booking controller on the page wrapper. %>
+<aside class="pt-10" aria-label="Book this tour">
+  <div class="sticky scroll-mt-6 rounded-[16px] border border-line bg-white p-6 transition-[top] duration-200" data-booking-target="card">
+    <%# Group/private toggle, only for tours that sell both %>
+    <% if @group_tickets.any? && @private_tickets.any? %>
+      <div class="mb-5 grid grid-cols-2 rounded-full bg-stepper p-1 text-sm" role="group" aria-label="Tour type">
+        <% { "group" => "Small Group", "private" => "Private" }.each do |mode, label| %>
+          <button type="button" class="cursor-pointer rounded-full py-2 transition-colors aria-pressed:bg-white aria-pressed:shadow-[0_1px_3px_rgba(0,0,0,.1)]"
+                  aria-pressed="<%= mode == "group" %>" data-mode="<%= mode %>"
+                  data-booking-target="mode" data-action="booking#selectMode"><%= label %></button>
+        <% end %>
+      </div>
+    <% end %>
+
+    <p class="text-[15px] text-muted" data-booking-target="fromPrice">
+      From <span class="font-serif text-[32px] leading-none font-medium text-ink"><%= euros((@group_tickets.find(&:adult?) || @private_tickets.first).price_cents) %></span>
+    </p>
+
+    <%# One stepper per group ticket type, or a single one for a private-only tour; in private mode the counts make up the party size. %>
+    <p class="mt-6 text-sm font-semibold">Guests</p>
+    <div class="mt-3 space-y-4">
+      <% @booking_options[:guests].each do |guest| %>
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p id="guests-<%= guest[:id] %>-label" class="text-[15px]"><%= guest[:name].pluralize %></p>
+            <p class="mt-0.5 text-[13px] text-muted" data-booking-target="note" data-guest="<%= guest[:id] %>"></p>
+          </div>
+          <div class="flex items-center" role="group" aria-labelledby="guests-<%= guest[:id] %>-label">
+            <button type="button" class="flex size-[34px] cursor-pointer items-center justify-center rounded-[8px] bg-stepper text-lg transition-opacity disabled:cursor-default disabled:opacity-40"
+                    aria-label="Remove one <%= guest[:name].downcase %>" data-step="down"
+                    data-booking-target="step" data-booking-guest-param="<%= guest[:id] %>" data-action="booking#decrement">–</button>
+            <span class="w-[38px] text-center text-lg" aria-live="polite" data-booking-target="count" data-guest="<%= guest[:id] %>"></span>
+            <button type="button" class="flex size-[34px] cursor-pointer items-center justify-center rounded-[8px] bg-stepper text-lg transition-opacity disabled:cursor-default disabled:opacity-40"
+                    aria-label="Add one <%= guest[:name].downcase %>" data-step="up"
+                    data-booking-target="step" data-booking-guest-param="<%= guest[:id] %>" data-action="booking#increment">+</button>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <%# The total sits by the steppers, so it updates in view as the party changes %>
+    <div class="mt-5 flex items-baseline justify-between rounded-[10px] bg-stepper/60 px-4 py-3">
+      <span class="text-[15px] text-muted" data-booking-target="totalLabel"></span>
+      <span class="text-[22px] font-semibold" aria-live="polite" data-booking-target="total"></span>
+    </div>
+
+    <%# Preferred date: a field that opens the calendar %>
+    <p id="date-label" class="mt-6 text-sm font-semibold">Preferred date</p>
+    <button type="button" class="mt-2 flex h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-line bg-white px-4 text-left text-[15px] transition-colors hover:border-ink/40 aria-expanded:border-ink/60 disabled:cursor-default disabled:text-muted disabled:hover:border-line"
+            aria-labelledby="date-label date-value" aria-expanded="false" aria-controls="booking-calendar"
+            data-booking-target="dateToggle" data-action="booking#toggleCalendar">
+      <span id="date-value" data-booking-target="dateLabel"></span>
+      <svg class="shrink-0 text-muted" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg>
+    </button>
+
+    <div id="booking-calendar" class="mt-2 rounded-[12px] border border-line px-2 pt-3 pb-1" data-booking-target="calendar" hidden>
+      <div class="flex items-center justify-between px-1">
+        <button type="button" class="flex size-8 cursor-pointer items-center justify-center rounded-full hover:bg-stepper disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
+                aria-label="Previous month" data-booking-target="prev" data-action="booking#previousMonth">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <p class="text-base" aria-live="polite" data-booking-target="month"></p>
+        <button type="button" class="flex size-8 cursor-pointer items-center justify-center rounded-full hover:bg-stepper disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
+                aria-label="Next month" data-booking-target="next" data-action="booking#nextMonth">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+      </div>
+      <div class="mt-3 grid grid-cols-7 text-center text-[13px] text-muted" aria-hidden="true">
+        <% %w[Sun Mon Tue Wed Thu Fri Sat].each do |day| %><span><%= day %></span><% end %>
+      </div>
+      <div class="mt-1 grid grid-cols-7" data-booking-target="days"></div>
+    </div>
+
+    <%# Start times %>
+    <p id="times-label" class="mt-6 text-sm font-semibold">Start time</p>
+    <div class="mt-2 space-y-2" role="group" aria-labelledby="times-label" data-booking-target="slots"></div>
+
+    <button type="button" class="mt-6 h-[52px] w-full cursor-pointer rounded-full bg-region text-base text-white transition-colors hover:bg-region-deep disabled:cursor-default disabled:opacity-40"
+            data-booking-target="bookButton" data-action="booking#book">Book Now</button>
+
+    <%# Contact details, expanded by Book Now. Turbo sets aria-busy on the form while it submits. %>
+    <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out data-expanded:grid-rows-[1fr]" data-booking-target="details" inert>
+      <div class="overflow-hidden">
+        <%= form_with scope: :booking, url: bookings_path, class: "group", data: { booking_target: "form" } do |form| %>
+          <div data-booking-target="fields"></div>
+
+          <p class="mt-6 text-sm font-semibold">Your details</p>
+          <div class="mt-3 space-y-3">
+            <% input_class = "mt-1 h-12 w-full rounded-[10px] border border-line bg-white px-4 text-base outline-none transition-colors placeholder:text-[#b5ada5] focus:border-ink/60" %>
+            <div>
+              <%= form.label :name, "Full name", class: "text-[13px] text-muted" %>
+              <%= form.text_field :name, required: true, autocomplete: "name", class: input_class, data: { booking_target: "name" } %>
+            </div>
+            <div>
+              <%= form.label :email, class: "text-[13px] text-muted" %>
+              <%= form.email_field :email, required: true, autocomplete: "email", class: input_class %>
+            </div>
+            <div>
+              <%= form.label :phone, "Phone", class: "text-[13px] text-muted" %>
+              <%= form.telephone_field :phone, required: true, autocomplete: "tel", placeholder: "Include your country code", class: input_class %>
+            </div>
+          </div>
+
+          <p id="booking-error" class="mt-4 text-[14px] leading-[1.4] text-terracotta-deep empty:hidden" role="alert"></p>
+
+          <button type="submit" class="mt-5 flex h-[52px] w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-region text-base text-white transition-colors hover:bg-region-deep group-aria-busy:cursor-wait group-aria-busy:bg-region/85">
+            <svg class="hidden size-5 animate-spin group-aria-busy:block" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-opacity=".3" stroke-width="2.5"/>
+              <path d="M21.5 12A9.5 9.5 0 0 0 12 2.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="group-aria-busy:hidden">Request Booking · <span data-booking-target="submitTotal"></span></span>
+            <span class="hidden group-aria-busy:inline" role="status">Sending your request…</span>
+          </button>
+        <% end %>
+      </div>
+    </div>
+
+    <%# One review beside the booking button %>
+    <% if quote %>
+      <figure class="mt-6 border-t border-line pt-5">
+        <blockquote class="font-serif text-[17px] leading-[1.45]">“<%= quote.body.truncate(140, separator: " ") %>”</blockquote>
+        <figcaption class="mt-2 text-[13px] text-muted"><%= [ quote.author_name, quote.author_origin.presence ].compact.join(", ") %></figcaption>
+      </figure>
+    <% end %>
+  </div>
+</aside>

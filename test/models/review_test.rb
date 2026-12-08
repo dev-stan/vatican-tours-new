@@ -1,0 +1,24 @@
+require "test_helper"
+
+class ReviewTest < ActiveSupport::TestCase
+  test "needs a name, a review and a rating from 1 to 5" do
+    review = tours(:ancient_rome).reviews.new(rating: 6)
+    assert_not review.valid?
+    assert_includes review.errors[:author_name], "can't be blank"
+    assert_includes review.errors[:body], "can't be blank"
+    assert_includes review.errors[:rating], "must be in 1..5"
+  end
+
+  test "byline leaves out what isn't known" do
+    review = Review.new(author_name: "Tom", author_origin: "London, UK", reviewed_on: Date.new(2026, 9, 14))
+    assert_equal "Tom · London, UK · September 2026", review.byline
+    assert_equal "Tom", Review.new(author_name: "Tom").byline
+  end
+
+  test "the tour averages its ratings to one decimal" do
+    tour = tours(:ancient_rome)
+    assert_nil tour.average_rating
+    [ 5, 5, 4 ].each { |rating| tour.reviews.create!(author_name: "Guest", rating:, body: "Good.") }
+    assert_equal 4.7, tour.reload.average_rating
+  end
+end

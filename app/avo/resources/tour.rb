@@ -27,11 +27,11 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :duration_minutes, as: :number, name: "Duration (minutes)"
     field :subtitle, as: :text, hide_on: :index
     field :tagline, as: :text, hide_on: :index
-    field :what_we_think, as: :textarea, hide_on: :index, help: "Our take on the tour, shown in the orange card on the tour page."
-    field :what_customers_think, as: :textarea, hide_on: :index, help: "A traveller quote for the same card. Leave out the quotation marks."
-    field :customer_name, as: :text, hide_on: :index, help: "Who said it, e.g. Betty & Peter."
-    field :customer_origin, as: :text, hide_on: :index, help: "Where they are from, e.g. London, UK."
-    field :finer_details, as: :textarea, hide_on: :index, help: "Shown under \"About This Tour\". Leave a blank line between paragraphs."
+    field :finer_details, as: :textarea, hide_on: :index, help: "Shown under \"About this tour\". Leave a blank line between paragraphs."
+    field :meta_title, as: :text, hide_on: :index,
+          help: "The title in Google results, up to 60 characters. Leave blank for \"<title> — Vatican Tours Inc\"."
+    field :meta_description, as: :textarea, hide_on: :index,
+          help: "The snippet under it in Google results, up to 155 characters. Leave blank to use the subtitle."
     field :meeting_point, as: :text, hide_on: :index
     field :languages, as: :select, multiple: true, hide_on: :index,
           options: ToursHelper::LANGUAGE_NAMES.invert.slice(*ToursHelper::LANGUAGE_NAMES.values_at(*::Tour::LANGUAGES))
@@ -40,15 +40,17 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :tags, as: :select, multiple: true, hide_on: :index,
           options: ::Tour::TAGS.index_by { |tag| ToursHelper::TAG_CATEGORIES.fetch(tag, tag.humanize) }
     field :photos, as: :files, hide_on: :index, help: "The first photo is the tour's main image."
+    field :photo_alts, as: :textarea, hide_on: :index, name: "Photo descriptions",
+          help: "Alt text for search engines and screen readers: one line per photo, in the same order, e.g. Roman mausoleums in the necropolis beneath St. Peter's Basilica."
 
     field :ticket_types, as: :has_many
     field :departures, as: :has_many
-    field :highlights, as: :has_many
     field :inclusions, as: :has_many
     field :route_stops, as: :has_many, name: "What you’ll see on the route"
     field :tour_facts, as: :has_many, name: "Good to know"
     field :tour_faqs, as: :has_many, name: "FAQ"
-    field :useful_links, as: :has_many
+    field :reviews, as: :has_many, name: "What travellers say"
+    field :planning_articles, as: :has_many, name: "Plan your visit"
     field :bookings, as: :has_many
   end
 end

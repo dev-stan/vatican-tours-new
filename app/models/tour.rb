@@ -18,6 +18,8 @@ class Tour < ApplicationRecord
   has_many :route_stops, -> { order(:position) }, dependent: :destroy
   has_many :tour_faqs, -> { order(:position) }, dependent: :destroy
   has_many :useful_links, -> { order(:position) }, dependent: :destroy
+  has_many :reviews, -> { order(:position, :id) }, dependent: :destroy
+  has_many :planning_articles, -> { order(:position, :id) }, dependent: :destroy
   has_many :ticket_types, -> { order(:position) }, dependent: :destroy
   has_many :departures, dependent: :restrict_with_error
   has_many :bookings, dependent: :restrict_with_error
@@ -38,6 +40,9 @@ class Tour < ApplicationRecord
   validates :slug, presence: true, uniqueness: true, format: { with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/ }
   validates :code, uniqueness: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
   validates :duration_minutes, numericality: { only_integer: true, greater_than: 0 }
+  # Longer ones get cut off in search results.
+  validates :meta_title, length: { maximum: 60 }
+  validates :meta_description, length: { maximum: 155 }
   validate :languages_are_known, :tags_are_known, :badge_is_tagged
 
   # Tours carrying ALL of the given tags. Tags live in a json array (SQLite has no
@@ -87,6 +92,21 @@ class Tour < ApplicationRecord
 
   def offered_kinds
     ticket_types.map(&:kind).uniq
+  end
+
+  # Mean star rating, to one decimal; nil without reviews.
+  def average_rating
+    (reviews.sum(&:rating).to_f / reviews.size).round(1) if reviews.any?
+  end
+
+  # The live articles under "Plan your visit", in order.
+  def planning_guides
+    planning_articles.select { |planning| planning.article&.live? }
+  end
+
+  # The alt text for the photo at `index`, from photo_alts (one line per photo, in order).
+  def photo_alt(index)
+    photo_alts.to_s.lines.map(&:strip)[index].presence || "#{title}, photo #{index + 1}"
   end
 
   private

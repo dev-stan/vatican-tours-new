@@ -27,6 +27,8 @@ class AdminTest < ActionDispatch::IntegrationTest
     records << tours(:ancient_rome).route_stops.create!(title: "Behind the walls")
     records << tours(:ancient_rome).tour_faqs.create!(question: "Is this tour private?")
     records << tours(:ancient_rome).useful_links.create!(label: "Villa Lante", url: "/tours/villa-lante")
+    records << tours(:ancient_rome).reviews.create!(author_name: "Luke & Ann", rating: 5, body: "A hidden gem.")
+    records << tours(:ancient_rome).planning_articles.create!(article: travel_tips(:meet_the_pope))
 
     records.each do |record|
       base = "/admin/resources/#{record.model_name.route_key}"

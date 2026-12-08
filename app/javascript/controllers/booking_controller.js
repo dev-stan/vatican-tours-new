@@ -5,14 +5,15 @@ const DAY_LABEL = { weekday: "long", month: "long", day: "numeric", year: "numer
 const FEW_LEFT = 4
 const CLOCK_ICON = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4v4.3l2.6 1.6"/></svg>`
 
-// Tour page booking card: group/private toggle (for tours selling both), guest steppers, a calendar and start times built from
+// Tour page booking card: group/private toggle (for tours selling both), guest steppers, a calendar (opened from the
+// "Preferred date" field, closed again once a day is picked) and start times built from
 // the tour's bookable departures, and a running total. Book Now expands the contact form, which Turbo
 // submits to BookingsController. On wide screens the card sticks like Airbnb's: a card taller than
 // the window scrolls until its bottom is in view, then holds there.
 export default class extends Controller {
   static targets = [
     "card", "mode", "fromPrice", "count", "step", "note",
-    "month", "prev", "next", "days", "dateLabel", "slots", "total", "totalLabel",
+    "dateToggle", "calendar", "month", "prev", "next", "days", "dateLabel", "slots", "total", "totalLabel",
     "bookButton", "details", "form", "fields", "name", "submitTotal",
     "bar", "barTotal", "barDate"
   ]
@@ -22,11 +23,12 @@ export default class extends Controller {
     this.options = this.optionsValue
     this.mode = this.options.group ? "group" : "private"
     this.adult = this.tickets.find(ticket => ticket.adult)
-    this.guests = Object.fromEntries(this.tickets.map(ticket => [ticket.id, ticket === this.adult ? Math.min(2, this.maxGuests) : 0]))
+    this.guests = this.startingParty()
     this.today = parseDate(this.todayValue)
     this.month = firstOfMonth(this.today)
     this.date = null
     this.departure = null
+    this.calendarOpen = false
 
     // A page restored from Turbo's cache may still have the form open, or busy from the last submit.
     this.collapseDetails()
@@ -41,6 +43,20 @@ export default class extends Controller {
       this.barObserver = new IntersectionObserver(([entry]) => this.barTarget.classList.toggle("translate-y-full", entry.isIntersecting))
       this.barObserver.observe(this.cardTarget)
     }
+  }
+
+  // Two adults, or the party picked on the home page (options.party): its children go on the first child ticket
+  // (all on the adult one when the tour has none), within the tour's group size.
+  startingParty() {
+    const guests = Object.fromEntries(this.tickets.map(ticket => [ticket.id, 0]))
+    const party = this.options.party
+    const child = this.tickets.find(ticket => !ticket.adult)
+    const children = party && child ? party.children : 0
+    const adults = party ? party.guests - children : 2
+
+    guests[this.adult.id] = Math.max(1, Math.min(adults, this.maxGuests))
+    if (child) guests[child.id] = Math.max(0, Math.min(children, this.maxGuests - guests[this.adult.id]))
+    return guests
   }
 
   disconnect() {
@@ -88,9 +104,17 @@ export default class extends Controller {
     this.renderCalendar()
   }
 
+  toggleCalendar() {
+    this.calendarOpen = !this.calendarOpen
+    this.renderCalendarState()
+    if (this.calendarOpen) this.calendarTarget.querySelector("[aria-pressed=true]")?.focus()
+  }
+
   selectDate(event) {
     this.date = parseDate(event.currentTarget.dataset.date)
+    this.calendarOpen = false
     this.render()
+    this.dateToggleTarget.focus()
   }
 
   selectSlot(event) {
@@ -128,7 +152,7 @@ export default class extends Controller {
     const size = this.partySize
 
     this.modeTargets.forEach(button => button.setAttribute("aria-pressed", button.dataset.mode === this.mode))
-    this.fromPriceTarget.textContent = group ? `Starting from ${money(this.adult.price_cents)}` : this.privatePriceLabel
+    this.fromPriceTarget.innerHTML = group ? priceHeadline("From", this.adult.price_cents, "per guest") : this.privatePriceLabel
 
     this.noteTargets.forEach(note => {
       const ticket = this.ticket(note.dataset.guest)
@@ -144,6 +168,7 @@ export default class extends Controller {
     })
 
     this.renderCalendar()
+    this.renderCalendarState()
     this.renderSlots()
     this.renderSummary()
     this.renderFields()
@@ -184,6 +209,13 @@ export default class extends Controller {
       </button>`
     }
     this.daysTarget.innerHTML = html
+  }
+
+  renderCalendarState() {
+    const open = this.calendarOpen && Boolean(this.date)
+    this.calendarTarget.hidden = !open
+    this.dateToggleTarget.setAttribute("aria-expanded", open)
+    this.dateToggleTarget.disabled = !this.date
   }
 
   renderSlots() {
@@ -300,7 +332,7 @@ export default class extends Controller {
 
   get privatePriceLabel() {
     const [first, ...rest] = this.options.private.tiers
-    return `${rest.length ? "From " : ""}${money(first.price_cents)} per group`
+    return priceHeadline(rest.length ? "From" : "", first.price_cents, "per group")
   }
 
   get departures() {
@@ -337,6 +369,11 @@ function sameDay(a, b) {
 function money(cents) {
   const fraction = cents % 100 ? 2 : 0
   return `€${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: fraction, maximumFractionDigits: fraction })}`
+}
+
+// "From €95 per guest", the price set large.
+function priceHeadline(before, cents, after) {
+  return `${before} <span class="font-serif text-[32px] leading-none font-medium text-ink">${money(cents)}</span> ${after}`
 }
 
 function plural(count, word) {

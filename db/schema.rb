@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_110000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -146,6 +146,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_100000) do
     t.check_constraint "status IN ('draft', 'published')", name: "newsletter_articles_status_valid"
   end
 
+  create_table "planning_articles", force: :cascade do |t|
+    t.integer "tour_id", null: false
+    t.string "article_type", null: false
+    t.integer "article_id", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["article_type", "article_id"], name: "index_planning_articles_on_article"
+    t.index ["tour_id"], name: "index_planning_articles_on_tour_id"
+  end
+
   create_table "promoted_tours", force: :cascade do |t|
     t.string "post_type", null: false
     t.integer "post_id", null: false
@@ -156,6 +167,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_100000) do
     t.datetime "updated_at", null: false
     t.index ["post_type", "post_id", "position"], name: "index_promoted_tours_on_post_type_and_post_id_and_position"
     t.index ["tour_id"], name: "index_promoted_tours_on_tour_id"
+  end
+
+  create_table "reviews", force: :cascade do |t|
+    t.integer "tour_id", null: false
+    t.string "author_name", null: false
+    t.string "author_origin"
+    t.integer "rating", null: false
+    t.text "body", null: false
+    t.date "reviewed_on"
+    t.string "source"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tour_id"], name: "index_reviews_on_tour_id"
+    t.check_constraint "rating BETWEEN 1 AND 5", name: "reviews_rating_range"
   end
 
   create_table "route_stops", force: :cascade do |t|
@@ -228,6 +254,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_100000) do
     t.text "what_customers_think"
     t.string "customer_name"
     t.string "customer_origin"
+    t.string "meta_title"
+    t.string "meta_description"
+    t.text "photo_alts"
     t.index ["code"], name: "index_tours_on_code", unique: true
     t.index ["slug"], name: "index_tours_on_slug", unique: true
     t.index ["status"], name: "index_tours_on_status"
@@ -271,7 +300,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_100000) do
   add_foreign_key "highlights", "tours"
   add_foreign_key "inclusions", "tours"
   add_foreign_key "newsletter_articles", "tours", on_delete: :nullify
+  add_foreign_key "planning_articles", "tours"
   add_foreign_key "promoted_tours", "tours", on_delete: :cascade
+  add_foreign_key "reviews", "tours"
   add_foreign_key "route_stops", "tours"
   add_foreign_key "ticket_types", "tours"
   add_foreign_key "tour_facts", "tours"

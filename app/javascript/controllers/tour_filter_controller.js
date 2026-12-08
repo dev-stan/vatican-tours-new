@@ -171,8 +171,21 @@ export default class extends Controller {
     this.adultsIncrementTarget.disabled = full
     this.childrenIncrementTarget.disabled = full
     this.travellersLabelTarget.textContent = `${this.size} traveller${this.size === 1 ? "" : "s"}`
-    this.cardTargets.forEach(card => this.reprice(card))
+    this.cardTargets.forEach(card => {
+      this.reprice(card)
+      this.relink(card)
+    })
     this.syncUrl()
+  }
+
+  // The card's link opens the tour with the same party: ?guests= (the whole party) and ?children=.
+  relink(card) {
+    const link = card.querySelector("[data-tour-link]")
+    if (!link) return
+    const url = new URL(link.href)
+    url.searchParams.set("guests", this.size)
+    this.childrenValue > 0 ? url.searchParams.set("children", this.childrenValue) : url.searchParams.delete("children")
+    link.href = url.pathname + url.search
   }
 
   // Card prices for the group size, as ToursHelper#tour_card_prices renders them: Group is the adult ticket times the

@@ -147,7 +147,7 @@
     </div>
 
     <div class="mt-9 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-[30px]">
-      <%= render partial: "tours/card", collection: @tours, as: :tour, locals: { guests: @guests } %>
+      <%= render partial: "tours/card", collection: @tours, as: :tour, locals: { guests: @guests, children: @children } %>
     </div>
 
     <p class="my-[60px] text-center font-serif text-lg text-muted-serif italic" data-tour-filter-target="empty" hidden>

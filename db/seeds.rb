@@ -2,6 +2,8 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
+require_relative "migrate/20261208100300_add_placeholder_reviews_to_tours" unless defined?(AddPlaceholderReviewsToTours)
+
 CANCELLATION = "Cancellations made less than 7 days before the tour are non-refundable.\nPre-booked admission tickets are non-refundable, regardless of the cancellation date."
 CLOSED_DAYS = ->(from, to) { (from.year..to.year).flat_map { |year| [ Date.new(year, 12, 25), Date.new(year, 1, 1) ] } }
 
@@ -102,6 +104,14 @@ YAML.load_file(Rails.root.join("db/seeds/tours.yml")).each do |data|
   tour.ticket_types.where.not(id: kept).delete_all
 
   attach_photos(tour, data.fetch("photos", []))
+
+  # Lorem ipsum reviews until real ones are entered in the admin; a tour's own reviews are never touched.
+  if tour.reviews.none?
+    AddPlaceholderReviewsToTours::REVIEWS.each_with_index do |(author_name, author_origin, rating, body), position|
+      tour.reviews.create!(author_name:, author_origin:, rating:, body:, position:,
+                           reviewed_on: Date.new(2026, 10 - position, 1), source: "Own bookings")
+    end
+  end
 
   # Departures only for the kinds the tour sells; unbooked ones of a kind it no longer sells go.
   kinds = tickets.map { |ticket| ticket[:kind] }.uniq

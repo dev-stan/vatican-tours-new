@@ -19,53 +19,99 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
 
   test "tour page shows the tour's own content" do
     tour = tours(:ancient_rome)
-    tour.update!(what_we_think: "The pitch.", finer_details: "First detail.\n\nSecond detail.",
-                 what_customers_think: "No lines, please.", customer_name: "Betty & Peter", customer_origin: "London, UK")
-    tour.highlights.create!(title: "Palatine Hill", body: "Where Rome began.")
+    tour.update!(finer_details: "First detail.\n\nSecond detail.", tagline: "Two Thousand Years")
     tour.inclusions.create!(label: "Licensed guide", included: true)
+    tour.inclusions.create!(label: "Priority entry to the Colosseum", included: true)
     tour.inclusions.create!(label: "Hotel pickup", included: false)
     tour.tour_facts.create!(label: "Bring ID", body: "Tickets are checked at the gate.")
 
     get tour_path(tour)
 
     assert_select "title", "Ancient Rome Walking Tour — Vatican Tours Inc"
-    assert_select "h1", "Skip the Colosseum queue."
-    assert_select "li", /Private or Group/
-    assert_select "li", /Live guide in English/
-    assert_select "h3", "Palatine Hill"
-    assert_select "h2", "What we think about this tour"
-    assert_select "p", "The pitch."
-    assert_select "blockquote", /No lines, please\./
-    assert_select "figcaption p", "Betty & Peter"
-    assert_select "figcaption p", "London, UK"
+    assert_select "h1", "Ancient Rome Walking Tour: Skip the Colosseum queue."
+    assert_select "nav[aria-label=Breadcrumb] li[aria-current=page]", "Ancient Rome Walking Tour"
+    assert_select "ul[aria-label='Tour at a glance'] li", /Small group or private/
+    assert_select "ul[aria-label='Tour at a glance'] li", "3 hours"
+    assert_select "ul[aria-label='Tour at a glance'] li", "Live guide: English"
+    assert_select "ul[aria-label='Tour at a glance'] li", "Entry tickets included"
     assert_select "#details-heading ~ div p", 2
-    assert_select "li", /Included: Licensed guide/
-    assert_select "li", /Not included: Hotel pickup/
+    assert_select "#included-heading ~ ul li", 2
+    assert_select "#excluded-heading ~ ul li", "Hotel pickup"
     assert_select "dt", "Bring ID"
   end
 
-  test "tour page shows the route, answered FAQs and useful links" do
+  test "tour page shows the route and every answered FAQ as a heading" do
     tour = tours(:ancient_rome)
     tour.route_stops.create!(title: "Behind the walls", body: "Gravel paths and umbrella pines.", position: 0)
     tour.route_stops.create!(title: "The dome from the garden", position: 1)
     tour.tour_faqs.create!(question: "Is this tour private?", answer: "Yes.\n\nOnly your group.", position: 0)
     tour.tour_faqs.create!(question: "How much does it cost?", position: 1)
-    tour.useful_links.create!(label: "Villa Lante", url: "/tours/villa-lante", position: 0)
-    tour.useful_links.create!(label: "Vatican site", url: "https://www.vatican.va", position: 1)
 
     get tour_path(tour)
 
     assert_select "#route-heading ~ ol li", 2
     assert_select "#route-heading ~ ol h3", /Behind the walls/
     assert_select "#route-heading ~ ol p", "Gravel paths and umbrella pines."
-    assert_select "details summary", 1
-    assert_select "details summary", /Is this tour private\?/
-    assert_select "details p", 2
-    assert_select "a[href='/tours/villa-lante']:not([target])", /Villa Lante/
-    assert_select "a[href='https://www.vatican.va'][target=_blank]", /Vatican site/
+    assert_select "#faq-heading ~ div h3", 1
+    assert_select "#faq-heading ~ div h3", "Is this tour private?"
+    assert_select "#faq-heading ~ div p", 2
+
+    faq = structured_data.find { |item| item["@type"] == "FAQPage" }
+    assert_equal [ "Is this tour private?" ], faq["mainEntity"].map { |question| question["name"] }
   end
 
-  test "tour page leaves out the route, FAQ and links sections when they are empty" do
+  test "tour page shows reviews with the rating summary, a quote by the booking button and the schema" do
+    tour = tours(:ancient_rome)
+    tour.reviews.create!(author_name: "Luke & Ann", author_origin: "Chicago, USA", rating: 5, body: "A hidden gem.",
+                         reviewed_on: Date.new(2026, 10, 1), source: "Google", position: 0)
+    3.times { |i| tour.reviews.create!(author_name: "Guest #{i}", rating: 4, body: "Lovely.", position: i + 1) }
+
+    get tour_path(tour)
+
+    assert_select "a[href='#reviews']", "4 traveller reviews"
+    assert_select "#reviews figure", 3
+    assert_select "#reviews figcaption", "Luke & Ann · Chicago, USA · October 2026"
+    assert_select "#reviews p", /from 4 reviews · source: Google/
+    assert_select "#reviews button", /Show all 4 reviews/
+    assert_select "aside figure blockquote", "“A hidden gem.”"
+
+    product = structured_data.find { |item| item["@type"] == "Product" }
+    assert_equal 4.3, product.dig("aggregateRating", "ratingValue")
+    assert_equal 4, product.dig("aggregateRating", "reviewCount")
+    assert_equal 4, product["review"].size
+    assert_equal "EUR", product.dig("offers", "priceCurrency")
+  end
+
+  test "tour page links to live planning articles, in order" do
+    tour = tours(:ancient_rome)
+    tour.planning_articles.create!(article: blog_posts(:papal_tickets), position: 1)
+    tour.planning_articles.create!(article: travel_tips(:meet_the_pope), position: 0)
+    tour.planning_articles.create!(article: travel_tips(:draft_tip), position: 2)
+
+    get tour_path(tour)
+
+    assert_select "#plan-heading ~ div a", 2
+    assert_select "#plan-heading ~ div a:first-child[href=?]", travel_tip_path(travel_tips(:meet_the_pope)), text: /Read the guide/
+    assert_select "#plan-heading ~ div a[href=?]", blog_post_path(blog_posts(:papal_tickets)), text: /Read the article/
+  end
+
+  test "tour page carries its search snippet, canonical link, Open Graph tags and breadcrumbs schema" do
+    tour = tours(:ancient_rome)
+    tour.update!(meta_title: "Ancient Rome Tour with Colosseum Entry", meta_description: "Skip the line.")
+
+    get tour_path(tour)
+
+    assert_select "title", "Ancient Rome Tour with Colosseum Entry"
+    assert_select "meta[name=description][content=?]", "Skip the line."
+    assert_select "link[rel=canonical][href=?]", tour_url(tour)
+    assert_select "meta[property='og:title'][content=?]", "Ancient Rome Tour with Colosseum Entry"
+    assert_select "meta[property='og:url'][content=?]", tour_url(tour)
+
+    breadcrumbs = structured_data.find { |item| item["@type"] == "BreadcrumbList" }
+    assert_equal [ "Home", "Rome", "Ancient Rome Walking Tour" ], breadcrumbs["itemListElement"].map { |item| item["name"] }
+  end
+
+  test "tour page leaves out empty sections" do
     tour = tours(:ancient_rome)
     tour.tour_faqs.create!(question: "Unanswered?")
 
@@ -74,7 +120,24 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "#route-heading", 0
     assert_select "#faq-heading", 0
-    assert_select "#links-heading", 0
+    assert_select "#reviews", 0
+    assert_select "#plan-heading", 0
+    assert_select "a[href='#reviews']", 0
+    assert_not structured_data.any? { |item| item["@type"] == "FAQPage" }
+  end
+
+  test "the booking card starts with the party picked on the home page, within bounds" do
+    get tour_path(tours(:ancient_rome), guests: 3, children: 1)
+    options = JSON.parse(css_select("[data-controller=booking]").first["data-booking-options-value"])
+    assert_equal({ "guests" => 3, "children" => 1 }, options["party"])
+
+    get tour_path(tours(:ancient_rome), guests: 99, children: 200)
+    options = JSON.parse(css_select("[data-controller=booking]").first["data-booking-options-value"])
+    assert_equal({ "guests" => 20, "children" => 19 }, options["party"])
+
+    get tour_path(tours(:ancient_rome))
+    options = JSON.parse(css_select("[data-controller=booking]").first["data-booking-options-value"])
+    assert_nil options["party"]
   end
 
   test "private-only tours sell private tours priced by party size, without the group option" do
@@ -103,7 +166,6 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller=booking]", 0
     assert_select "aside", 0
     # Sections without content are left out.
-    assert_select "#highlights-heading", 0
     assert_select "#details-heading", 0
   end
 
@@ -164,4 +226,9 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     get booked_tour_path(tours(:food_tour), booking.signed_id(purpose: :confirmation))
     assert_redirected_to tour_path(tours(:food_tour))
   end
+
+  private
+    def structured_data
+      JSON.parse(css_select("script[type='application/ld+json']").first.text)
+    end
 end
