@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_140000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -165,6 +165,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_110000) do
     t.string "label"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "subtitle"
+    t.decimal "hours", precision: 3, scale: 1
+    t.string "badge"
     t.index ["post_type", "post_id", "position"], name: "index_promoted_tours_on_post_type_and_post_id_and_position"
     t.index ["tour_id"], name: "index_promoted_tours_on_tour_id"
   end

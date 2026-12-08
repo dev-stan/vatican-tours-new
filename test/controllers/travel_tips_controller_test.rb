@@ -32,6 +32,31 @@ class TravelTipsControllerTest < ActionDispatch::IntegrationTest
     assert_select "article a[href=?]", blog_post_path(blog_posts(:future_post)), count: 0
   end
 
+  test "booking buttons with hours show as numbered tour cards with a time bar" do
+    tip = travel_tips(:meet_the_pope)
+    promoted_tours(:guide_main).update!(label: "Vatican Museums", subtitle: "Museums & Sistine Chapel", hours: 2.5)
+    tip.promoted_tours.create!(tour: tours(:food_tour), position: 3, label: "The Ultimate Full-Day Experience",
+                               hours: 8, badge: "Most complete")
+    get travel_tip_path(tip)
+    assert_response :success
+
+    assert_select "ol[aria-label=Tours] > li", count: 2
+    assert_select "ol[aria-label=Tours] > li:first-child a[href=?]", tour_path(tours(:ancient_rome)) do
+      assert_select "span", "Vatican Museums"
+      assert_select "span", "Museums & Sistine Chapel"
+      assert_select "span", "2.5"
+      assert_select "span[style=?]", "width: 31.3%"
+      assert_select "span", /View tour/
+    end
+    assert_select "ol[aria-label=Tours] > li:last-child a[href=?]", tour_path(tours(:food_tour)) do
+      assert_select "span", "Most complete"
+      assert_select "span", "8"
+      assert_select "span[style=?]", "width: 100.0%"
+    end
+    assert_select "a[href=?]", tour_path(tours(:draft_tour)), count: 0
+    assert_select "p", /Visiting times are indicative/
+  end
+
   test "a guide describes itself to search engines" do
     get travel_tip_path(travel_tips(:meet_the_pope))
     article, breadcrumbs = JSON.parse(css_select("script[type='application/ld+json']").first.text)

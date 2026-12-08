@@ -83,8 +83,13 @@ YAML.load_file(Rails.root.join("db/seeds/tours.yml")).each do |data|
   tickets = []
   if prices["adult"]
     tickets << { kind: "group", name: "Adult", min_age: 18, max_age: nil, max_guests: nil, price_cents: prices["adult"] * 100 }
-    tickets << { kind: "group", name: "Child", min_age: 6, max_age: 17, max_guests: nil, price_cents: prices["child"] * 100 }
-    tickets << { kind: "group", name: "Infant", min_age: 0, max_age: 5, max_guests: nil, price_cents: 0 }
+    if prices["teen"] # For tours that admit no one under 15, e.g. the Scavi.
+      tickets << { kind: "group", name: "Teenager", min_age: 15, max_age: 17, max_guests: nil, price_cents: prices["teen"] * 100 }
+    end
+    if prices["child"] # Without a child price there are no Child/Infant tickets.
+      tickets << { kind: "group", name: "Child", min_age: 6, max_age: 17, max_guests: nil, price_cents: prices["child"] * 100 }
+      tickets << { kind: "group", name: "Infant", min_age: 0, max_age: 5, max_guests: nil, price_cents: 0 }
+    end
   end
   case prices["private"]
   when Array # One private ticket per party size.

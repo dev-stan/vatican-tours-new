@@ -1972,7 +1972,7 @@
     Age limit: The Excavations Office does not admit children under 15.
     Underground: The passages are narrow, warm, and humid. Not suitable for anyone with claustrophobia or limited mobility.
     Booking ahead: Tickets are confirmed by the Vatican. If your date isn’t granted we’ll offer another or a full refund.
-  prices: { adult: 0, child: 0 }
+  prices: { adult: 95, teen: 95 }
   times: ["09:00", "11:00", "14:30"]
   days: [mon, tue, wed, thu, fri, sat]
   capacity: 12

@@ -1,7 +1,9 @@
 <%# locals: (post:) -%>
-<%# Booking buttons for the tours picked in the admin. The first is the main one. %>
+<%# Booking buttons for the tours picked in the admin. The first is the main one. Buttons with hours show as tour cards. %>
 <% promotions = post.bookable_promotions %>
-<% if promotions.any? %>
+<% if promotions.any?(&:card?) %>
+  <%= render "posts/tour_cards", promotions: promotions %>
+<% elsif promotions.any? %>
   <div class="mt-10 flex flex-col items-start gap-3" aria-label="Book">
     <% promotions.each_with_index do |promotion, i| %>
       <%= link_to promotion.button_label, tour_path(promotion.tour),

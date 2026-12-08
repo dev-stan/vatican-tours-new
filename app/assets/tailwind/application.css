@@ -16,6 +16,9 @@
   --color-rome-soft: #fdf1e7;
   --color-terracotta: #dc9a72;
   --color-terracotta-deep: #93421f;
+  --color-gold: #c8892b;
+  --color-gold-deep: #a96f1c;
+  --color-gold-soft: #faf4ea;
 }
 
 /* A tour's region accent, from Tour::REGION_COLORS via style="--region: …" (ToursHelper#region_style). */
