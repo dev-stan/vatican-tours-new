@@ -22,6 +22,9 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :title, as: :text, link_to_record: true
     field :status, as: :select, options: ::Tour.statuses.keys.index_by(&:humanize), format_display_using: -> { value.to_s.humanize },
           help: "Only published tours appear on the site."
+    field :photos, as: :files, hide_on: :index, accept: "image/*", help: "The first photo is the tour's main image."
+    field :photo_alts, as: :textarea, hide_on: :index, name: "Photo descriptions",
+          help: "Alt text for search engines and screen readers: one line per photo, in the same order, e.g. Roman mausoleums in the necropolis beneath St. Peter's Basilica."
     field :slug, as: :text, hide_on: :index, help: "The tour's web address: /tours/<slug>. Changing it breaks old links."
     field :region, as: :select, options: PagesController::REGIONS.excluding("All Regions").index_by(&:itself)
     field :duration_minutes, as: :number, name: "Duration (minutes)"
@@ -43,9 +46,6 @@ class Avo::Resources::Tour < Avo::BaseResource
           options: ::Tour.badges.keys.index_by { |badge| ToursHelper::BADGE_LABELS.fetch(badge, badge.humanize) }
     field :tags, as: :select, multiple: true, hide_on: :index,
           options: ::Tour::TAGS.index_by { |tag| ToursHelper::TAG_CATEGORIES.fetch(tag, tag.humanize) }
-    field :photos, as: :files, hide_on: :index, help: "The first photo is the tour's main image."
-    field :photo_alts, as: :textarea, hide_on: :index, name: "Photo descriptions",
-          help: "Alt text for search engines and screen readers: one line per photo, in the same order, e.g. Roman mausoleums in the necropolis beneath St. Peter's Basilica."
 
     field :ticket_types, as: :has_many
     field :departures, as: :has_many
