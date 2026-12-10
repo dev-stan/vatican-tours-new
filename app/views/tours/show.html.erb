@@ -165,9 +165,9 @@
       <h2 id="reviews-heading" class="<%= heading_class %>">What travellers say</h2>
       <div class="mt-6 flex items-center gap-4">
         <p class="font-serif text-[44px] leading-none font-medium"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></p>
-        <div>
+        <div class="flex flex-col gap-1">
           <%= star_rating(rating, size: 16) %>
-          <p class="mt-1 text-sm text-muted">
+          <p class="text-sm leading-none text-muted">
             from <%= pluralize(reviews.size, "review") %>
           </p>
         </div>
