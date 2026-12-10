@@ -1,5 +1,5 @@
 <%# locals: (post:, cta:) -%>
-<article class="relative flex flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_1px_2px_rgba(0,0,0,.04)]">
+<article class="relative flex flex-col overflow-hidden rounded-[14px] border border-line bg-white">
   <div class="relative h-56 bg-black/[.04]">
     <% if post.hero_image.attached? %>
       <%= image_tag post.hero_image, alt: "", loading: "lazy", class: "absolute inset-0 block size-full object-cover" %>

@@ -2,7 +2,7 @@ class Tour < ApplicationRecord
   LANGUAGES = %w[en es fr it de pt].freeze
   TAGS = %w[self_guided with_kids wheelchair transfers day_trip cruises food_and_cooking wine active].freeze
 
-  # Each region's accent: the tour card tint on the home page, the quick-facts strip and accents on the tour page.
+  # Each region's accent: the tour card tint on the home page. The rest of the site uses navy only.
   REGION_COLORS = {
     "Vatican City" => "#dbd007", "Rome" => "#C0643A", "Rome Day Trips" => "#D4895C", "Florence" => "#6E8466",
     "Tuscany" => "#8C9150", "Umbria" => "#4F6B4A", "Naples, Pompeii and Amalfi Coast" => "#B38A2B",
@@ -99,7 +99,7 @@ class Tour < ApplicationRecord
     (reviews.sum(&:rating).to_f / reviews.size).round(1) if reviews.any?
   end
 
-  # The live articles under "Plan your visit", in order.
+  # The live articles under "Further reading", in order.
   def planning_guides
     planning_articles.select { |planning| planning.article&.live? }
   end

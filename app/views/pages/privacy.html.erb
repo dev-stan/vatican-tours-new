@@ -1,6 +1,6 @@
 <% content_for :title, "Privacy Policy — Vatican Tours Inc" %>
 
-<% email_link = mail_to(ContactHelper::CONTACT_EMAIL, class: "underline underline-offset-2 hover:text-terracotta-deep") %>
+<% email_link = mail_to(ContactHelper::CONTACT_EMAIL, class: "underline underline-offset-2 hover:text-navy") %>
 <% sections = [
   { id: "who-we-are", title: "Who we are", body: [
     safe_join([ "Vatican Tours Inc, based in Rome, Italy, is the data controller for the personal data collected through this website. You can reach us about anything in this policy at ", email_link, "." ])
@@ -31,7 +31,7 @@
   { id: "your-rights", title: "Your rights", body: [
     "Under the GDPR you can ask to access, correct, or delete your data, to restrict or object to how we use it, and to receive it in a portable format. Where we rely on your consent, you can withdraw it at any time.",
     safe_join([ "To use any of these rights, email ", email_link, ". We’ll reply within one month. You also have the right to complain to the Italian data protection authority, the ",
-      link_to("Garante per la protezione dei dati personali", "https://www.garanteprivacy.it", target: "_blank", rel: "noopener", class: "underline underline-offset-2 hover:text-terracotta-deep"), "." ])
+      link_to("Garante per la protezione dei dati personali", "https://www.garanteprivacy.it", target: "_blank", rel: "noopener", class: "underline underline-offset-2 hover:text-navy"), "." ])
   ] },
   { id: "changes", title: "Changes to this policy", body: [
     "If we change this policy, we’ll update it here and change the date at the top of the page."
@@ -44,7 +44,7 @@
   <nav aria-label="Breadcrumb">
     <ol class="flex flex-wrap items-center gap-3 text-sm text-muted">
       <li><%= link_to "Home", root_path, class: "hover:text-ink" %></li>
-      <li aria-hidden="true" class="text-[#c4bdb5]">/</li>
+      <li aria-hidden="true" class="text-faint">/</li>
       <li class="text-ink" aria-current="page">Privacy Policy</li>
     </ol>
   </nav>
@@ -77,7 +77,7 @@
           <p class="mt-4 text-base leading-[1.65] text-ink/80"><%= paragraph %></p>
         <% end %>
         <% if section[:list] %>
-          <ul class="mt-4 list-disc space-y-2.5 pl-5 text-base leading-[1.65] text-ink/80 marker:text-terracotta-deep">
+          <ul class="mt-4 list-disc space-y-2.5 pl-5 text-base leading-[1.65] text-ink/80 marker:text-navy">
             <% section[:list].each do |item| %><li><%= item %></li><% end %>
           </ul>
         <% end %>

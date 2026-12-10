@@ -196,7 +196,7 @@ export default class extends Controller {
       const selected = open && this.date && sameDay(day, this.date)
 
       if (!open) {
-        html += `<span class="flex h-12 items-start justify-center pt-1 text-[15px] text-[#c4bdb5]" aria-hidden="${!inMonth}">
+        html += `<span class="flex h-12 items-start justify-center pt-1 text-[15px] text-faint" aria-hidden="${!inMonth}">
           <span class="flex size-8 items-center justify-center">${day.getDate()}</span></span>`
         continue
       }
@@ -204,8 +204,8 @@ export default class extends Controller {
       html += `<button type="button" class="group flex h-12 cursor-pointer flex-col items-center pt-1 text-[15px]"
         data-action="booking#selectDate" data-date="${formatDate(day)}" aria-pressed="${selected}"
         aria-label="${day.toLocaleDateString("en-US", DAY_LABEL)}">
-        <span class="flex size-8 items-center justify-center rounded-full transition-colors group-hover:bg-stepper group-aria-pressed:bg-region group-aria-pressed:text-white">${day.getDate()}</span>
-        <span class="mt-[3px] size-1 rounded-full bg-region group-aria-pressed:invisible"></span>
+        <span class="flex size-8 items-center justify-center rounded-full transition-colors group-hover:bg-stepper group-aria-pressed:bg-navy group-aria-pressed:text-white">${day.getDate()}</span>
+        <span class="mt-[3px] size-1 rounded-full bg-navy group-aria-pressed:invisible"></span>
       </button>`
     }
     this.daysTarget.innerHTML = html
@@ -232,11 +232,11 @@ export default class extends Controller {
       const note = departure.seats_left === 0 ? (group ? "Sold out" : "Booked")
         : group && (!fits || departure.seats_left <= FEW_LEFT) ? `Only ${departure.seats_left} left` : ""
 
-      return `<button type="button" class="flex h-[52px] w-full cursor-pointer items-center gap-3 rounded-[12px] border border-line bg-white px-4 text-base transition-colors hover:border-ink/40 aria-pressed:border-region aria-pressed:bg-region-soft disabled:cursor-default disabled:text-muted disabled:hover:border-line"
+      return `<button type="button" class="flex h-[52px] w-full cursor-pointer items-center gap-3 rounded-[12px] border border-line bg-white px-4 text-base transition-colors hover:border-ink/40 aria-pressed:border-navy aria-pressed:bg-navy-soft disabled:cursor-default disabled:text-muted disabled:hover:border-line"
         aria-pressed="${departure.id === this.departure?.id}" data-departure-id="${departure.id}"
         data-action="booking#selectSlot" ${fits ? "" : "disabled"}>
         ${CLOCK_ICON} ${departure.time}
-        ${note ? `<span class="ml-auto text-[13px] text-region">${note}</span>` : ""}
+        ${note ? `<span class="ml-auto text-[13px] text-navy">${note}</span>` : ""}
       </button>`
     }).join("")
   }

@@ -1,5 +1,5 @@
 <%# Long-form guide's advice for Vatican City, rendered inside the scrollable guide's advice modal. %>
-<% tour_link = ->(name, slug) { link_to name, tour_path(slug), class: "font-medium text-forest underline decoration-forest/30 underline-offset-2 hover:decoration-forest" } %>
+<% tour_link = ->(name, slug) { link_to name, tour_path(slug), class: "font-medium text-navy underline decoration-navy/30 underline-offset-2 hover:decoration-navy" } %>
 <% heading = "mt-6 font-serif text-[19px] leading-[1.2] font-medium" %>
 
 <div class="space-y-3 text-[14px] leading-[1.55] text-pretty">
@@ -39,7 +39,7 @@
   <p>Access is extremely limited, with approximately 250 visitors admitted daily. Reservations must be requested well in advance and are subject to approval.</p>
   <p class="text-[13px] text-muted">Our pick: <%= tour_link.("Vatican Scavi and St. Peter’s Tomb", "necropolis-st-peters-tomb-skip-line-st-peters") %></p>
 
-  <div class="mt-6 rounded-[10px] bg-rome-soft px-4 py-3.5">
+  <div class="mt-6 rounded-[10px] bg-navy-soft px-4 py-3.5">
     <h3 class="font-serif text-[19px] leading-[1.2] font-medium">Our most important advice: Book early. <em>Very</em> early!</h3>
     <p class="mt-2">The Vatican is one of the most visited places in the world. Tickets for the Vatican Museums and Sistine Chapel, particularly during the high season, can sell out weeks or even months in advance.</p>
     <p class="mt-2">If you have a particular date or time in mind, do not leave your reservation until the last minute.</p>

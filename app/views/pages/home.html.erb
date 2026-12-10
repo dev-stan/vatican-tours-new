@@ -57,7 +57,7 @@
     <div class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-7 text-left">
       <% (@features[@region] || @features["All Regions"]).zip(@feature_icons).each do |feature, icon| %>
         <div class="flex gap-[22px]">
-          <span class="flex size-[31px] shrink-0 items-center justify-center rounded-full bg-ink">
+          <span class="flex size-[31px] shrink-0 items-center justify-center rounded-full bg-navy">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><%= feature_icons[icon].html_safe %></svg>
           </span>
           <div>
@@ -76,7 +76,7 @@
          data-tour-filter-target="regions" data-action="scroll->tour-filter#updateRegionFade resize@window->tour-filter#updateRegionFade">
       <% @regions.each do |region| %>
         <button type="button"
-                class="shrink-0 cursor-pointer rounded-full px-5 py-[11px] text-[15px] whitespace-nowrap transition-colors hover:bg-black/[.05] aria-pressed:bg-ink aria-pressed:text-white"
+                class="shrink-0 cursor-pointer rounded-full px-5 py-[11px] text-[15px] whitespace-nowrap transition-colors hover:bg-navy-deep/[.05] aria-pressed:bg-navy aria-pressed:text-white"
                 aria-pressed="<%= region == @region %>"
                 data-tour-filter-target="tab"
                 data-region="<%= region %>"
@@ -92,7 +92,7 @@
              data-tour-filter-target="chips" data-action="scroll->tour-filter#updateChipArrow resize@window->tour-filter#updateChipArrow">
           <% @categories.each do |category| %>
             <button type="button"
-                    class="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-black/[.09] bg-white py-[9px] pr-[17px] pl-[15px] text-[13px] font-medium whitespace-nowrap transition hover:border-black/20 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+                    class="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-black/[.09] bg-white py-[9px] pr-[17px] pl-[15px] text-[13px] font-medium whitespace-nowrap transition hover:border-black/20 aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
                     aria-pressed="false"
                     value="<%= category %>"
                     data-tour-filter-target="category"
@@ -140,7 +140,7 @@
               </div>
             </div>
           <% end %>
-          <button type="button" class="mt-4 w-full cursor-pointer rounded-full bg-ink py-3 text-sm font-semibold text-white hover:bg-black"
+          <button type="button" class="mt-4 w-full cursor-pointer rounded-full bg-navy py-3 text-sm font-semibold text-white hover:bg-navy-deep"
                   data-action="tour-filter#closeTravellers">Done</button>
         </div>
       </div>

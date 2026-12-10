@@ -8,7 +8,7 @@
     <% promotions.each_with_index do |promotion, i| %>
       <%= link_to promotion.button_label, tour_path(promotion.tour),
             class: ["inline-flex min-h-[52px] items-center rounded-[26px] px-8 py-3 text-base text-balance transition-colors",
-                    i.zero? ? "bg-ink text-white hover:bg-black" : "border border-ink/25 text-ink hover:border-ink"] %>
+                    i.zero? ? "bg-navy text-white hover:bg-navy-deep" : "border border-ink/25 text-ink hover:border-ink"] %>
     <% end %>
   </div>
 <% end %>

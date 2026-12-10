@@ -1,19 +1,19 @@
 <%# locals: (promotions:) -%>
-<%# Numbered tour cards with a time bar, scaled to the longest visit. The whole card links to the tour; a card with a badge is highlighted in gold. %>
+<%# Numbered tour cards with a time bar, scaled to the longest visit. The whole card links to the tour; a card with a badge is highlighted in navy. %>
 <% longest = promotions.filter_map(&:hours).max.to_f %>
 <ol class="mt-8 space-y-3" aria-label="Tours">
   <% promotions.each_with_index do |promotion, i| %>
-    <% gold = promotion.badge.present? %>
+    <% featured = promotion.badge.present? %>
     <li>
       <%= link_to tour_path(promotion.tour),
             class: ["group relative flex flex-col gap-4 rounded-[14px] border border-l-[5px] px-5 py-4 no-underline transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:gap-6",
-                    gold ? "border-gold bg-gold-soft" : "border-line border-l-ink bg-white/70"] do %>
-        <% if gold %>
-          <span class="absolute top-2 right-5 text-[11px] font-bold tracking-[.08em] text-gold uppercase"><%= promotion.badge %></span>
+                    featured ? "border-navy bg-navy-soft" : "border-line border-l-ink bg-surface"] do %>
+        <% if featured %>
+          <span class="absolute top-2 right-5 text-[11px] font-bold tracking-[.08em] text-navy uppercase"><%= promotion.badge %></span>
         <% end %>
         <span class="flex min-w-0 flex-1 items-start gap-3">
           <%= tag.span i + 1, class: ["mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold text-white",
-                                      gold ? "bg-gold" : "bg-ink"] %>
+                                      featured ? "bg-navy" : "bg-ink"] %>
           <span class="min-w-0 flex-1">
             <span class="block font-semibold leading-snug text-ink"><%= promotion.label.presence || promotion.tour.title %></span>
             <% if promotion.subtitle.present? %>
@@ -21,22 +21,22 @@
             <% end %>
             <% if promotion.hours && longest.positive? %>
               <span class="mt-2.5 block h-[5px] rounded-full bg-ink/10" aria-hidden="true">
-                <%= tag.span class: ["block h-full rounded-full", gold ? "bg-gold" : "bg-ink/70"],
+                <%= tag.span class: ["block h-full rounded-full", featured ? "bg-navy" : "bg-ink/70"],
                              style: "width: #{(promotion.hours / longest * 100).round(1)}%" %>
               </span>
             <% end %>
           </span>
         </span>
-        <%= tag.span class: ["flex items-center justify-between gap-6 pl-10 sm:pl-0", ("sm:pt-3" if gold)] do %>
+        <%= tag.span class: ["flex items-center justify-between gap-6 pl-10 sm:pl-0", ("sm:pt-3" if featured)] do %>
           <% if promotion.hours %>
             <span class="text-center leading-none">
               <%= tag.span number_with_precision(promotion.hours, precision: 1, strip_insignificant_zeros: true),
-                           class: ["block font-serif text-[26px] font-medium", gold ? "text-forest" : "text-ink"] %>
+                           class: ["block font-serif text-[26px] font-medium", featured ? "text-navy" : "text-ink"] %>
               <span class="mt-1 block text-xs text-muted">hours</span>
             </span>
           <% end %>
           <%= tag.span class: ["inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[22px] px-6 text-sm font-semibold text-white transition-colors",
-                               gold ? "bg-gold group-hover:bg-gold-deep" : "bg-ink group-hover:bg-black"] do %>
+                               featured ? "bg-navy group-hover:bg-navy-deep" : "bg-ink group-hover:bg-black"] do %>
             View tour <span aria-hidden="true" class="ml-2">→</span>
           <% end %>
         <% end %>

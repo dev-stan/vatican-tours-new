@@ -3,7 +3,7 @@ class BlogPost < ApplicationRecord
   include Publishable
   include PromotesTours
 
-  # Tour pages that list this post under "Plan your visit".
+  # Tour pages that list this post under "Further reading".
   has_many :planning_articles, as: :article, dependent: :destroy
 
   belongs_to :travel_tip, optional: true

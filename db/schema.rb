@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_050555) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -179,7 +179,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_140000) do
     t.integer "rating", null: false
     t.text "body", null: false
     t.date "reviewed_on"
-    t.string "source"
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

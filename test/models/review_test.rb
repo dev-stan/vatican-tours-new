@@ -9,9 +9,9 @@ class ReviewTest < ActiveSupport::TestCase
     assert_includes review.errors[:rating], "must be in 1..5"
   end
 
-  test "byline leaves out what isn't known" do
+  test "byline shows name and origin, never the date, and leaves out what isn't known" do
     review = Review.new(author_name: "Tom", author_origin: "London, UK", reviewed_on: Date.new(2026, 9, 14))
-    assert_equal "Tom · London, UK · September 2026", review.byline
+    assert_equal "Tom · London, UK", review.byline
     assert_equal "Tom", Review.new(author_name: "Tom").byline
   end
 

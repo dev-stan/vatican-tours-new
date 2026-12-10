@@ -76,7 +76,7 @@
     <p id="times-label" class="mt-6 text-sm font-semibold">Start time</p>
     <div class="mt-2 space-y-2" role="group" aria-labelledby="times-label" data-booking-target="slots"></div>
 
-    <button type="button" class="mt-6 h-[52px] w-full cursor-pointer rounded-full bg-region text-base text-white transition-colors hover:bg-region-deep disabled:cursor-default disabled:opacity-40"
+    <button type="button" class="mt-6 h-[52px] w-full cursor-pointer rounded-full bg-navy text-base text-white transition-colors hover:bg-navy-deep disabled:cursor-default disabled:opacity-40"
             data-booking-target="bookButton" data-action="booking#book">Book Now</button>
 
     <%# Contact details, expanded by Book Now. Turbo sets aria-busy on the form while it submits. %>
@@ -87,7 +87,7 @@
 
           <p class="mt-6 text-sm font-semibold">Your details</p>
           <div class="mt-3 space-y-3">
-            <% input_class = "mt-1 h-12 w-full rounded-[10px] border border-line bg-white px-4 text-base outline-none transition-colors placeholder:text-[#b5ada5] focus:border-ink/60" %>
+            <% input_class = "mt-1 h-12 w-full rounded-[10px] border border-line bg-white px-4 text-base outline-none transition-colors placeholder:text-faint focus:border-ink/60" %>
             <div>
               <%= form.label :name, "Full name", class: "text-[13px] text-muted" %>
               <%= form.text_field :name, required: true, autocomplete: "name", class: input_class, data: { booking_target: "name" } %>
@@ -102,9 +102,9 @@
             </div>
           </div>
 
-          <p id="booking-error" class="mt-4 text-[14px] leading-[1.4] text-terracotta-deep empty:hidden" role="alert"></p>
+          <p id="booking-error" class="mt-4 text-[14px] leading-[1.4] text-navy empty:hidden" role="alert"></p>
 
-          <button type="submit" class="mt-5 flex h-[52px] w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-region text-base text-white transition-colors hover:bg-region-deep group-aria-busy:cursor-wait group-aria-busy:bg-region/85">
+          <button type="submit" class="mt-5 flex h-[52px] w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-navy text-base text-white transition-colors hover:bg-navy-deep group-aria-busy:cursor-wait group-aria-busy:bg-navy/85">
             <svg class="hidden size-5 animate-spin group-aria-busy:block" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-opacity=".3" stroke-width="2.5"/>
               <path d="M21.5 12A9.5 9.5 0 0 0 12 2.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>

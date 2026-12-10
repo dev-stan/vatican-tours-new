@@ -50,7 +50,7 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :tour_facts, as: :has_many, name: "Good to know"
     field :tour_faqs, as: :has_many, name: "FAQ"
     field :reviews, as: :has_many, name: "What travellers say"
-    field :planning_articles, as: :has_many, name: "Plan your visit"
+    field :planning_articles, as: :has_many, name: "Further reading"
     field :bookings, as: :has_many
   end
 end

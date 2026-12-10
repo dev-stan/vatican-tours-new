@@ -16,7 +16,7 @@ module ToursHelper
 
   LANGUAGE_NAMES = { "en" => "English", "es" => "Spanish", "fr" => "French", "it" => "Italian", "de" => "German", "pt" => "Portuguese" }.freeze
 
-  # Sets the --region CSS variable behind the `region` and `region-soft` colours (see application.css).
+  # Sets the --region CSS variable behind the `region` and `region-soft` colours (see application.css). Home page tour cards only.
   def region_style(tour)
     "--region: #{tour.region_color}"
   end

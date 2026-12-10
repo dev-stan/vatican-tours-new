@@ -114,7 +114,7 @@ YAML.load_file(Rails.root.join("db/seeds/tours.yml")).each do |data|
   if tour.reviews.none?
     AddPlaceholderReviewsToTours::REVIEWS.each_with_index do |(author_name, author_origin, rating, body), position|
       tour.reviews.create!(author_name:, author_origin:, rating:, body:, position:,
-                           reviewed_on: Date.new(2026, 10 - position, 1), source: "Own bookings")
+                           reviewed_on: Date.new(2026, 10 - position, 1))
     end
   end
 

@@ -29,6 +29,7 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "title", "Ancient Rome Walking Tour — Vatican Tours Inc"
     assert_select "h1", "Ancient Rome Walking Tour: Skip the Colosseum queue."
+    assert_select "h1 span.block", "Skip the Colosseum queue."
     assert_select "nav[aria-label=Breadcrumb] li[aria-current=page]", "Ancient Rome Walking Tour"
     assert_select "ul[aria-label='Tour at a glance'] li", /Small group or private/
     assert_select "ul[aria-label='Tour at a glance'] li", "3 hours"
@@ -63,16 +64,16 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
   test "tour page shows reviews with the rating summary, a quote by the booking button and the schema" do
     tour = tours(:ancient_rome)
     tour.reviews.create!(author_name: "Luke & Ann", author_origin: "Chicago, USA", rating: 5, body: "A hidden gem.",
-                         reviewed_on: Date.new(2026, 10, 1), source: "Google", position: 0)
+                         reviewed_on: Date.new(2026, 10, 1), position: 0)
     3.times { |i| tour.reviews.create!(author_name: "Guest #{i}", rating: 4, body: "Lovely.", position: i + 1) }
 
     get tour_path(tour)
 
     assert_select "a[href='#reviews']", "4 traveller reviews"
     assert_select "#reviews figure", 3
-    assert_select "#reviews figcaption", "Luke & Ann · Chicago, USA · October 2026"
-    assert_select "#reviews p", /from 4 reviews · source: Google/
-    assert_select "#reviews button", /Show all 4 reviews/
+    assert_select "#reviews figcaption", "Luke & Ann · Chicago, USA"
+    assert_select "#reviews p", /from 4 reviews/
+    assert_select "#reviews button", 0
     assert_select "aside figure blockquote", "“A hidden gem.”"
 
     product = structured_data.find { |item| item["@type"] == "Product" }
@@ -82,7 +83,7 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     assert_equal "EUR", product.dig("offers", "priceCurrency")
   end
 
-  test "tour page links to live planning articles, in order" do
+  test "tour page links to live further-reading articles, in order" do
     tour = tours(:ancient_rome)
     tour.planning_articles.create!(article: blog_posts(:papal_tickets), position: 1)
     tour.planning_articles.create!(article: travel_tips(:meet_the_pope), position: 0)
@@ -90,9 +91,17 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
 
     get tour_path(tour)
 
-    assert_select "#plan-heading ~ div a", 2
-    assert_select "#plan-heading ~ div a:first-child[href=?]", travel_tip_path(travel_tips(:meet_the_pope)), text: /Read the guide/
-    assert_select "#plan-heading ~ div a[href=?]", blog_post_path(blog_posts(:papal_tickets)), text: /Read the article/
+    assert_select "#further-heading", "Further reading"
+    assert_select "#further-heading ~ div a", 2
+    assert_select "#further-heading ~ div a:first-child[href=?]", travel_tip_path(travel_tips(:meet_the_pope)), text: /Read further/
+    assert_select "#further-heading ~ div a[href=?]", blog_post_path(blog_posts(:papal_tickets)), text: /Read further/
+  end
+
+  test "tour page uses one accent colour: a plain header and no region colour" do
+    get tour_path(tours(:ancient_rome))
+
+    assert_select "header.bg-white nav a.bg-navy[href=?]", contact_path
+    assert_select "[style*='--region']", 0
   end
 
   test "tour page carries its search snippet, canonical link, Open Graph tags and breadcrumbs schema" do

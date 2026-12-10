@@ -6,7 +6,7 @@
   <p class="mt-7 text-sm text-muted">
     <time datetime="<%= post.published_at.to_date.iso8601 %>"><%= post.published_at.strftime("%B %-d, %Y") %></time>
     <% if (revised = post.revised_on) %>
-      <span aria-hidden="true" class="mx-2 text-[#c4bdb5]">·</span>
+      <span aria-hidden="true" class="mx-2 text-faint">·</span>
       Updated <time datetime="<%= revised.iso8601 %>"><%= revised.strftime("%B %-d, %Y") %></time>
     <% end %>
   </p>

@@ -13,8 +13,7 @@ class Avo::Resources::Review < Avo::BaseResource
     field :author_origin, as: :text, name: "From", help: "e.g. Chicago, USA."
     field :rating, as: :select, options: (1..5).to_a.reverse.index_by { |stars| "★" * stars }, help: "Stars, 1 to 5."
     field :body, as: :textarea, name: "Review"
-    field :reviewed_on, as: :date, name: "Date", help: "Shown as month and year."
-    field :source, as: :text, help: "Where the review came from, e.g. Google, Tripadvisor or Own bookings."
+    field :reviewed_on, as: :date, name: "Date", help: "Not shown on the page; sent to search engines with the review."
     field :position, as: :number, help: "Lower numbers are listed first. The first three show on the page."
   end
 end

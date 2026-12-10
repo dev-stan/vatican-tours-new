@@ -1,6 +1,6 @@
 <% content_for :title, "Contact Us — Vatican Tours Inc" %>
 
-<% input_class = "mt-1 w-full rounded-[12px] border border-line bg-white px-4 text-base outline-none transition-colors placeholder:text-[#b5ada5] focus:border-ink/60 aria-invalid:border-terracotta-deep" %>
+<% input_class = "mt-1 w-full rounded-[12px] border border-line bg-white px-4 text-base outline-none transition-colors placeholder:text-faint focus:border-ink/60 aria-invalid:border-navy" %>
 <% errors = @contact_message.errors %>
 
 <%= render "shared/header" %>
@@ -10,7 +10,7 @@
   <nav aria-label="Breadcrumb">
     <ol class="flex flex-wrap items-center gap-3 text-sm text-muted">
       <li><%= link_to "Home", root_path, class: "hover:text-ink" %></li>
-      <li aria-hidden="true" class="text-[#c4bdb5]">/</li>
+      <li aria-hidden="true" class="text-faint">/</li>
       <li class="text-ink" aria-current="page">Contact</li>
     </ol>
   </nav>
@@ -31,14 +31,14 @@
       <% contact_channels.each do |contact| %>
         <li>
           <% inner = capture do %>
-            <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-ink"><%= contact_icon(contact[:icon]) %></span>
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink"><%= contact_icon(contact[:icon]) %></span>
             <span class="text-base">
               <%= contact[:label] %>
               <% if contact[:note] %><span class="ml-1 text-[13px] text-muted"><%= contact[:note] %></span><% end %>
             </span>
           <% end %>
           <% if contact[:href] %>
-            <%= link_to inner, contact[:href], class: "flex items-center gap-4 hover:text-terracotta-deep",
+            <%= link_to inner, contact[:href], class: "flex items-center gap-4 hover:text-navy",
                   **(contact[:href].start_with?("http") ? { target: "_blank", rel: "noopener" } : {}) %>
           <% else %>
             <span class="flex items-center gap-4"><%= inner %></span>
@@ -47,7 +47,7 @@
       <% end %>
     </ul>
 
-    <div class="mt-10 rounded-[18px] bg-rome-soft p-6">
+    <div class="mt-10 rounded-[18px] bg-navy-soft p-6">
       <h3 class="text-base font-semibold">Already booked?</h3>
       <p class="mt-2 text-[15px] leading-[1.55] text-ink/75">
         Include your booking reference (it starts with <span class="font-medium">VTI-</span>) so we can find it straight away.
@@ -57,16 +57,16 @@
   </div>
 
   <%# Form %>
-  <div class="rounded-[24px] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(40,25,10,.25)] sm:p-10">
+  <div class="rounded-[24px] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(15,25,40,.25)] sm:p-10">
     <% if notice %>
       <div class="flex items-start gap-4" role="status">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-forest text-white" aria-hidden="true">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-white" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
         </span>
         <div>
           <h2 class="font-serif text-[26px] leading-[1.15] font-medium">Message sent</h2>
           <p class="mt-2 text-base leading-[1.5] text-ink/75"><%= notice %></p>
-          <%= link_to "Send another message", contact_path, class: "mt-5 inline-block text-[15px] underline underline-offset-4 hover:text-terracotta-deep" %>
+          <%= link_to "Send another message", contact_path, class: "mt-5 inline-block text-[15px] underline underline-offset-4 hover:text-navy" %>
         </div>
       </div>
     <% else %>
@@ -80,7 +80,7 @@
             <%= form.public_send helper, field, required: true, class: "#{input_class} h-12",
                   aria: { invalid: errors[field].any?, describedby: ("#{field}-error" if errors[field].any?) }, **options %>
             <% if errors[field].any? %>
-              <p id="<%= field %>-error" class="mt-1.5 text-[13px] text-terracotta-deep"><%= errors.full_messages_for(field).first %></p>
+              <p id="<%= field %>-error" class="mt-1.5 text-[13px] text-navy"><%= errors.full_messages_for(field).first %></p>
             <% end %>
           </div>
         <% end %>
@@ -91,7 +91,7 @@
                 placeholder: "Tell us your dates, group size, and anything we should know.",
                 aria: { invalid: errors[:body].any?, describedby: ("body-error" if errors[:body].any?) } %>
           <% if errors[:body].any? %>
-            <p id="body-error" class="mt-1.5 text-[13px] text-terracotta-deep"><%= errors.full_messages_for(:body).first %></p>
+            <p id="body-error" class="mt-1.5 text-[13px] text-navy"><%= errors.full_messages_for(:body).first %></p>
           <% end %>
         </div>
 
@@ -102,7 +102,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
-          <%= form.submit "Send message", class: "h-[52px] cursor-pointer rounded-full bg-ink px-8 text-base text-white transition-colors hover:bg-black" %>
+          <%= form.submit "Send message", class: "h-[52px] cursor-pointer rounded-full bg-navy px-8 text-base text-white transition-colors hover:bg-navy-deep" %>
           <p class="text-[13px] leading-[1.5] text-muted">
             We only use your details to reply. See our <%= link_to "privacy policy", privacy_path, class: "underline underline-offset-2 hover:text-ink" %>.
           </p>

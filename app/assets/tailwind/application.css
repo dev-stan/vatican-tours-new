@@ -4,24 +4,25 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
 
-  --color-ink: #1d1d1d;
-  --color-cream: #f1ece6;
-  --color-muted: #6a6560;
-  --color-muted-serif: #5f5a55;
-  --color-line: #ddd5cc;
-  --color-stepper: #e6e0d9;
-  --color-checkbox: #8a847e;
-  --color-forest: #2f6b4f;
+  /* Base: white pages with cool grey neutrals; navy is the accent. */
+  --color-ink: #1c1f24;
+  --color-muted: #5b6170;
+  --color-muted-serif: #555b66;
+  --color-faint: #a3a9b3;
+  --color-line: #e5e7eb;
+  --color-surface: #f4f5f7;
+  --color-stepper: #eef1f5;
+  --color-checkbox: #8b919c;
   --color-star: #d9b630;
-  --color-rome-soft: #fdf1e7;
-  --color-terracotta: #dc9a72;
-  --color-terracotta-deep: #93421f;
-  --color-gold: #c8892b;
-  --color-gold-deep: #a96f1c;
-  --color-gold-soft: #faf4ea;
+
+  /* The site's one accent colour. Region colours appear only on the home page tour cards. */
+  --color-navy: #1e3a5f;
+  --color-navy-deep: #152a45;
+  --color-navy-soft: #eef1f5;
 }
 
-/* A tour's region accent, from Tour::REGION_COLORS via style="--region: …" (ToursHelper#region_style). */
+/* A tour's region accent, from Tour::REGION_COLORS via style="--region: …" (ToursHelper#region_style).
+   Home page tour cards only. */
 @theme inline {
   --color-region: var(--region, #93421f);
   --color-region-soft: color-mix(in oklab, var(--region, #93421f) 15%, white);
@@ -30,7 +31,7 @@
 
 @layer base {
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-white font-sans text-ink antialiased;
   }
 }
 
@@ -41,12 +42,12 @@
   & .trix-content > * + * { @apply mt-6; }
   & h1, & h2 { @apply mt-12 font-serif text-[clamp(26px,3vw,32px)] leading-[1.15] font-medium text-ink; }
   & h3 { @apply mt-10 text-[19px] font-semibold text-ink; }
-  & a { @apply underline decoration-1 underline-offset-4 hover:text-terracotta-deep; }
+  & a { @apply underline decoration-1 underline-offset-4 hover:text-navy; }
   & strong { @apply font-semibold text-ink; }
   & ul { @apply list-disc space-y-2 pl-6; }
   & ol { @apply list-decimal space-y-2 pl-6; }
-  & blockquote { @apply border-l-2 border-terracotta pl-6 font-serif text-[22px] leading-[1.45] text-ink italic; }
-  & pre { @apply overflow-x-auto rounded-[12px] bg-white/70 p-4 text-[15px]; }
+  & blockquote { @apply border-l-2 border-navy pl-6 font-serif text-[22px] leading-[1.45] text-ink italic; }
+  & pre { @apply overflow-x-auto rounded-[12px] bg-surface p-4 text-[15px]; }
   & figure.attachment { @apply my-10; }
   & figure.attachment img { @apply block h-auto w-full rounded-[16px]; }
   & .attachment__caption { @apply mt-3 block text-center text-sm text-muted; }

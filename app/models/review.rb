@@ -7,8 +7,8 @@ class Review < ApplicationRecord
   validates :rating, numericality: { only_integer: true, in: 1..5 }
   validates :position, numericality: { only_integer: true }
 
-  # "Luke & Ann · Chicago, USA · October 2026"
+  # "Luke & Ann · Chicago, USA". The review date isn't shown on the page; it only goes into the schema.
   def byline
-    [ author_name, author_origin.presence, reviewed_on&.strftime("%B %Y") ].compact.join(" · ")
+    [ author_name, author_origin.presence ].compact.join(" · ")
   end
 end

@@ -11,16 +11,15 @@
 <% thumbs = photos.drop(1).first(3) %>
 <% reviews = @tour.reviews.to_a %>
 <% rating = @tour.average_rating %>
-<% sources = reviews.filter_map { |review| review.source.presence }.uniq %>
-<% guides = @tour.planning_guides.first(3) %>
+<% further_reading = @tour.planning_guides.first(6) %>
 <% chips = tour_chips(@tour, group_capacity: @booking_options&.dig(:group, :max_guests)) %>
 <% section_class = "mt-14 border-t border-line pt-12 lg:mt-16 lg:pt-14" %>
 <% heading_class = "font-serif text-[clamp(26px,2.6vw,30px)] leading-[1.15] font-medium tracking-[-.3px]" %>
 
 <%# Header %>
-<%= render "shared/header", variant: :band, accent: @tour.region_color %>
+<%= render "shared/header", variant: :plain %>
 
-<%= tag.div class: "mx-auto max-w-[1180px] px-6 pb-20 lg:pb-28", style: region_style(@tour),
+<%= tag.div class: "mx-auto max-w-[1180px] px-6 pb-20 lg:pb-28",
             data: (@booking_options ? { controller: "booking", booking_options_value: @booking_options.to_json,
                                         booking_today_value: Date.current.iso8601 } : {}) do %>
 
@@ -35,15 +34,16 @@
               <li class="text-ink" aria-current="page"><%= name %></li>
             <% else %>
               <li><%= link_to name, url, class: "underline decoration-1 underline-offset-2 hover:text-ink" %></li>
-              <li aria-hidden="true" class="text-[#b5ada5]">›</li>
+              <li aria-hidden="true" class="text-faint">›</li>
             <% end %>
           <% end %>
         </ol>
       </nav>
 
-      <p class="mt-6 text-[13px] font-semibold tracking-[.16em] text-region uppercase"><%= @tour.tagline.presence || @tour.region %></p>
+      <p class="mt-6 text-[13px] font-semibold tracking-[.16em] text-navy uppercase"><%= @tour.tagline.presence || @tour.region %></p>
+      <%# The subtitle stays inside the H1 (keyword-rich heading for search), shown as a smaller line below the title %>
       <h1 class="mt-3 font-serif text-[clamp(32px,4vw,44px)] leading-[1.12] font-medium tracking-[-.5px] text-pretty">
-        <%= @tour.title %><% if @tour.subtitle.present? %>: <%= @tour.subtitle %><% end %>
+        <%= @tour.title %><% if @tour.subtitle.present? %><span class="sr-only">:</span> <span class="mt-3 block font-sans text-[clamp(17px,1.6vw,20px)] leading-[1.4] font-normal tracking-normal text-muted"><%= @tour.subtitle %></span><% end %>
       </h1>
 
       <%# Rating summary, linked to the reviews %>
@@ -51,7 +51,7 @@
         <p class="mt-4 flex flex-wrap items-center gap-2 text-[15px]">
           <%= star_rating(rating, size: 16) %>
           <span class="font-semibold"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></span>
-          <a href="#reviews" class="underline decoration-1 underline-offset-2 hover:text-region"><%= pluralize(reviews.size, "traveller review") %></a>
+          <a href="#reviews" class="underline decoration-1 underline-offset-2 hover:text-navy"><%= pluralize(reviews.size, "traveller review") %></a>
         </p>
       <% end %>
 
@@ -168,7 +168,7 @@
         <div>
           <%= star_rating(rating, size: 16) %>
           <p class="mt-1 text-sm text-muted">
-            from <%= pluralize(reviews.size, "review") %><% if sources.any? %> · source: <%= sources.join(" / ") %><% end %>
+            from <%= pluralize(reviews.size, "review") %>
           </p>
         </div>
       </div>
@@ -184,10 +184,6 @@
         <% end %>
       </div>
 
-      <%# Not wired up yet: the full list comes later %>
-      <button type="button" class="mt-6 cursor-pointer rounded-[8px] border border-ink/40 bg-white px-5 py-2.5 text-sm font-semibold transition-colors hover:border-ink">
-        Show all <%= pluralize(reviews.size, "review") %>
-      </button>
     </section>
   <% end %>
 
@@ -220,7 +216,7 @@
                     elsif last_row == 2 then "md:col-span-3"
                     else "md:col-span-6"
                     end %>
-          <div class="rounded-[12px] bg-white p-5 <%= span %>">
+          <div class="rounded-[12px] bg-surface p-5 <%= span %>">
             <dt class="text-[15px] font-semibold"><%= fact.label %></dt>
             <dd class="mt-1.5 text-sm leading-[1.55] whitespace-pre-line text-muted"><%= fact.body %></dd>
           </div>
@@ -229,23 +225,6 @@
     </section>
   <% end %>
 
-  <%# Plan your visit: Travel Advisor guides picked in the admin %>
-  <% if guides.any? %>
-    <section class="<%= section_class %>" aria-labelledby="plan-heading">
-      <h2 id="plan-heading" class="<%= heading_class %>">Plan your visit</h2>
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
-        <% guides.each do |planning| %>
-          <%= link_to polymorphic_path(planning.article), class: "group flex flex-col rounded-[12px] border border-line bg-white p-5 transition-colors hover:border-ink/40" do %>
-            <span class="text-[11px] font-semibold tracking-[.14em] text-muted uppercase"><%= planning.kicker %></span>
-            <span class="mt-3 font-serif text-[19px] leading-[1.35] font-medium text-pretty"><%= planning.article.title %></span>
-            <span class="mt-auto pt-4 text-sm font-semibold">
-              Read the <%= planning.kicker.downcase %> <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-            </span>
-          <% end %>
-        <% end %>
-      </div>
-    </section>
-  <% end %>
 
   <%# FAQ: every question a heading, all answers on the page %>
   <% if faqs.any? %>
@@ -266,6 +245,23 @@
     </section>
   <% end %>
 
+  <%# Further reading: Travel Advisor guides and blog posts picked in the admin (Tour → Further reading), up to six %>
+  <% if further_reading.any? %>
+    <section class="<%= section_class %>" aria-labelledby="further-heading">
+      <h2 id="further-heading" class="<%= heading_class %>">Further reading</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <% further_reading.each do |reading| %>
+          <%= link_to polymorphic_path(reading.article), class: "group flex flex-col rounded-[12px] border border-line bg-white p-5 transition-colors hover:border-navy/40" do %>
+            <span class="font-serif text-[19px] leading-[1.35] font-medium text-pretty"><%= reading.article.title %></span>
+            <span class="mt-auto pt-4 text-sm font-semibold text-navy">
+              Read further <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
   <% if @booking_options %>
     <%# Mobile booking bar, hidden while the card itself is on screen %>
     <div class="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 border-t border-line bg-white px-6 py-3 transition-transform duration-300 lg:hidden" data-booking-target="bar">
@@ -273,7 +269,7 @@
         <p class="text-[17px] font-semibold" data-booking-target="barTotal"></p>
         <p class="text-[13px] text-muted" data-booking-target="barDate"></p>
       </div>
-      <button type="button" class="h-12 cursor-pointer rounded-full bg-region px-7 text-base text-white transition-colors hover:bg-region-deep" data-action="booking#reveal">Choose a time</button>
+      <button type="button" class="h-12 cursor-pointer rounded-full bg-navy px-7 text-base text-white transition-colors hover:bg-navy-deep" data-action="booking#reveal">Choose a time</button>
     </div>
   <% end %>
 <% end %>
