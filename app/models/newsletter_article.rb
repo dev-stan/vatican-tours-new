@@ -6,6 +6,8 @@ class NewsletterArticle < ApplicationRecord
   include PromotesTours
 
   belongs_to :tour, optional: true
+  # Tour pages that list this post under "Further reading".
+  has_many :planning_articles, as: :article, dependent: :destroy
   # The photo shown at the top of the promo box.
   has_one_attached :promo_image
 

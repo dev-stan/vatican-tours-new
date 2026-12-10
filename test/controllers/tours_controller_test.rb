@@ -97,6 +97,17 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     assert_select "#further-heading ~ div a[href=?]", blog_post_path(blog_posts(:papal_tickets)), text: /Read further/
   end
 
+  test "further reading can link to a live newsletter article" do
+    tour = tours(:ancient_rome)
+    tour.planning_articles.create!(article: newsletter_articles(:lagoon_wineries))
+    tour.planning_articles.create!(article: newsletter_articles(:draft_story))
+
+    get tour_path(tour)
+
+    assert_select "#further-heading ~ div a", 1
+    assert_select "#further-heading ~ div a[href=?]", newsletter_article_path(newsletter_articles(:lagoon_wineries))
+  end
+
   test "tour page uses one accent colour: a plain header and no region colour" do
     get tour_path(tours(:ancient_rome))
 

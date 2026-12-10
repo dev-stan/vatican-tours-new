@@ -1,6 +1,6 @@
 <%# locals: (tour:, quote: nil) -%>
 <%# The booking card beside the tour summary. Driven by the booking controller on the page wrapper. %>
-<aside class="pt-10" aria-label="Book this tour">
+<aside class="pt-6 lg:pt-8" aria-label="Book this tour">
   <div class="sticky scroll-mt-6 rounded-[16px] border border-line bg-white p-6 transition-[top] duration-200" data-booking-target="card">
     <%# Group/private toggle, only for tours that sell both %>
     <% if @group_tickets.any? && @private_tickets.any? %>
@@ -18,8 +18,8 @@
     </p>
 
     <%# One stepper per group ticket type, or a single one for a private-only tour; in private mode the counts make up the party size. %>
-    <p class="mt-6 text-sm font-semibold">Guests</p>
-    <div class="mt-3 space-y-4">
+    <p class="mt-5 text-sm font-semibold">Guests</p>
+    <div class="mt-2 space-y-3">
       <% @booking_options[:guests].each do |guest| %>
         <div class="flex items-center justify-between gap-4">
           <div>
@@ -40,13 +40,13 @@
     </div>
 
     <%# The total sits by the steppers, so it updates in view as the party changes %>
-    <div class="mt-5 flex items-baseline justify-between rounded-[10px] bg-stepper/60 px-4 py-3">
+    <div class="mt-4 flex items-baseline justify-between rounded-[10px] bg-stepper/60 px-4 py-3">
       <span class="text-[15px] text-muted" data-booking-target="totalLabel"></span>
       <span class="text-[22px] font-semibold" aria-live="polite" data-booking-target="total"></span>
     </div>
 
     <%# Preferred date: a field that opens the calendar %>
-    <p id="date-label" class="mt-6 text-sm font-semibold">Preferred date</p>
+    <p id="date-label" class="mt-5 text-sm font-semibold">Preferred date</p>
     <button type="button" class="mt-2 flex h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-line bg-white px-4 text-left text-[15px] transition-colors hover:border-ink/40 aria-expanded:border-ink/60 disabled:cursor-default disabled:text-muted disabled:hover:border-line"
             aria-labelledby="date-label date-value" aria-expanded="false" aria-controls="booking-calendar"
             data-booking-target="dateToggle" data-action="booking#toggleCalendar">
@@ -73,10 +73,10 @@
     </div>
 
     <%# Start times %>
-    <p id="times-label" class="mt-6 text-sm font-semibold">Start time</p>
+    <p id="times-label" class="mt-5 text-sm font-semibold">Start time</p>
     <div class="mt-2 space-y-2" role="group" aria-labelledby="times-label" data-booking-target="slots"></div>
 
-    <button type="button" class="mt-6 h-[52px] w-full cursor-pointer rounded-full bg-navy text-base text-white transition-colors hover:bg-navy-deep disabled:cursor-default disabled:opacity-40"
+    <button type="button" class="mt-5 h-[52px] w-full cursor-pointer rounded-full bg-navy text-base text-white transition-colors hover:bg-navy-deep disabled:cursor-default disabled:opacity-40"
             data-booking-target="bookButton" data-action="booking#book">Book Now</button>
 
     <%# Contact details, expanded by Book Now. Turbo sets aria-busy on the form while it submits. %>
@@ -85,7 +85,7 @@
         <%= form_with scope: :booking, url: bookings_path, class: "group", data: { booking_target: "form" } do |form| %>
           <div data-booking-target="fields"></div>
 
-          <p class="mt-6 text-sm font-semibold">Your details</p>
+          <p class="mt-5 text-sm font-semibold">Your details</p>
           <div class="mt-3 space-y-3">
             <% input_class = "mt-1 h-12 w-full rounded-[10px] border border-line bg-white px-4 text-base outline-none transition-colors placeholder:text-faint focus:border-ink/60" %>
             <div>
@@ -118,7 +118,7 @@
 
     <%# One review beside the booking button %>
     <% if quote %>
-      <figure class="mt-6 border-t border-line pt-5">
+      <figure class="mt-5 border-t border-line pt-4">
         <blockquote class="font-serif text-[17px] leading-[1.45]">“<%= quote.body.truncate(140, separator: " ") %>”</blockquote>
         <figcaption class="mt-2 text-[13px] text-muted"><%= [ quote.author_name, quote.author_origin.presence ].compact.join(", ") %></figcaption>
       </figure>
