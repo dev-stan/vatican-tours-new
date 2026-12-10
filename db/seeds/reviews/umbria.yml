@@ -1,0 +1,160 @@
+# Sample traveller reviews for the Umbria tours. See vatican_city.yml for the format.
+- slug: assisi-by-train-from-rome
+  code: 601
+  rating: 4.6
+  reviews:
+    - name: Theresa
+      from: Pittsburgh, USA
+      stars: 5
+      date: 2026-05-12
+      text: "So easy. We took the direct train from Roma Termini, our guide met us at Assisi station and rode up with us to the old town. The Basilica of St. Francis with Giotto's frescoes was breathtaking."
+    - name: Declan
+      from: Kilkenny, Ireland
+      stars: 5
+      date: 2026-10-04
+      text: "A great way to visit Assisi from Rome without a long car journey. Private guide, the saint's tomb, the Temple of Minerva, and time for lunch before the train back."
+    - name: Anita
+      from: Utrecht, Netherlands
+      stars: 4
+      date: 2026-08-13
+      text: "Lovely guide. Train tickets aren't included, so sort those early. Assisi is beautiful but steep and hot in August."
+
+- slug: assisi-and-cortona-day-in-umbria
+  code: 602
+  rating: 4.7
+  reviews:
+    - name: Frances
+      from: Savannah, USA
+      stars: 5
+      date: 2026-06-09
+      text: "Assisi in the morning and Cortona in the afternoon, two of the most beautiful hill towns in Italy in one day from Rome. The view over Lake Trasimeno from Cortona's walls was spectacular."
+    - name: Patrick & Mary
+      from: Boston, USA
+      stars: 5
+      date: 2026-09-22
+      text: "Our guide in Assisi was so knowledgeable about St. Francis. Cortona was a treat, we'd read Under the Tuscan Sun and loved finally seeing it."
+    - name: Lena
+      from: Vienna, Austria
+      stars: 4
+      date: 2026-04-27
+      text: "Beautiful day, but there's a lot of driving, about two and a half hours each way. Both towns are steep, so wear comfortable shoes."
+
+- slug: orvieto-and-civita-di-bagnoregio
+  code: 603
+  rating: 4.8
+  reviews:
+    - name: Courtney
+      from: Nashville, USA
+      stars: 5
+      date: 2026-10-12
+      text: "Walking across the footbridge into Civita di Bagnoregio felt like entering a fairytale. Then the gold mosaics on Orvieto Cathedral and Signorelli's frescoes inside. A must-do day trip from Rome."
+    - name: Alastair
+      from: York, UK
+      stars: 5
+      date: 2026-05-16
+      text: "Two of the most beautiful towns in central Italy. Comfortable car, punctual driver, and a superb guide in Orvieto."
+    - name: Yasmin
+      from: Sydney, Australia
+      stars: 4
+      date: 2026-07-20
+      text: "Stunning places. The walk up to Civita is steep, around 15 minutes, and tough in the heat. Bring water and a hat in summer."
+
+- slug: orvieto-by-train-for-families
+  code: 604
+  rating: 4.7
+  reviews:
+    - name: Sarah & Mike
+      from: Columbus, USA
+      stars: 5
+      date: 2026-07-15
+      text: "The best family day trip from Rome. Our kids loved the funicular and exploring Orvieto Underground, all caves and tunnels. Walking down St. Patrick's Well was a big hit too."
+    - name: Isla
+      from: Inverness, Scotland
+      stars: 5
+      date: 2026-04-08
+      text: "Our family guide was brilliant with the kids (6 and 9). The train from Rome only takes about an hour and a quarter. Gelato with a view of the cathedral at the end."
+    - name: Thomas
+      from: Lille, France
+      stars: 4
+      date: 2026-09-05
+      text: "Great fun for families. Lots of stairs in the caves and no strollers underground, so bring a carrier for little ones."
+
+- slug: orvieto-and-winery-visit
+  code: 605
+  rating: 4.6
+  reviews:
+    - name: Linda & Jim
+      from: Sacramento, USA
+      stars: 5
+      date: 2026-09-26
+      text: "Orvieto Cathedral is stunning, and the family winery afterwards was the perfect way to end the day. Tasting Orvieto Classico in cellars carved into the tufa was such a unique experience."
+    - name: Dominika
+      from: Warsaw, Poland
+      stars: 5
+      date: 2026-05-21
+      text: "An easy half day from Rome. Great guide in Orvieto and a generous tasting with cheese and cured meats."
+    - name: Ross
+      from: Belfast, Northern Ireland
+      stars: 4
+      date: 2026-08-07
+      text: "Good wines and a lovely town. We'd have liked a bit more free time in Orvieto. Cathedral entry isn't included."
+
+- slug: umbria-for-serious-wine-lovers
+  code: 606
+  rating: 4.8
+  reviews:
+    - name: Edward
+      from: Napa, USA
+      stars: 5
+      date: 2026-10-08
+      text: "Sagrantino di Montefalco at the source was a revelation, including the rare sweet passito. Orvieto Classico with the winemaker in the morning. A real wine tour of Umbria, not a tourist trap."
+    - name: Hanna
+      from: Stockholm, Sweden
+      stars: 5
+      date: 2026-06-11
+      text: "We're big wine fans and this delivered. Private visits, small producers, and the view from Montefalco's walls is called the balcony of Umbria for good reason."
+    - name: Carl & Jean
+      from: Edmonton, Canada
+      stars: 4
+      date: 2026-09-18
+      text: "Excellent tastings. Lunch isn't included, which surprised us a little. Both wineries shipped bottles home for us."
+
+- slug: assisi-and-perugia-transfer-rome-florence
+  code: 607
+  rating: 4.7
+  reviews:
+    - name: Pam
+      from: Tucson, USA
+      stars: 5
+      date: 2026-05-25
+      text: "Brilliant idea to turn our Rome to Florence transfer into a sightseeing day. Our driver collected us and our luggage, we saw the Basilica of St. Francis in Assisi and Perugia's Fontana Maggiore, and arrived in Florence by evening."
+    - name: Nigel & Sue
+      from: Harrogate, UK
+      stars: 5
+      date: 2026-09-30
+      text: "So much better than the train. Our bags stayed safe in the car and the guide in Assisi was excellent."
+    - name: Ming
+      from: Hong Kong
+      stars: 4
+      date: 2026-04-19
+      text: "A long day but very convenient. We would have liked more time in Perugia. Our driver was very professional."
+
+- slug: assisi-highlights-with-local-guide
+  code: 608
+  rating: 4.6
+  reviews:
+    - name: Rosemary
+      from: Cincinnati, USA
+      stars: 5
+      date: 2026-06-16
+      text: "Our local guide led us from St. Francis's tomb in the lower basilica up to Giotto's frescoes in the upper church. Then the Basilica of St. Clare and the crucifix that spoke to Francis. Deeply moving."
+    - name: Joseph
+      from: Cork, Ireland
+      stars: 5
+      date: 2026-10-21
+      text: "Three hours well spent. Our guide knew so much about the history of Assisi and its saints. A must if you're staying in Assisi."
+    - name: Valentina
+      from: Madrid, Spain
+      stars: 4
+      date: 2026-08-24
+      text: "Great guide. Assisi is very steep with lots of steps between the basilicas. Cover your shoulders for the churches."

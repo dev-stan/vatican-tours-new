@@ -1,0 +1,140 @@
+# Sample traveller reviews for the Puglia and Basilicata tours. See vatican_city.yml for the format.
+- slug: bari-taste-of-authentic-southern-italy
+  code: 801
+  rating: 4.7
+  reviews:
+    - name: Lucia
+      from: New Jersey, USA
+      stars: 5
+      date: 2026-05-17
+      text: "Watching the women make orecchiette by hand on Strada Arco Basso was a highlight of our trip to Puglia. Bari Vecchia is charming, and the Basilica of San Nicola, where St. Nicholas is buried, was fascinating."
+    - name: Rhys
+      from: Cardiff, Wales
+      stars: 5
+      date: 2026-09-24
+      text: "A great first walk in Bari's old town. Our private guide was full of stories. We ended on the Lungomare with a coffee."
+    - name: Sabine
+      from: Cologne, Germany
+      stars: 4
+      date: 2026-07-27
+      text: "Very nice walking tour. Food isn't included, which I'd assumed from the title, but our guide pointed us to the best focaccia barese."
+
+- slug: lecce-baroque-walk-and-pasticciotto-tasting
+  code: 802
+  rating: 4.8
+  reviews:
+    - name: Ginny
+      from: Charlottesville, USA
+      stars: 5
+      date: 2026-10-09
+      text: "Lecce really is the Florence of the South. The Basilica of Santa Croce's façade is unbelievable, and a warm pasticciotto from a historic pastry shop was heaven. The papier-mâché workshop was a lovely surprise."
+    - name: Oliver & Jane
+      from: Norwich, UK
+      stars: 5
+      date: 2026-05-29
+      text: "Beautiful Baroque walking tour with an excellent guide. The Roman amphitheatre right in the middle of the square was unexpected."
+    - name: Maud
+      from: Ghent, Belgium
+      stars: 4
+      date: 2026-08-20
+      text: "Lovely tour. Church entries aren't included. Lecce is very hot in August, so go for an early slot."
+
+- slug: matera-stones-stories-and-sassi
+  code: 803
+  rating: 4.8
+  reviews:
+    - name: Melanie
+      from: Portland, USA
+      stars: 5
+      date: 2026-04-28
+      text: "Matera's Sassi are unlike anywhere else. Our guide took us into a rock-hewn church with Byzantine frescoes and a furnished cave house, and told us how the town was emptied in the 1950s. Unforgettable."
+    - name: Paddy
+      from: Dublin, Ireland
+      stars: 5
+      date: 2026-10-14
+      text: "We'd seen Matera in the Bond film and it's even more spectacular in person. The view across to the Murgia at the end was stunning."
+    - name: Claudia
+      from: Zurich, Switzerland
+      stars: 4
+      date: 2026-07-22
+      text: "Wonderful, but lots of stone steps, so wear shoes with good grip. Book the morning tour in summer."
+
+- slug: alberobello-and-valle-d-itria-from-bari
+  code: 804
+  rating: 4.6
+  reviews:
+    - name: Becky & Jon
+      from: Raleigh, USA
+      stars: 5
+      date: 2026-06-13
+      text: "The trulli of Alberobello are like something from a fairytale. Then the Valle d'Itria's olive groves, the white town of Locorotondo, lunch at a masseria and a winery visit. The perfect day trip from Bari."
+    - name: Eleanor
+      from: Bath, UK
+      stars: 5
+      date: 2026-09-16
+      text: "Our driver knew the Valle d'Itria so well. Going inside a trullo to see how they're built without mortar was fascinating."
+    - name: Kees
+      from: Amsterdam, Netherlands
+      stars: 4
+      date: 2026-05-06
+      text: "Lovely day, but the driver isn't a guide inside the towns, so read up beforehand. The masseria lunch was excellent."
+
+- slug: polignano-a-mare-and-monopoli-from-bari
+  code: 805
+  rating: 4.7
+  reviews:
+    - name: Hailey
+      from: Los Angeles, USA
+      stars: 5
+      date: 2026-07-01
+      text: "Polignano a Mare is jaw-dropping, the Lama Monachile cove under the bridge is exactly like the pictures. Monopoli's harbour full of blue boats and a seafood lunch by the water. We even had time for a swim."
+    - name: Martin & Carol
+      from: Leicester, UK
+      stars: 5
+      date: 2026-09-08
+      text: "An easy half day from Bari along the Adriatic coast. Comfortable car and a friendly driver who knew the best spots."
+    - name: Lorenzo
+      from: Milan, Italy
+      stars: 4
+      date: 2026-08-12
+      text: "Beautiful towns, but very crowded in August. Monopoli was calmer and more authentic. Lunch isn't included."
+
+- slug: matera-and-alberobello-from-bari
+  code: 806
+  rating: 4.7
+  reviews:
+    - name: Sharon
+      from: Philadelphia, USA
+      stars: 5
+      date: 2026-05-08
+      text: "Matera's cave dwellings and Alberobello's trulli in one day from Bari. Our local guide in the Sassi was excellent, and the Trullo Sovrano was fascinating. Two UNESCO sites in a day!"
+    - name: Calum
+      from: Edinburgh, Scotland
+      stars: 5
+      date: 2026-10-05
+      text: "Well paced and well organised. Matera was the highlight, but the trulli were charming too."
+    - name: Elena
+      from: Bucharest, Romania
+      stars: 4
+      date: 2026-07-17
+      text: "A long but rewarding day. Entries aren't included, and Matera is very steep. Bring good shoes and water."
+
+- slug: puglia-for-serious-wine-lovers
+  code: 807
+  rating: 4.8
+  reviews:
+    - name: Mike
+      from: Sonoma, USA
+      stars: 5
+      date: 2026-09-28
+      text: "As a Zinfandel grower, tasting Primitivo at the source in Gioia del Colle was a dream. Nero di Troia in the morning and Negroamaro in the afternoon. A serious wine tour of Puglia with real family producers."
+    - name: Caroline & Tim
+      from: Brighton, UK
+      stars: 5
+      date: 2026-05-20
+      text: "The tasting with local cheeses and olive oil was exceptional. We learned so much about Puglian wine. Hotel pickup in Bari was easy."
+    - name: Søren
+      from: Aarhus, Denmark
+      stars: 4
+      date: 2026-06-24
+      text: "Excellent wines and lovely families. Lunch isn't included, which we hadn't expected. Note there are no tours on Sundays."

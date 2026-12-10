@@ -1,0 +1,120 @@
+# Sample traveller reviews for the Tuscany tours. See vatican_city.yml for the format.
+- slug: tuscan-classic-towns-villages-countryside
+  code: 34
+  rating: 4.7
+  reviews:
+    - name: Lisa & Greg
+      from: Denver, USA
+      stars: 5
+      date: 2026-05-19
+      text: "The perfect first day trip from Florence. Monteriggioni's walls, Piazza del Campo in Siena, then the towers of San Gimignano and the famous gelato. Our guide in Siena was excellent."
+    - name: Hollie
+      from: Nottingham, UK
+      stars: 5
+      date: 2026-09-11
+      text: "We did this with our two teenagers and everyone loved it. Comfortable car, friendly driver, and the Tuscan countryside views were stunning."
+    - name: Klaus
+      from: Stuttgart, Germany
+      stars: 4
+      date: 2026-07-29
+      text: "Great day out. San Gimignano was very busy in the afternoon, and lunch isn't included, so budget for it. The trattoria our driver picked was very good though."
+
+- slug: tuscan-classic-winery-tour-and-tasting
+  code: 35
+  rating: 4.8
+  reviews:
+    - name: Jessica
+      from: Sonoma, USA
+      stars: 5
+      date: 2026-10-06
+      text: "The private winery visit was the highlight of our Tuscany trip. The family walked us through the vineyard and cellars, then lunch with their Chianti and Vernaccia. Siena and San Gimignano too!"
+    - name: Neil & Jo
+      from: Cheltenham, UK
+      stars: 5
+      date: 2026-06-03
+      text: "The ideal Chianti wine tour from Florence. Generous tasting lunch with local cheeses and salami, and plenty of time to explore Siena."
+    - name: Ella
+      from: Sydney, Australia
+      stars: 4
+      date: 2026-09-14
+      text: "Lovely tour, but it's a full day and we were tired by San Gimignano. The winery was the best part by far."
+
+- slug: serious-wine-maker-brunello-and-chianti
+  code: 36
+  rating: 4.8
+  reviews:
+    - name: Robert
+      from: San Francisco, USA
+      stars: 5
+      date: 2026-10-18
+      text: "For serious wine lovers, this is the one. A barrel tasting at a Chianti Classico estate, then a vertical Brunello di Montalcino tasting over lunch. Our sommelier guide was outstanding."
+    - name: Anders
+      from: Copenhagen, Denmark
+      stars: 5
+      date: 2026-05-28
+      text: "Not a tourist wine tour. Real producers, real conversations about Sangiovese, and the best wine I've ever tasted. They shipped a case home for us."
+    - name: Julie & Ray
+      from: Vancouver, Canada
+      stars: 4
+      date: 2026-09-07
+      text: "Fantastic wines. The drive to Montalcino is about two hours, but the countryside is beautiful. Pace yourself at the tastings!"
+
+- slug: short-chianti-day-lunch-and-winery
+  code: 37
+  rating: 4.6
+  reviews:
+    - name: Caroline
+      from: Charleston, USA
+      stars: 5
+      date: 2026-06-21
+      text: "A relaxed half day in Chianti from Florence. Driving the Via Chiantigiana through Greve and Panzano, a family winery tour, then lunch on the terrace with views over the vineyards. Back by mid-afternoon."
+    - name: Ben
+      from: Manchester, UK
+      stars: 5
+      date: 2026-09-29
+      text: "Just what we wanted, a lazy afternoon with good wine. The homemade pasta and olive oil at lunch were delicious."
+    - name: Mia
+      from: Hamburg, Germany
+      stars: 4
+      date: 2026-04-24
+      text: "Lovely, but I wish there was a second winery. Still, the views and the lunch were excellent."
+
+- slug: lucca-pisa-and-leaning-tower
+  code: 38
+  rating: 4.6
+  reviews:
+    - name: Jason & Kim
+      from: Indianapolis, USA
+      stars: 5
+      date: 2026-07-18
+      text: "Our kids loved taking the classic photo holding up the Leaning Tower of Pisa, and we climbed to the top. Then cycling on Lucca's walls in the afternoon was the best part of the day."
+    - name: Margaret
+      from: Dundee, Scotland
+      stars: 5
+      date: 2026-04-11
+      text: "A perfect Pisa and Lucca day trip from Florence. The guide explained why the tower leans and why it hasn't fallen. Lucca's Piazza dell'Anfiteatro was charming."
+    - name: Hiroshi
+      from: Kyoto, Japan
+      stars: 4
+      date: 2026-08-26
+      text: "Good tour, but book the tower climb early, the slots fill up. Pisa was very crowded. Lucca was quieter and beautiful."
+
+- slug: cinque-terre-adventure
+  code: 39
+  rating: 4.7
+  reviews:
+    - name: Megan
+      from: San Diego, USA
+      stars: 5
+      date: 2026-06-26
+      text: "A dream day trip from Florence to the Cinque Terre. Riomaggiore, the famous viewpoint in Manarola, and focaccia in Vernazza. We took the boat between villages and swam in the sea."
+    - name: Josh & Ellie
+      from: Bristol, UK
+      stars: 5
+      date: 2026-09-04
+      text: "Our guide helped us hike the coastal path between two villages. Stunning views. Everything ran smoothly with the train pass."
+    - name: Lucas
+      from: Lyon, France
+      stars: 4
+      date: 2026-07-31
+      text: "Beautiful, but very crowded in July and the boat was cancelled because of the waves. Lots of steps in the villages. Bring comfortable shoes."

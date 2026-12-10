@@ -1,0 +1,160 @@
+# Sample traveller reviews for the Milan and Lake Como tours. See vatican_city.yml for the format.
+- slug: essential-milan
+  code: 1001
+  rating: 4.6
+  reviews:
+    - name: Valerie
+      from: Atlanta, USA
+      stars: 5
+      date: 2026-05-09
+      text: "Milan Cathedral, the Galleria Vittorio Emanuele II, La Scala, and a wander through Brera ending at Castello Sforzesco. The perfect half day in Milan with a private guide who loves her city."
+    - name: Ollie
+      from: Manchester, UK
+      stars: 5
+      date: 2026-09-25
+      text: "A great introduction to Milan before our trip to Lake Como. Brera's cafés and courtyards were lovely."
+    - name: Annika
+      from: Hamburg, Germany
+      stars: 4
+      date: 2026-07-14
+      text: "Good tour. The Duomo rooftop isn't included, which we'd have liked. Cover your shoulders for the cathedral."
+
+- slug: essential-milan-and-last-supper
+  code: 1002
+  rating: 4.8
+  reviews:
+    - name: Peter & Anne
+      from: Hartford, USA
+      stars: 5
+      date: 2026-10-13
+      text: "Seeing Leonardo's Last Supper in person was the highlight of our trip to Italy, and the tickets are so hard to get. Our guide explained its history before we went in. Then a walk to the Duomo through the Galleria."
+    - name: Laura
+      from: Dublin, Ireland
+      stars: 5
+      date: 2026-04-24
+      text: "Last Supper tickets were sold out everywhere, so this was a lifesaver. Fifteen minutes in front of the painting felt short but unforgettable."
+    - name: Stephan
+      from: Antwerp, Belgium
+      stars: 4
+      date: 2026-08-21
+      text: "Excellent. Arrive early, latecomers are not allowed in. Big bags go in the cloakroom."
+
+- slug: milan-in-depth-and-last-supper
+  code: 1003
+  rating: 4.7
+  reviews:
+    - name: Diane
+      from: Palm Beach, USA
+      stars: 5
+      date: 2026-06-20
+      text: "The Last Supper, Sant'Ambrogio, Castello Sforzesco, the Duomo, the Navigli canals and the Bosco Verticale, all with hotel pickup and a private car. We saw the old and the new Milan in one day."
+    - name: James & Fiona
+      from: London, UK
+      stars: 5
+      date: 2026-09-17
+      text: "Having a driver made it so easy. Our guide was brilliant about Leonardo and Milan's history."
+    - name: Kaito
+      from: Tokyo, Japan
+      stars: 4
+      date: 2026-04-06
+      text: "Very good tour. Five hours is long, and Milan traffic means some time in the car. Duomo entry isn't included."
+
+- slug: day-on-lake-como-from-milan
+  code: 1004
+  rating: 4.7
+  reviews:
+    - name: Ashley & Chris
+      from: Charlotte, USA
+      stars: 5
+      date: 2026-05-22
+      text: "A perfect Lake Como day trip from Milan. Como's lakefront, the gardens of Villa Carlotta, then the car ferry to Bellagio for lunch. The views are unreal."
+    - name: Margaret
+      from: Belfast, Northern Ireland
+      stars: 5
+      date: 2026-09-14
+      text: "Our driver knew the lake so well and suggested a lovely lunch spot in Bellagio. Villa Carlotta's gardens were stunning in spring."
+    - name: Nils
+      from: Stockholm, Sweden
+      stars: 4
+      date: 2026-07-25
+      text: "Beautiful, but the driver can't guide inside the villas. Read up beforehand. Villa entry isn't included."
+
+- slug: lake-como-water-taxi-cruise-from-milan
+  code: 1005
+  rating: 4.8
+  reviews:
+    - name: Jessica
+      from: Miami, USA
+      stars: 5
+      date: 2026-06-28
+      text: "Cruising Lake Como by private water taxi past Villa d'Este, George Clooney's Laglio, Isola Comacina and Villa del Balbianello was a dream. Then lunch in Bellagio. The best day trip from Milan."
+    - name: Rob & Helen
+      from: Surrey, UK
+      stars: 5
+      date: 2026-09-05
+      text: "An hour and a half on the water with just the two of us. Our captain pointed out every villa. Pure luxury."
+    - name: Gabriel
+      from: Lyon, France
+      stars: 4
+      date: 2026-05-15
+      text: "Amazing views. A bit of a long day with the drive both ways from Milan, but worth it."
+
+- slug: day-on-lake-como-from-bellagio
+  code: 1006
+  rating: 4.6
+  reviews:
+    - name: Patricia
+      from: Dallas, USA
+      stars: 5
+      date: 2026-05-30
+      text: "From our hotel in Bellagio we crossed by car ferry to Villa Carlotta and Villa del Balbianello, had lunch in Menaggio, then explored Varenna and Villa Monastero. A wonderful way to see all of Lake Como."
+    - name: Gwen
+      from: Swansea, Wales
+      stars: 5
+      date: 2026-09-20
+      text: "No need to worry about ferry timetables. Our driver handled everything and we just enjoyed the views."
+    - name: Ruben
+      from: Amsterdam, Netherlands
+      stars: 4
+      date: 2026-07-08
+      text: "The walk to Villa del Balbianello is steep, about 1 km each way. Villa entries are extra. Still a lovely day."
+
+- slug: lake-como-by-water-taxi-from-bellagio
+  code: 1007
+  rating: 4.8
+  reviews:
+    - name: Megan & Tyler
+      from: Austin, USA
+      stars: 5
+      date: 2026-07-02
+      text: "Three hours on a private water taxi from Bellagio, past Villa Melzi, Villa Carlotta and Villa del Balbianello, with a stop in Varenna. The best way to see Lake Como."
+    - name: Sophie
+      from: Oxford, UK
+      stars: 5
+      date: 2026-06-04
+      text: "Our captain was charming and took lots of photos for us. Varenna's pastel lanes were gorgeous."
+    - name: Tobias
+      from: Munich, Germany
+      stars: 4
+      date: 2026-10-03
+      text: "Wonderful trip, but chilly on the water in October. Bring a jacket."
+
+- slug: barolo-wine-tour-from-milan
+  code: 1008
+  rating: 4.8
+  reviews:
+    - name: Richard
+      from: Napa, USA
+      stars: 5
+      date: 2026-10-20
+      text: "A Barolo wine tour with real family producers in the Langhe. The view from La Morra over the vineyards was spectacular, and we added a stop at the Alba white truffle fair in October. Unforgettable."
+    - name: Claire & Simon
+      from: Winchester, UK
+      stars: 5
+      date: 2026-05-27
+      text: "Barolo, Nebbiolo and Dolcetto with the people who make them. The village trattoria lunch was a highlight. A serious wine day trip from Milan."
+    - name: Peter
+      from: Copenhagen, Denmark
+      stars: 4
+      date: 2026-09-10
+      text: "Excellent wines. The Langhe are about two hours from Milan, so it's a lot of driving, but worth it."

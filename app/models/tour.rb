@@ -40,6 +40,7 @@ class Tour < ApplicationRecord
   validates :slug, presence: true, uniqueness: true, format: { with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/ }
   validates :code, uniqueness: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
   validates :duration_minutes, numericality: { only_integer: true, greater_than: 0 }
+  validates :rating, numericality: { in: 1..5 }, allow_nil: true
   # Longer ones get cut off in search results.
   validates :meta_title, length: { maximum: 60 }
   validates :meta_description, length: { maximum: 155 }
@@ -94,8 +95,11 @@ class Tour < ApplicationRecord
     ticket_types.map(&:kind).uniq
   end
 
-  # Mean star rating, to one decimal; nil without reviews.
-  def average_rating
+  # The star rating under the title and in the search-result schema: the one set in the admin, or until
+  # then the mean of the reviews, to one decimal. Nil with neither.
+  def display_rating
+    return rating.to_f if rating
+
     (reviews.sum(&:rating).to_f / reviews.size).round(1) if reviews.any?
   end
 

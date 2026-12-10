@@ -1,0 +1,240 @@
+# Sample traveller reviews for the Venice tours. See vatican_city.yml for the format.
+- slug: essential-venice
+  code: 49
+  rating: 4.6
+  reviews:
+    - name: Jenny
+      from: Phoenix, USA
+      stars: 5
+      date: 2026-04-15
+      text: "A great introduction to Venice. St. Mark's Square, the Basilica's golden mosaics, the Doge's Palace, the Bridge of Sighs and the Rialto Bridge in two hours. Our guide made the history easy to follow."
+    - name: Ollie & Grace
+      from: Brighton, UK
+      stars: 5
+      date: 2026-10-26
+      text: "We'd have got lost in the Mercerie on our own. Good with our kids too, they loved the Clock Tower story."
+    - name: Dagmar
+      from: Vienna, Austria
+      stars: 4
+      date: 2026-11-08
+      text: "Acqua alta flooded St. Mark's Square on our day, but they gave us boot covers! Entries aren't included, but it's a good overview."
+
+- slug: hidden-venice
+  code: 50
+  rating: 4.8
+  reviews:
+    - name: Rebecca
+      from: Boston, USA
+      stars: 5
+      date: 2026-06-05
+      text: "The quiet side of Venice we were hoping for. Marco Polo's courtyard, the gondola bookshop, the Jewish Ghetto, and cicchetti with an ombra in a real bacaro. Hardly a tourist in sight."
+    - name: Callum
+      from: Glasgow, Scotland
+      stars: 5
+      date: 2026-09-19
+      text: "Our second visit to Venice and the best thing we did. Castello and Cannaregio are so different from San Marco."
+    - name: Annette
+      from: Lyon, France
+      stars: 4
+      date: 2026-04-30
+      text: "Fascinating tour. Many bridges, so wear comfortable shoes. The bacaro stop was very short but fun."
+
+- slug: venice-in-depth-grand-canal
+  code: 51
+  rating: 4.8
+  reviews:
+    - name: Linda & Bob
+      from: Scottsdale, USA
+      stars: 5
+      date: 2026-05-13
+      text: "Skip-the-line St. Mark's Basilica, then a private water taxi down the Grand Canal past the Ca' d'Oro and the Rialto. Seeing Venice from the water was the highlight of our trip to Italy."
+    - name: Sophie
+      from: London, UK
+      stars: 5
+      date: 2026-09-12
+      text: "Better and far more personal than a gondola. Our guide pointed out every palazzo, including where Byron lived. The polished wooden boat was gorgeous."
+    - name: Hans
+      from: Zurich, Switzerland
+      stars: 4
+      date: 2026-07-04
+      text: "Excellent tour. The walking part was crowded in July, but the Grand Canal by water taxi made up for it."
+
+- slug: murano-and-burano-water-taxi
+  code: 52
+  rating: 4.7
+  reviews:
+    - name: Amber
+      from: Dallas, USA
+      stars: 5
+      date: 2026-06-23
+      text: "Watching a Murano glass master shape molten glass was mesmerising, and no pressure to buy anything. Then Burano's colourful houses and bussolai biscuits. A private water taxi beats the crowded vaporetto any day."
+    - name: Ian & Fiona
+      from: Perth, Scotland
+      stars: 5
+      date: 2026-04-21
+      text: "We went at our own pace and the kids loved the glass demonstration. Burano is so photogenic."
+    - name: Carla
+      from: Lisbon, Portugal
+      stars: 4
+      date: 2026-08-18
+      text: "Lovely half day. Burano was very crowded in the afternoon, so go early if you can."
+
+- slug: venice-lagoon-murano-burano-torcello
+  code: 53
+  rating: 4.7
+  reviews:
+    - name: Ruth
+      from: Seattle, USA
+      stars: 5
+      date: 2026-05-26
+      text: "Torcello was the surprise of the day. The golden Last Judgment mosaic in the cathedral is older than St. Mark's. Add Murano glass blowing and Burano's lace and painted houses, all by private water taxi."
+    - name: Max
+      from: Bristol, UK
+      stars: 5
+      date: 2026-10-07
+      text: "A full day exploring the Venetian lagoon islands. Gliding through the salt marshes to Torcello was so peaceful."
+    - name: Mika
+      from: Helsinki, Finland
+      stars: 4
+      date: 2026-06-27
+      text: "Great day. It got windy on the open lagoon, so bring a jacket. Lunch on Burano isn't included."
+
+- slug: venice-lagoon-and-winery
+  code: 54
+  rating: 4.6
+  reviews:
+    - name: Diane & Rick
+      from: Napa, USA
+      stars: 5
+      date: 2026-09-09
+      text: "A vineyard in the Venetian lagoon! The walled vineyard on Mazzorbo, replanted with Dorona grapes, was fascinating, and the tasting with cicchetti was delicious. Burano before it was a lovely bonus."
+    - name: Rosie
+      from: Cheltenham, UK
+      stars: 5
+      date: 2026-05-31
+      text: "Something truly different to do in Venice. The water taxi ride back past the abandoned islands was eerie and beautiful."
+    - name: Laurent
+      from: Bordeaux, France
+      stars: 4
+      date: 2026-07-12
+      text: "Interesting wines and a lovely setting. The tasting was on the small side for the price."
+
+- slug: santa-lucia-arrival-transfer
+  code: 55
+  rating: 4.7
+  reviews:
+    - name: Carol
+      from: Tampa, USA
+      stars: 5
+      date: 2026-06-18
+      text: "Arriving in Venice with heavy suitcases was our biggest worry. Our assistant met us right on the platform at Santa Lucia station, took our bags, and the water taxi took us down the Grand Canal to our hotel. Worth every penny."
+    - name: Gordon & Pat
+      from: Aberdeen, Scotland
+      stars: 5
+      date: 2026-09-23
+      text: "Our train was 40 minutes late and our assistant was still waiting. Brilliant service, no stress at all."
+    - name: Amélie
+      from: Montreal, Canada
+      stars: 4
+      date: 2026-04-10
+      text: "Smooth transfer, though the hotel porter costs extra. A beautiful first look at Venice from the water."
+
+- slug: marco-polo-airport-hotel-transfer
+  code: 56
+  rating: 4.6
+  reviews:
+    - name: Steve
+      from: Chicago, USA
+      stars: 5
+      date: 2026-05-02
+      text: "The best way to arrive in Venice. The driver met us in arrivals at Marco Polo airport, walked us to the dock, and we crossed the lagoon by private water taxi. Our first sight of Venice from the water was magical."
+    - name: Joanne
+      from: Sydney, Australia
+      stars: 5
+      date: 2026-10-15
+      text: "Our flight was delayed two hours and they tracked it and waited. Dropped right at the landing near our hotel."
+    - name: Kurt
+      from: Frankfurt, Germany
+      stars: 4
+      date: 2026-07-29
+      text: "Easy and fast. The walk to the dock is about five minutes, which was fine. Expensive, but that's Venice water taxis."
+
+- slug: ravenna-cruise-transfer-venice
+  code: 57
+  rating: 4.6
+  reviews:
+    - name: Barbara & Ken
+      from: Fort Myers, USA
+      stars: 5
+      date: 2026-09-06
+      text: "Our cruise ended at Ravenna, and this private transfer to Venice was easy. Our driver waited even though disembarkation ran late, then drove us through the Po Delta to Piazzale Roma."
+    - name: Wendy
+      from: Southampton, UK
+      stars: 5
+      date: 2026-05-18
+      text: "So much easier than the cruise line bus. Comfortable car and a nice coffee stop on the way."
+    - name: Hamish
+      from: Auckland, New Zealand
+      stars: 4
+      date: 2026-10-11
+      text: "Good transfer. Note it drops you at Piazzale Roma, so you'll still need a water taxi or porter to your hotel."
+
+- slug: venice-to-milan-transfer
+  code: 58
+  rating: 4.5
+  reviews:
+    - name: Judy
+      from: Houston, USA
+      stars: 5
+      date: 2026-06-15
+      text: "A direct private transfer from Venice to Milan with no train changes or dragging luggage. Our driver met us at Piazzale Roma and dropped us at our hotel in Milan in about three hours."
+    - name: Andrew & Liz
+      from: York, UK
+      stars: 5
+      date: 2026-09-29
+      text: "Easy and comfortable. We stopped at Lake Garda on the way, which was a nice extra."
+    - name: Pieter
+      from: Rotterdam, Netherlands
+      stars: 4
+      date: 2026-04-26
+      text: "Fine transfer, but traffic around Milan added half an hour. The driver was professional."
+
+- slug: venice-to-lake-como-transfer
+  code: 59
+  rating: 4.7
+  reviews:
+    - name: Allison
+      from: Greenwich, USA
+      stars: 5
+      date: 2026-05-28
+      text: "Door to door from Venice to our hotel in Bellagio on Lake Como, with no trains or ferries to deal with. They even booked a water taxi from our Venice hotel to the car."
+    - name: Charles
+      from: Edinburgh, Scotland
+      stars: 5
+      date: 2026-09-01
+      text: "Relaxing drive, very professional driver. The perfect way to get between Venice and Lake Como."
+    - name: Ines
+      from: Madrid, Spain
+      stars: 4
+      date: 2026-07-19
+      text: "Comfortable, but closer to four and a half hours to Bellagio. Plan for that."
+
+- slug: venice-to-milan-verona-franciacorta
+  code: 60
+  rating: 4.8
+  reviews:
+    - name: Karen
+      from: Denver, USA
+      stars: 5
+      date: 2026-10-02
+      text: "We turned a boring transfer into the best day of our trip. Verona's Arena and Juliet's balcony with a local guide, then a Franciacorta sparkling wine tasting before arriving in Milan. Our bags stayed safe in the car all day."
+    - name: Mark & Sue
+      from: Bath, UK
+      stars: 5
+      date: 2026-06-10
+      text: "Franciacorta is as good as Champagne, and we'd never have discovered it otherwise. Brilliant idea for a Venice to Milan transfer."
+    - name: Taro
+      from: Osaka, Japan
+      stars: 4
+      date: 2026-04-17
+      text: "Lovely day, but rushed in Verona. We wanted more time there. The winery was excellent."

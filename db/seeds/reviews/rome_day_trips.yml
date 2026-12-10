@@ -1,0 +1,240 @@
+# Sample traveller reviews for the Rome Day Trips tours. See vatican_city.yml for the format.
+- slug: tivoli-and-hadrians-villa
+  code: 12
+  rating: 4.7
+  reviews:
+    - name: Susan
+      from: Raleigh, USA
+      stars: 5
+      date: 2026-05-11
+      text: "The perfect day trip from Rome. Hadrian's Villa is enormous and our guide made sense of it all, especially the Canopus. Then the fountains of Villa d'Este in Tivoli. The Organ Fountain actually plays music!"
+    - name: Nick & Helen
+      from: Bath, UK
+      stars: 5
+      date: 2026-09-23
+      text: "Easy hotel pickup in Rome, comfortable car and a great guide at both villas. Lunch in Tivoli's old town was a nice break. Much more relaxing than trying to do it by train."
+    - name: Petra
+      from: Prague, Czech Republic
+      stars: 4
+      date: 2026-07-21
+      text: "Beautiful places, but Villa d'Este has a lot of stairs and Hadrian's Villa has very little shade in July. Bring water and a hat. Guides were excellent."
+
+- slug: ostia-antica-and-cerveteri
+  code: 13
+  rating: 4.6
+  reviews:
+    - name: Daniel
+      from: Philadelphia, USA
+      stars: 5
+      date: 2026-04-14
+      text: "Ostia Antica is like Pompeii without the crowds and only 30 minutes from Rome. The mosaics in the Square of the Corporations were incredible. The Etruscan tombs at Cerveteri were a fascinating second half."
+    - name: Isabelle
+      from: Brussels, Belgium
+      stars: 5
+      date: 2026-10-07
+      text: "Our archaeologist guide was so passionate. Walking through the Banditaccia necropolis felt like exploring an empty town. The seafood lunch at Ladispoli was a bonus."
+    - name: Craig
+      from: Adelaide, Australia
+      stars: 4
+      date: 2026-06-30
+      text: "Great day out of Rome. It's a lot of walking on uneven ground with no shade, so go prepared. Ostia was the highlight for us."
+
+- slug: rome-countryside-palaces-and-gardens
+  code: 14
+  rating: 4.5
+  reviews:
+    - name: Charlotte
+      from: Oxford, UK
+      stars: 5
+      date: 2026-05-27
+      text: "Palazzo Farnese at Caprarola is extraordinary, the map rooms and the spiral staircase are worth the trip alone. Then Villa Lante's water gardens. A hidden side of Lazio that few visitors see."
+    - name: Peter & Joan
+      from: Richmond, USA
+      stars: 5
+      date: 2026-09-15
+      text: "Our art historian guide was brilliant and the countryside lunch with wine was excellent. A peaceful day trip from Rome away from the crowds."
+    - name: Linda
+      from: Wellington, New Zealand
+      stars: 4
+      date: 2026-04-04
+      text: "Lovely villas and gardens. The drive is about an hour each way, which felt long, but the day was well worth it. The stone table with the wine channel at Villa Lante made us laugh."
+
+- slug: roman-hills-and-winery
+  code: 15
+  rating: 4.7
+  reviews:
+    - name: Tony & Maria
+      from: Long Island, USA
+      stars: 5
+      date: 2026-10-01
+      text: "A great food and wine day trip from Rome. Castel Gandolfo and Lake Albano were beautiful, the family winery was so welcoming, and the porchetta lunch in Ariccia was unforgettable. We came home with four bottles of Frascati."
+    - name: Kirsty
+      from: Aberdeen, Scotland
+      stars: 5
+      date: 2026-06-12
+      text: "Exactly the slow day in the Castelli Romani we needed after busy Rome. Wild strawberries in Nemi, a cellar tour and tasting, then long shared tables at lunch."
+    - name: Ryan
+      from: Sacramento, USA
+      stars: 4
+      date: 2026-08-29
+      text: "Really fun day. We were a bit rushed in Nemi, but the winery and the fraschetta lunch were great. The winery can ship cases home, which saved our luggage."
+
+- slug: pompeii-and-oplontis
+  code: 16
+  rating: 4.6
+  reviews:
+    - name: Melissa
+      from: Orlando, USA
+      stars: 5
+      date: 2026-04-22
+      text: "Doing Pompeii from Rome sounded exhausting, but the high-speed train to Naples made it easy. Our archaeologist guide in Pompeii was fantastic, and the Villa of Poppaea at Oplontis was empty, just us and the frescoes."
+    - name: James
+      from: Liverpool, UK
+      stars: 5
+      date: 2026-10-09
+      text: "Brilliantly organised day trip to Pompeii. Train tickets, transfers and entry all sorted. The plaster casts are haunting. Pizza lunch in between was great."
+    - name: Ellen
+      from: Kansas City, USA
+      stars: 4
+      date: 2026-07-16
+      text: "Very well run, but it's a long day and Pompeii in July is scorching with almost no shade. Bring a hat and lots of water. Oplontis was the surprise highlight."
+
+- slug: pompeii-herculaneum-oplontis
+  code: 17
+  rating: 4.7
+  reviews:
+    - name: Scott & Lynn
+      from: Tampa, USA
+      stars: 5
+      date: 2026-05-18
+      text: "Herculaneum blew us away, the wooden beams and second floors are still there. Then Oplontis and Pompeii in the afternoon. Our guide knew exactly which streets to take to avoid the crowds."
+    - name: Andrea
+      from: Munich, Germany
+      stars: 5
+      date: 2026-09-08
+      text: "Three archaeological sites in one day from Rome, all with skip-the-line entry. A lot of history to take in, but the guide explained everything really well."
+    - name: Hayley
+      from: Christchurch, New Zealand
+      stars: 4
+      date: 2026-06-24
+      text: "Amazing day, just very tiring. Herculaneum first thing was a great call before the heat. Note it doesn't run on Wednesdays as Herculaneum is closed."
+
+- slug: pompeii-herculaneum-vesuvius
+  code: 18
+  rating: 4.8
+  reviews:
+    - name: Josh
+      from: Denver, USA
+      stars: 5
+      date: 2026-09-30
+      text: "Standing on the rim of Mount Vesuvius with steam rising from the crater, then walking through Pompeii and Herculaneum the same day. Unreal. The volcanologist guide was a legend."
+    - name: Laura & Phil
+      from: Norwich, UK
+      stars: 5
+      date: 2026-05-04
+      text: "The best day trip from Rome we could have chosen. The Vesuvius hike only takes about 30 minutes and the view over the Bay of Naples is stunning. Everything ran on time."
+    - name: Marco
+      from: São Paulo, Brazil
+      stars: 4
+      date: 2026-08-08
+      text: "Incredible experience. The gravel path up Vesuvius is steep and slippery, so proper shoes are a must. Packed lunch was fine but nothing special."
+
+- slug: pompeii-amalfi-coast-positano
+  code: 19
+  rating: 4.6
+  reviews:
+    - name: Kayla
+      from: Charleston, USA
+      stars: 5
+      date: 2026-06-17
+      text: "Pompeii in the morning with a great archaeologist guide, then the Amalfi Coast drive and free time in Positano. We had time for a swim! Ambitious from Rome, but it worked perfectly."
+    - name: Rosie
+      from: Sheffield, UK
+      stars: 5
+      date: 2026-09-19
+      text: "The viewpoints on the Amalfi Coast road were breathtaking. Our driver knew all the best photo stops. Lunch with a view was a highlight."
+    - name: Carlos
+      from: Mexico City, Mexico
+      stars: 4
+      date: 2026-07-25
+      text: "Beautiful day, but the coast road is very winding. My wife felt carsick, so ask to sit in the front. Positano was crowded in July but gorgeous."
+
+- slug: pompeii-sorrento-capri
+  code: 20
+  rating: 4.5
+  reviews:
+    - name: Ashley
+      from: Phoenix, USA
+      stars: 5
+      date: 2026-06-06
+      text: "Pompeii, Sorrento AND Capri in a day trip from Rome sounded crazy, but it was so well organised. The boat around Capri past the Faraglioni rocks was the highlight. Lunch in Sorrento was lovely."
+    - name: Dominic
+      from: Bristol, UK
+      stars: 5
+      date: 2026-09-13
+      text: "Ambitious but brilliant. Every train, ferry and transfer was on time. Our archaeologist guide in Pompeii was excellent."
+    - name: Yuki
+      from: Tokyo, Japan
+      stars: 4
+      date: 2026-08-14
+      text: "A very long day, we were back at Roma Termini after 7pm and exhausted. But we saw so much. Bring a jacket for the ferry, it gets windy."
+
+- slug: assisi-and-umbria
+  code: 21
+  rating: 4.7
+  reviews:
+    - name: Patricia
+      from: St. Louis, USA
+      stars: 5
+      date: 2026-10-13
+      text: "The Basilica of St. Francis with Giotto's frescoes was the spiritual highlight of our trip to Italy. Our guide in Assisi was wonderful, and the truffle lunch and the stop in Spello were lovely extras."
+    - name: Siobhán & Pat
+      from: Limerick, Ireland
+      stars: 5
+      date: 2026-05-08
+      text: "A peaceful day trip from Rome to Assisi. Praying at St. Francis's tomb was very moving. Spello's flower-filled lanes were a beautiful end to the day."
+    - name: Mark
+      from: Ottawa, Canada
+      stars: 4
+      date: 2026-09-02
+      text: "Great guide and a lovely lunch. Two hours each way in the car is a lot, but Assisi is worth it. Lots of steep lanes, so wear good shoes."
+
+- slug: tuscany-villages-and-countryside
+  code: 22
+  rating: 4.8
+  reviews:
+    - name: Jennifer
+      from: Napa, USA
+      stars: 5
+      date: 2026-05-22
+      text: "The Val d'Orcia is everything you see in the photos. Pienza and its pecorino, the Vitaleta chapel, Vino Nobile in Montepulciano's cellars and Brunello in Montalcino. The best wine day trip from Rome."
+    - name: Gareth
+      from: Swansea, Wales
+      stars: 5
+      date: 2026-10-03
+      text: "Stunning Tuscan countryside and a farm lunch I still dream about. The two wine tastings were generous. Our driver was great company too."
+    - name: Emily & Sam
+      from: Melbourne, Australia
+      stars: 4
+      date: 2026-07-28
+      text: "Gorgeous day but two and a half hours each way from Rome is long. If you can, stay in Tuscany instead. Montepulciano was our favourite stop."
+
+- slug: florence-chianti-siena
+  code: 23
+  rating: 4.6
+  reviews:
+    - name: Michelle
+      from: Seattle, USA
+      stars: 5
+      date: 2026-04-26
+      text: "Florence, Chianti and Siena in one day from Rome, and it actually worked. Michelangelo's David in the Accademia, a wine tasting in Chianti, then Piazza del Campo in Siena. The high-speed train makes Florence only 90 minutes away."
+    - name: Oliver
+      from: Hamburg, Germany
+      stars: 5
+      date: 2026-09-24
+      text: "Very efficient tour. The reserved Accademia entry saved a long queue and the guides in Florence and Siena were both excellent."
+    - name: Carol
+      from: Halifax, Canada
+      stars: 4
+      date: 2026-06-10
+      text: "A whirlwind but we saw so much. You're back at Termini around 7:30pm and it's a lot of time on the train and in the car. The Siena Cathedral was stunning."

@@ -1,0 +1,180 @@
+# Sample traveller reviews for the Naples, Pompeii and Amalfi Coast tours. See vatican_city.yml for the format.
+- slug: essential-naples-part-one
+  code: 40
+  rating: 4.7
+  reviews:
+    - name: Vinny & Rose
+      from: Brooklyn, USA
+      stars: 5
+      date: 2026-05-03
+      text: "Spaccanapoli, the nativity workshops on San Gregorio Armeno and a street pizza stop. Then the Archaeological Museum with the Pompeii mosaics and the Secret Cabinet. Naples is chaotic and wonderful, and our guide was a true Neapolitan."
+    - name: Harriet
+      from: Oxford, UK
+      stars: 5
+      date: 2026-10-23
+      text: "A great introduction to Naples. The majolica cloister of Santa Chiara was beautiful, and seeing the Pompeii finds at the museum before visiting Pompeii itself was really useful."
+    - name: Jan
+      from: Antwerp, Belgium
+      stars: 4
+      date: 2026-08-10
+      text: "Excellent guide. Watch out for the scooters in the narrow lanes! The museum is closed on Tuesdays, so plan around that."
+
+- slug: essential-naples-part-two
+  code: 41
+  rating: 4.5
+  reviews:
+    - name: Gina
+      from: Providence, USA
+      stars: 5
+      date: 2026-04-13
+      text: "Caravaggio at Capodimonte, the gold auditorium of Teatro di San Carlo, then 40 metres down into Napoli Sotterranea. Three very different sides of Naples, and having a car between them made it easy."
+    - name: Tom & Ruth
+      from: Canterbury, UK
+      stars: 5
+      date: 2026-09-21
+      text: "The Naples Underground was fascinating, especially the air-raid shelters. Great family tour, our teenagers loved it."
+    - name: Ana
+      from: Porto, Portugal
+      stars: 4
+      date: 2026-06-29
+      text: "Very good, but the San Carlo was rehearsing so we only saw the royal box and foyer. Bring a layer for the underground, it's cool down there."
+
+- slug: naples-in-depth
+  code: 42
+  rating: 4.8
+  reviews:
+    - name: Deborah
+      from: Atlanta, USA
+      stars: 5
+      date: 2026-10-17
+      text: "The Veiled Christ in the Sansevero Chapel is the most incredible sculpture I have ever seen. Add the Archaeological Museum, a pizza lunch at a century-old pizzeria and the view from Posillipo. A perfect day in Naples."
+    - name: Fergus
+      from: Edinburgh, Scotland
+      stars: 5
+      date: 2026-05-30
+      text: "Private car, excellent guide, and we saw the best of Naples at a relaxed pace. The view of Vesuvius and Capri from Posillipo was spectacular."
+    - name: Marta
+      from: Barcelona, Spain
+      stars: 4
+      date: 2026-08-31
+      text: "Wonderful tour. A shame you can't take photos in the Sansevero Chapel, but you understand why once you're inside. Great pizza."
+
+- slug: naples-and-pompeii
+  code: 43
+  rating: 4.7
+  reviews:
+    - name: Brian & Teresa
+      from: Pittsburgh, USA
+      stars: 5
+      date: 2026-04-23
+      text: "Naples in the morning and Pompeii in the afternoon was a great combination. Sfogliatella and espresso to start, then an archaeologist guide in Pompeii who explained the eruption minute by minute."
+    - name: Lily
+      from: Hobart, Australia
+      stars: 5
+      date: 2026-09-15
+      text: "We came off our cruise ship at Naples and this was perfect. Pickup from the port, great guides in both places, and the Pompeii plaster casts were haunting."
+    - name: Felix
+      from: Munich, Germany
+      stars: 4
+      date: 2026-07-13
+      text: "Very good day. Pompeii in the afternoon in July is very hot with almost no shade. Bring a hat and water."
+
+- slug: naples-pompeii-herculaneum-oplontis
+  code: 44
+  rating: 4.7
+  reviews:
+    - name: Douglas
+      from: Charlotte, USA
+      stars: 5
+      date: 2026-05-10
+      text: "Herculaneum was even better preserved than Pompeii, with wooden beams and upper floors still there. The frescoes at the Villa of Poppaea in Oplontis were stunning. A must for ancient history fans."
+    - name: Imogen
+      from: Cambridge, UK
+      stars: 5
+      date: 2026-10-01
+      text: "Three sites with an archaeologist guide who brought them to life. Starting at Herculaneum and finishing at Pompeii was a great order."
+    - name: Rafael
+      from: Valencia, Spain
+      stars: 4
+      date: 2026-08-15
+      text: "Amazing sites, but about 8 km of walking on uneven ground in the heat. Sturdy shoes are essential."
+
+- slug: amalfi-coast-positano-amalfi-ravello
+  code: 45
+  rating: 4.8
+  reviews:
+    - name: Lauren
+      from: Miami, USA
+      stars: 5
+      date: 2026-06-07
+      text: "Positano, Amalfi and Ravello in one day, and every view along the Amalfi Coast drive was better than the last. A lemon granita in Amalfi and the gardens of Villa Rufolo were highlights."
+    - name: Simon & Kate
+      from: Guildford, UK
+      stars: 5
+      date: 2026-09-27
+      text: "Our driver was excellent on those narrow roads, we felt completely safe. Ravello was the most beautiful place we saw in Italy. Pickup from Sorrento was easy."
+    - name: Ji-woo
+      from: Seoul, South Korea
+      stars: 4
+      date: 2026-07-24
+      text: "Gorgeous coast, but summer traffic was heavy and slowed us down. Sit in the front if you get carsick."
+
+- slug: naples-pompeii-and-amalfi-coast
+  code: 46
+  rating: 4.6
+  reviews:
+    - name: Heather & Paul
+      from: Omaha, USA
+      stars: 5
+      date: 2026-05-24
+      text: "Pompeii first thing with an archaeologist guide, the House of the Faun was amazing, then over the mountains to Positano for lunch and along the cliffs to Amalfi. A fantastic combination tour."
+    - name: Ruth
+      from: Galway, Ireland
+      stars: 5
+      date: 2026-09-10
+      text: "Starting in Pompeii before the heat was smart. The Amalfi Coast viewpoints were breathtaking."
+    - name: Eric
+      from: Quebec City, Canada
+      stars: 4
+      date: 2026-07-06
+      text: "Great day but a lot to fit in. The coast road is winding. We wanted more time in Amalfi."
+
+- slug: naples-pompeii-sorrento-capri
+  code: 47
+  rating: 4.5
+  reviews:
+    - name: Amy
+      from: Raleigh, USA
+      stars: 5
+      date: 2026-06-19
+      text: "Pompeii in the morning, lunch on a terrace in Sorrento, then the ferry to Capri. The view of the Faraglioni rocks from the Gardens of Augustus was the best moment of our trip."
+    - name: Kevin & Joy
+      from: Milwaukee, USA
+      stars: 5
+      date: 2026-09-03
+      text: "Smooth logistics, with ferry and funicular tickets all included. Our archaeologist guide in Pompeii was fantastic."
+    - name: Margot
+      from: Paris, France
+      stars: 4
+      date: 2026-08-28
+      text: "A very long day, back in Naples around 7pm. Capri was crowded but beautiful. The Blue Grotto isn't included."
+
+- slug: capri-island
+  code: 48
+  rating: 4.7
+  reviews:
+    - name: Nicole & Dave
+      from: Fort Lauderdale, USA
+      stars: 5
+      date: 2026-07-10
+      text: "The boat trip around Capri past the Faraglioni and the Green Grotto, with a swim stop, was magical. Then the Piazzetta, the Gardens of Augustus, and the chairlift up Monte Solaro in Anacapri."
+    - name: Freya
+      from: Bergen, Norway
+      stars: 5
+      date: 2026-06-01
+      text: "The best day trip from Naples. Our guide knew all the quiet paths away from the crowds. Our kids loved swimming off the boat."
+    - name: George
+      from: Leeds, UK
+      stars: 4
+      date: 2026-05-05
+      text: "The sea was too rough for the boat, so we explored on foot instead. Still a lovely day, but we missed the best part."

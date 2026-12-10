@@ -1,0 +1,200 @@
+# Sample traveller reviews for the Florence tours. See vatican_city.yml for the format.
+- slug: essential-florence-part-one-academy
+  code: 24
+  rating: 4.7
+  reviews:
+    - name: Karen & Bill
+      from: Milwaukee, USA
+      stars: 5
+      date: 2026-05-14
+      text: "Seeing Michelangelo's David for the first time gave me goosebumps. Our guide stopped at the Prisoners first, which made the David even more powerful. Then a lovely walk to the Duomo and Piazza della Signoria."
+    - name: Freya
+      from: Edinburgh, Scotland
+      stars: 5
+      date: 2026-09-09
+      text: "The perfect introduction to Florence. Timed entry to the Accademia meant no queue at all, and the headsets helped in the busy galleries. Great with our 11-year-old."
+    - name: Luis
+      from: Seville, Spain
+      stars: 4
+      date: 2026-07-07
+      text: "Very good guide and well organised. The Accademia is small and gets crowded around the David. Remember it's closed on Mondays."
+
+- slug: essential-florence-part-two-uffizi
+  code: 25
+  rating: 4.6
+  reviews:
+    - name: Amanda
+      from: Baltimore, USA
+      stars: 5
+      date: 2026-04-07
+      text: "We walked straight past the huge Uffizi queue. Botticelli's Birth of Venus and Primavera in person are breathtaking, and our guide picked the best route through the masterpieces. The Ponte Vecchio view at the end was lovely."
+    - name: Paolo & Kate
+      from: Brisbane, Australia
+      stars: 5
+      date: 2026-10-20
+      text: "Great mix of Florence landmarks and the Uffizi Gallery. Orsanmichele was a hidden gem we'd never have gone into ourselves."
+    - name: Greta
+      from: Rotterdam, Netherlands
+      stars: 4
+      date: 2026-08-19
+      text: "Knowledgeable guide and skip-the-line entry worked well. The Uffizi in August is busy and warm, so it felt rushed in places. Bring your passport, tickets are named."
+
+- slug: essential-florence-part-three-oltrarno
+  code: 26
+  rating: 4.5
+  reviews:
+    - name: Victoria
+      from: Washington DC, USA
+      stars: 5
+      date: 2026-05-31
+      text: "The Oltrarno is Florence without the crowds. Masaccio's frescoes in the Brancacci Chapel were the art highlight of our trip, and the artisan workshop visit was fascinating. Via Maggio is full of antique shops."
+    - name: Hugh
+      from: Bath, UK
+      stars: 5
+      date: 2026-10-24
+      text: "On our third visit to Florence we wanted something different, and this was it. Santo Spirito and the Brancacci Chapel with an excellent guide."
+    - name: Elodie
+      from: Nantes, France
+      stars: 4
+      date: 2026-03-19
+      text: "Lovely walk, but the Brancacci Chapel was closed that day and we saw Santa Felicita instead. Still interesting, just not what we'd hoped for."
+
+- slug: essential-florence-part-four-grand-masters
+  code: 27
+  rating: 4.6
+  reviews:
+    - name: Anne
+      from: Providence, USA
+      stars: 5
+      date: 2026-04-29
+      text: "Fra Angelico's Annunciation at the top of the stairs in San Marco moved me to tears. Donatello's David in the Bargello, then the tombs of Michelangelo and Galileo in Santa Croce. A tour for real art lovers."
+    - name: Jonas
+      from: Berlin, Germany
+      stars: 5
+      date: 2026-09-17
+      text: "Three museums with an excellent guide who knew Renaissance art inside out. Much quieter than the Uffizi and the Accademia."
+    - name: Margaret & Don
+      from: Victoria, Canada
+      stars: 4
+      date: 2026-06-18
+      text: "Excellent content. They changed the route because the Bargello was closed, but let us know ahead. Cover your shoulders for Santa Croce."
+
+- slug: academy-self-guided-skip-the-line
+  code: 28
+  rating: 4.4
+  reviews:
+    - name: Brittany
+      from: Charlotte, USA
+      stars: 5
+      date: 2026-07-02
+      text: "Accademia tickets were sold out online, so this was a lifesaver. The host met us at the reserved entrance on Via Ricasoli and we were in front of Michelangelo's David five minutes later."
+    - name: Tom
+      from: Dublin, Ireland
+      stars: 5
+      date: 2026-04-20
+      text: "Simple and exactly as described. The printed guide was handy, and we found the musical instruments room with the Stradivarius, which we'd have missed otherwise."
+    - name: Annika
+      from: Malmö, Sweden
+      stars: 4
+      date: 2026-09-27
+      text: "Smooth skip-the-line entry. You need to be on time, timed slots are strict. It's a bit pricier than the official ticket, but worth it in high season."
+
+- slug: david-and-uffizi-small-group
+  code: 29
+  rating: 4.7
+  reviews:
+    - name: Lauren & Matt
+      from: Austin, USA
+      stars: 5
+      date: 2026-05-07
+      text: "David and the Uffizi in one morning! Starting at the Accademia when it opened meant we had the David almost to ourselves. Then Botticelli, Leonardo and Caravaggio in the Uffizi."
+    - name: Grace
+      from: Auckland, New Zealand
+      stars: 5
+      date: 2026-10-15
+      text: "If you're short on time in Florence, this is the one. Small group, superb guide, no queues at either museum."
+    - name: Philippe
+      from: Geneva, Switzerland
+      stars: 4
+      date: 2026-08-04
+      text: "Excellent, but it is a full three hours on your feet. A coffee break would have been welcome. Remember your ID for the named tickets."
+
+- slug: uffizi-self-guided-skip-the-line
+  code: 30
+  rating: 4.4
+  reviews:
+    - name: Heather
+      from: Minneapolis, USA
+      stars: 5
+      date: 2026-06-04
+      text: "I wanted to spend as long as I liked with Botticelli, and this was perfect. Skip-the-line entry at door 1, a printed guide, and we stayed in the Uffizi until closing."
+    - name: Callum
+      from: Glasgow, Scotland
+      stars: 5
+      date: 2026-03-27
+      text: "Easy timed entry. The view over the Arno from the Uffizi windows was a nice surprise. Good value for the convenience."
+    - name: Sofia
+      from: Rome, Italy
+      stars: 4
+      date: 2026-09-06
+      text: "Everything worked as promised. The printed guide is quite short, so download an audio guide if you want more detail."
+
+- slug: uffizi-masterpieces-small-group
+  code: 31
+  rating: 4.7
+  reviews:
+    - name: Diane
+      from: Sarasota, USA
+      stars: 5
+      date: 2026-04-16
+      text: "Our guide followed the Renaissance room by room, from Giotto to Botticelli's Birth of Venus to Titian's Venus of Urbino. I finally understand why the Uffizi is so famous. Small group and very relaxed."
+    - name: Will & Becca
+      from: London, UK
+      stars: 5
+      date: 2026-10-10
+      text: "The best two hours we spent in Florence. Seeing the Doni Tondo, Michelangelo's only finished panel painting, was a highlight. We stayed on afterwards until closing."
+    - name: Ivan
+      from: Zagreb, Croatia
+      stars: 4
+      date: 2026-07-23
+      text: "Very good small group tour of the Uffizi. Some rooms were crowded in July, but the guide handled it well."
+
+- slug: vip-uffizi-and-vasari-corridor
+  code: 32
+  rating: 4.8
+  reviews:
+    - name: Stephanie
+      from: Greenwich, USA
+      stars: 5
+      date: 2026-06-14
+      text: "Walking through the Vasari Corridor over the Ponte Vecchio is something I'll never forget. The little round windows looking over the Arno, then coming out in the Boboli Gardens. Worth every euro."
+    - name: Richard
+      from: Surrey, UK
+      stars: 5
+      date: 2026-09-20
+      text: "A true VIP Florence experience. Uffizi highlights first, then the corridor the Medici used to cross the river. Fascinating guide."
+    - name: Nadia
+      from: Toronto, Canada
+      stars: 4
+      date: 2026-05-01
+      text: "Unique experience. We would have liked more time in the corridor itself. Note the tour ends in Boboli, about 10 minutes from the Ponte Vecchio."
+
+- slug: vip-duomo-terraces-and-brunelleschi-dome
+  code: 33
+  rating: 4.8
+  reviews:
+    - name: Tyler
+      from: Boulder, USA
+      stars: 5
+      date: 2026-05-23
+      text: "The secret terraces on the roof of Florence Cathedral were incredible, looking straight down into the nave. Then up between the two shells of Brunelleschi's Dome to the top. The best view of Florence, no question."
+    - name: Kathryn
+      from: Bath, UK
+      stars: 5
+      date: 2026-09-25
+      text: "Seeing Vasari's Last Judgment up close inside the dome was amazing. Small group and a great guide who explained how Brunelleschi built it."
+    - name: Mateo
+      from: Barcelona, Spain
+      stars: 4
+      date: 2026-07-11
+      text: "463 steps and some very narrow passages, so be ready. It gets hot up there in summer. The view at the top makes it worth it."

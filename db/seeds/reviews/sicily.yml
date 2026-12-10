@@ -1,0 +1,300 @@
+# Sample traveller reviews for the Sicily tours. See vatican_city.yml for the format.
+- slug: essential-palermo
+  code: 61
+  rating: 4.6
+  reviews:
+    - name: Angela
+      from: Brooklyn, USA
+      stars: 5
+      date: 2026-05-04
+      text: "The perfect introduction to Palermo. The Fontana Pretoria, Quattro Canti, the Byzantine mosaics of La Martorana and the Palermo Cathedral with the tombs of Sicily's kings. Our guide was so passionate about her city."
+    - name: Tom & Lucy
+      from: Brighton, UK
+      stars: 5
+      date: 2026-10-06
+      text: "Three hours well spent on our first morning in Palermo. Easy walking, good for our kids."
+    - name: Fabian
+      from: Bern, Switzerland
+      stars: 4
+      date: 2026-08-14
+      text: "Good overview of Palermo. Church entry fees are extra and it gets very hot in August."
+
+- slug: palermo-in-depth
+  code: 62
+  rating: 4.8
+  reviews:
+    - name: Nancy
+      from: San Francisco, USA
+      stars: 5
+      date: 2026-04-20
+      text: "The Palatine Chapel in the Royal Palace is the most beautiful room I've ever seen. Then the Cathedral, Ballarò market and the Kalsa, with an arancina along the way. The best way to understand Palermo's layered history."
+    - name: Brendan
+      from: Galway, Ireland
+      stars: 5
+      date: 2026-09-30
+      text: "Five hours with a great guide. Arab, Norman, Byzantine, it all made sense by the end."
+    - name: Ursula
+      from: Vienna, Austria
+      stars: 4
+      date: 2026-07-16
+      text: "Excellent, but long in the July heat. The street food tasting was a welcome break."
+
+- slug: jewish-palermo
+  code: 63
+  rating: 4.5
+  reviews:
+    - name: David & Sarah
+      from: Philadelphia, USA
+      stars: 5
+      date: 2026-05-19
+      text: "A fascinating look at Palermo's Jewish history. The mikveh under a Baroque palace was extraordinary, and our guide explained how the Arab, Norman and Jewish communities lived side by side."
+    - name: Rebecca
+      from: London, UK
+      stars: 5
+      date: 2026-10-27
+      text: "A side of Sicily I knew nothing about. Very well researched and moving tour of the Giudecca."
+    - name: Michel
+      from: Marseille, France
+      stars: 4
+      date: 2026-06-08
+      text: "Interesting, but some sites were closed, so the guide adapted the route. Entry fees are extra."
+
+- slug: palermo-food-tour
+  code: 64
+  rating: 4.8
+  reviews:
+    - name: Danny
+      from: Chicago, USA
+      stars: 5
+      date: 2026-06-12
+      text: "The best street food tour in Italy. Arancine, panelle and sfincione in the Capo and Ballarò markets, then pane con la milza (I was brave!), and a cannolo filled to order to finish."
+    - name: Hannah & Ben
+      from: Leeds, UK
+      stars: 5
+      date: 2026-09-18
+      text: "Come hungry, it's a full meal! Our guide knew every stall owner. The granita at the end was perfect."
+    - name: Lena
+      from: Berlin, Germany
+      stars: 4
+      date: 2026-04-29
+      text: "Great fun. I'm vegetarian and they had good options, but tell them when you book."
+
+- slug: marsala-wine-tour-from-palermo
+  code: 65
+  rating: 4.6
+  reviews:
+    - name: Gary & Pam
+      from: Portland, USA
+      stars: 5
+      date: 2026-09-22
+      text: "Tasting Marsala wine from dry to sweet in a historic cellar was eye-opening, it's nothing like cooking Marsala. Then the pink salt pans and windmills between Marsala and Trapani at sunset. Stunning."
+    - name: Joanna
+      from: Leeds, UK
+      stars: 5
+      date: 2026-05-14
+      text: "A lovely day trip from Palermo. Comfortable car, great driver, and the cheese pairings were delicious."
+    - name: Matti
+      from: Helsinki, Finland
+      stars: 4
+      date: 2026-07-30
+      text: "Interesting tasting, but an hour and a half each way in the car. Lunch isn't included."
+
+- slug: monreale-and-cefalu-from-palermo
+  code: 66
+  rating: 4.7
+  reviews:
+    - name: Kathleen
+      from: Boston, USA
+      stars: 5
+      date: 2026-05-27
+      text: "The golden mosaics of Monreale Cathedral left us speechless, and the cloister with its carved columns was beautiful. Then lunch and a walk on the beach in Cefalù. A perfect day trip from Palermo."
+    - name: Sean & Megan
+      from: Dublin, Ireland
+      stars: 5
+      date: 2026-09-11
+      text: "Two stunning Norman cathedrals in one day. Our guide made the history fascinating, even for our teenagers."
+    - name: Ida
+      from: Oslo, Norway
+      stars: 4
+      date: 2026-06-30
+      text: "Beautiful sights, but the cathedral and cloister fees are extra. Cefalù was crowded in summer."
+
+- slug: best-of-palermo-port-of-call
+  code: 67
+  rating: 4.7
+  reviews:
+    - name: Linda
+      from: Fort Lauderdale, USA
+      stars: 5
+      date: 2026-10-10
+      text: "The best shore excursion of our Mediterranean cruise. Monreale's golden mosaics, Palermo Cathedral, the Palatine Chapel and street food at Ballarò market, and back to the ship with time to spare."
+    - name: Geoff & Mary
+      from: Southampton, UK
+      stars: 5
+      date: 2026-05-07
+      text: "Far better than the cruise line excursion. Private car and guide, no waiting for a big group."
+    - name: Sarah
+      from: Toronto, Canada
+      stars: 4
+      date: 2026-07-21
+      text: "Very well organised. Entry fees and lunch weren't included, but we saw a lot in one port day."
+
+- slug: catania-and-taormina-port-of-call
+  code: 68
+  rating: 4.7
+  reviews:
+    - name: Ron & Cheryl
+      from: Las Vegas, USA
+      stars: 5
+      date: 2026-09-27
+      text: "A fantastic Catania shore excursion. Catania's Baroque centre and the loud fish market in the morning, then the Greek theatre in Taormina with Mount Etna in the background. Back to the ship an hour early."
+    - name: Alison
+      from: Edinburgh, Scotland
+      stars: 5
+      date: 2026-04-25
+      text: "Our guide was fantastic and Taormina is breathtaking. Time for shopping on Corso Umberto too."
+    - name: Mikkel
+      from: Copenhagen, Denmark
+      stars: 4
+      date: 2026-08-03
+      text: "Good day, but the drive to Taormina took longer than expected in summer traffic. Greek theatre entry is extra."
+
+- slug: syracuse-and-noto-port-of-call
+  code: 69
+  rating: 4.6
+  reviews:
+    - name: Janet
+      from: Seattle, USA
+      stars: 5
+      date: 2026-05-31
+      text: "Ortigia in Syracuse was our favourite place in Sicily. The cathedral built around a Greek temple, the Fountain of Arethusa, then Noto's honey-gold Baroque streets. An excellent shore excursion from Catania."
+    - name: Philip & Ann
+      from: Bristol, UK
+      stars: 5
+      date: 2026-10-18
+      text: "Very well run, and they made sure we were back at the ship in good time. Noto is stunning."
+    - name: Carmen
+      from: Valencia, Spain
+      stars: 4
+      date: 2026-07-05
+      text: "Lots of driving for one day, but worth it. Lunch and entries are extra."
+
+- slug: etna-wineries-port-of-call
+  code: 70
+  rating: 4.8
+  reviews:
+    - name: Bill
+      from: Denver, USA
+      stars: 5
+      date: 2026-09-13
+      text: "Walking the rim of the Silvestri craters on Mount Etna, then tasting Etna Rosso and Bianco at a volcanic winery with lunch. The best shore excursion from Catania we could have asked for."
+    - name: Emma & Joe
+      from: Cardiff, Wales
+      stars: 5
+      date: 2026-05-23
+      text: "The lava fields were otherworldly. The wines grown in volcanic soil were superb. Back at the ship on time."
+    - name: Ilse
+      from: Utrecht, Netherlands
+      stars: 4
+      date: 2026-06-17
+      text: "It was cold on Etna even in June, so bring a layer. Great wines."
+
+- slug: catania-to-taormina-transfer
+  code: 71
+  rating: 4.6
+  reviews:
+    - name: Karen
+      from: Minneapolis, USA
+      stars: 5
+      date: 2026-06-02
+      text: "Our driver met us in arrivals at Catania airport with a name sign and drove us to our hotel in Taormina, with Etna on one side and the sea on the other. Easy and stress-free."
+    - name: Paul
+      from: Bournemouth, UK
+      stars: 5
+      date: 2026-09-07
+      text: "Our flight was delayed and the driver waited. Very professional, nice car."
+    - name: Alessia
+      from: Turin, Italy
+      stars: 4
+      date: 2026-08-26
+      text: "Good transfer. Taormina's traffic zone means you may need to walk a little to the hotel."
+
+- slug: godfather-tour-from-taormina
+  code: 72
+  rating: 4.7
+  reviews:
+    - name: Frank
+      from: New Jersey, USA
+      stars: 5
+      date: 2026-10-01
+      text: "A must for Godfather fans. We sat at Bar Vitelli in Savoca, where Michael asks for Apollonia's hand, saw the wedding church, then Forza d'Agrò from The Godfather Part II. Had a granita at the bar too."
+    - name: Emily & Jack
+      from: Sydney, Australia
+      stars: 5
+      date: 2026-05-12
+      text: "Even if you're not a film buff, these Sicilian villages are beautiful. Great half day from Taormina."
+    - name: Derek
+      from: Glasgow, Scotland
+      stars: 4
+      date: 2026-07-18
+      text: "Fun tour. Steep cobbled lanes in both villages, so bring good shoes. Bar Vitelli was busy."
+
+- slug: syracuse-and-noto-from-taormina
+  code: 73
+  rating: 4.6
+  reviews:
+    - name: Laura & Jim
+      from: Sacramento, USA
+      stars: 5
+      date: 2026-04-16
+      text: "Ortigia and Noto were the highlights of our trip to Sicily. The Syracuse cathedral with Greek columns in its walls was fascinating, and Noto's Baroque streets glowed in the afternoon sun."
+    - name: Emer
+      from: Cork, Ireland
+      stars: 5
+      date: 2026-09-24
+      text: "A comfortable full-day trip from Taormina. Our guide in Ortigia was excellent."
+    - name: Jürgen
+      from: Düsseldorf, Germany
+      stars: 4
+      date: 2026-06-21
+      text: "It's an hour and a half each way from Taormina, so a long day. Entries are extra."
+
+- slug: etna-wineries-from-taormina
+  code: 74
+  rating: 4.8
+  reviews:
+    - name: Christine
+      from: Sonoma, USA
+      stars: 5
+      date: 2026-10-23
+      text: "Two Etna wineries near Castiglione di Sicilia, with old vines growing right on the volcano. Etna Rosso, Bianco and Rosato and a lovely lunch. A wonderful wine tour from Taormina."
+    - name: Andrew
+      from: Edinburgh, Scotland
+      stars: 5
+      date: 2026-05-17
+      text: "Generous tastings with knowledgeable winemakers. The driver didn't drink, so we could relax and enjoy."
+    - name: Benedikt
+      from: Salzburg, Austria
+      stars: 4
+      date: 2026-08-09
+      text: "Great wines. It's cooler on the volcano, so bring a layer. Lunch was light but good."
+
+- slug: taormina-to-amalfi-coast-transfer
+  code: 75
+  rating: 4.5
+  reviews:
+    - name: Robert & Sue
+      from: Charlotte, USA
+      stars: 5
+      date: 2026-06-06
+      text: "A long trip, but a private transfer from Taormina to the Amalfi Coast was the easiest way. Ferry across the Strait of Messina, coffee and lunch stops through Calabria, and dropped at our hotel in Positano."
+    - name: Gillian
+      from: Oxford, UK
+      stars: 5
+      date: 2026-09-15
+      text: "Our driver was excellent and the car very comfortable. Tolls, fuel and the ferry were all included."
+    - name: Yannick
+      from: Strasbourg, France
+      stars: 4
+      date: 2026-05-21
+      text: "Very long, about eight hours with traffic. Comfortable, but bring snacks and a book."

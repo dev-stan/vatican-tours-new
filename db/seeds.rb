@@ -2,7 +2,7 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
-require_relative "migrate/20261208100300_add_placeholder_reviews_to_tours" unless defined?(AddPlaceholderReviewsToTours)
+require_relative "migrate/20261210130100_import_tour_reviews" unless defined?(ImportTourReviews)
 
 CANCELLATION = "Cancellations made less than 7 days before the tour are non-refundable.\nPre-booked admission tickets are non-refundable, regardless of the cancellation date."
 CLOSED_DAYS = ->(from, to) { (from.year..to.year).flat_map { |year| [ Date.new(year, 12, 25), Date.new(year, 1, 1) ] } }
@@ -110,14 +110,6 @@ YAML.load_file(Rails.root.join("db/seeds/tours.yml")).each do |data|
 
   attach_photos(tour, data.fetch("photos", []))
 
-  # Lorem ipsum reviews until real ones are entered in the admin; a tour's own reviews are never touched.
-  if tour.reviews.none?
-    AddPlaceholderReviewsToTours::REVIEWS.each_with_index do |(author_name, author_origin, rating, body), position|
-      tour.reviews.create!(author_name:, author_origin:, rating:, body:, position:,
-                           reviewed_on: Date.new(2026, 10 - position, 1))
-    end
-  end
-
   # Departures only for the kinds the tour sells; unbooked ones of a kind it no longer sells go.
   kinds = tickets.map { |ticket| ticket[:kind] }.uniq
   tour.departures.where.not(kind: kinds).where.missing(:bookings).delete_all
@@ -129,6 +121,10 @@ YAML.load_file(Rails.root.join("db/seeds/tours.yml")).each do |data|
   end
   puts "#{tour.title}: #{created} departures created"
 end
+
+# Reviews and star ratings from db/seeds/reviews/*.yml, for every tour, including those added only in the
+# admin. A tour's own reviews and rating, entered in the admin, are kept.
+ImportTourReviews.new.tap { |import| import.verbose = false }.up
 
 # Newsletter articles. Images are replaced only when the file name in articles.yml changes.
 YAML.load_file(Rails.root.join("db/seeds/newsletter_articles.yml")).each do |data|

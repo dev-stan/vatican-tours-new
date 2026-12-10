@@ -10,7 +10,7 @@
 <% photos = @tour.photos.to_a %>
 <% thumbs = photos.drop(1).first(3) %>
 <% reviews = @tour.reviews.to_a %>
-<% rating = @tour.average_rating %>
+<% rating = @tour.display_rating %>
 <% further_reading = @tour.planning_guides.first(6) %>
 <% chips = tour_chips(@tour, group_capacity: @booking_options&.dig(:group, :max_guests)) %>
 <% section_class = "mt-14 border-t border-line pt-12 lg:mt-16 lg:pt-14" %>
@@ -47,7 +47,7 @@
       </h1>
 
       <%# Rating summary, linked to the reviews %>
-      <% if rating %>
+      <% if rating && reviews.any? %>
         <p class="mt-4 flex flex-wrap items-center gap-2 text-[15px]">
           <%= star_rating(rating, size: 16) %>
           <span class="font-semibold"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></span>

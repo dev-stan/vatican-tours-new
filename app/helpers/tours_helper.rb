@@ -163,7 +163,7 @@ module ToursHelper
         brand: { "@type": "Organization", name: PostsHelper::SITE_NAME },
         offers: ({ "@type": "Offer", price: format("%.2f", price / 100.0), priceCurrency: "EUR",
                    availability: "https://schema.org/InStock", url: tour_url(tour) } if price),
-        aggregateRating: ({ "@type": "AggregateRating", ratingValue: tour.average_rating, reviewCount: tour.reviews.size,
+        aggregateRating: ({ "@type": "AggregateRating", ratingValue: tour.display_rating, reviewCount: tour.reviews.size,
                             bestRating: 5 } if tour.reviews.any?),
         review: tour.reviews.map do |review|
           { "@type": "Review", author: { "@type": "Person", name: review.author_name }, reviewBody: review.body,

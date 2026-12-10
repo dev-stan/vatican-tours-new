@@ -1,0 +1,181 @@
+# Sample traveller reviews for the Vatican City tours. Imported by the ImportTourReviews migration and by
+# db/seeds.rb. A tour is found by slug, or by code if its slug has changed. `rating` is the tour's star rating.
+- slug: guided-tour-essential-vatican-priority-passes
+  code: 101
+  rating: 4.8
+  reviews:
+    - name: Jen & Mark
+      from: Denver, USA
+      stars: 5
+      date: 2026-09-14
+      text: "We walked past a line that went all the way down Viale Vaticano and were inside in ten minutes. Our guide Chiara made the Sistine Chapel make sense before we got there, so we actually knew what we were looking at."
+    - name: Siobhan
+      from: Cork, Ireland
+      stars: 5
+      date: 2026-06-02
+      text: "Did this with my two kids (9 and 12) and they lasted the whole four hours, which says a lot. The Gallery of Maps was their favourite. Love that you go straight from the Sistine Chapel into St. Peter's without queuing again."
+    - name: Robert K.
+      from: Melbourne, Australia
+      stars: 4
+      date: 2026-04-21
+      text: "Very well organised skip-the-line tour and a good guide. It's packed inside the Vatican Museums no matter what, so expect to shuffle in places. Ending at the Pietà was a lovely touch."
+
+- slug: essential-vatican-priority-passes
+  code: 102
+  rating: 4.6
+  reviews:
+    - name: Hannah
+      from: Manchester, UK
+      stars: 5
+      date: 2026-10-08
+      text: "Perfect if you don't want a guided tour. The host met us opposite the entrance, got us through security, and handed us a map with a route. We spent ages in the Raphael Rooms and nobody rushed us."
+    - name: Diego
+      from: Buenos Aires, Argentina
+      stars: 5
+      date: 2026-05-17
+      text: "Bought this because the official Vatican Museums tickets were sold out for our dates. Timed entry worked exactly as promised, and the priority entrance to St. Peter's Basilica saved us at least an hour in the square."
+    - name: Lauren T.
+      from: Toronto, Canada
+      stars: 4
+      date: 2026-03-11
+      text: "Easy and stress-free. Remember to cover your shoulders, they were turning people away at the Sistine Chapel. Only reason for four stars is I wish the printed map had a bit more about the artworks."
+
+- slug: guided-in-depth-vatican-priority-passes
+  code: 103
+  rating: 4.8
+  reviews:
+    - name: Paul & Debbie
+      from: Charlotte, USA
+      stars: 5
+      date: 2026-09-29
+      text: "Five hours flew by. Marco took us through the Pinacoteca first (Raphael's Transfiguration was a highlight), then the Sistine Chapel, the papal tombs and up the dome. If you only do one Vatican tour, do this one."
+    - name: Aoife
+      from: Dublin, Ireland
+      stars: 5
+      date: 2026-07-12
+      text: "The coffee break halfway was much needed! Seeing John Paul II's tomb in the Vatican Grottoes meant a lot to my mum. The view from the top of St. Peter's dome is worth every one of the 320 steps."
+    - name: Thomas
+      from: Hamburg, Germany
+      stars: 4
+      date: 2026-04-05
+      text: "Excellent guide and great access to everything. Be warned the dome climb is narrow and sloping near the top, not for anyone claustrophobic. My legs were done by the end, but I'd book it again."
+
+- slug: top-vatican-sites-priority-passes
+  code: 104
+  rating: 4.5
+  reviews:
+    - name: Mei Lin
+      from: Singapore
+      stars: 5
+      date: 2026-08-19
+      text: "Loved doing the Vatican at our own pace. The audio guide app was good and we listened to it in the Sistine Chapel since you can't talk in there. Climbing St. Peter's dome at the end was the best view of Rome we had all week."
+    - name: Greg
+      from: Phoenix, USA
+      stars: 5
+      date: 2026-05-25
+      text: "All the tickets in one go: Vatican Museums, Sistine Chapel, St. Peter's Basilica, the papal tombs and the dome. No waiting anywhere. Great value compared with buying each one separately."
+    - name: Chloé
+      from: Bordeaux, France
+      stars: 4
+      date: 2026-02-16
+      text: "Good self-guided option. Six hours is a long day, so bring water and snacks. The lift for the dome only goes halfway and then it's stairs, which we didn't fully realise."
+
+- slug: all-vatican-priority-passes
+  code: 105
+  rating: 4.6
+  reviews:
+    - name: Sarah & James
+      from: Bristol, UK
+      stars: 5
+      date: 2026-06-23
+      text: "The Vatican Gardens were the surprise of our trip to Rome. So peaceful after the crowds in the museums. Then St. Peter's, the Grottoes and the dome with no queues at all. Brilliant pass."
+    - name: Ana
+      from: Lisbon, Portugal
+      stars: 5
+      date: 2026-09-03
+      text: "If you want to see absolutely everything in Vatican City in one day, this is it. The audio guide on the phone was easy to use and the printed route kept us from getting lost in the museums."
+    - name: Mike
+      from: Seattle, USA
+      stars: 4
+      date: 2026-04-28
+      text: "Great access and well organised. It's a lot of walking for one day, especially with the dome climb at the end. Bring a hat for the gardens, there isn't much shade."
+
+- slug: necropolis-st-peters-tomb-skip-line-st-peters
+  code: 106
+  rating: 4.8
+  reviews:
+    - name: Father Michael
+      from: Philadelphia, USA
+      stars: 5
+      date: 2026-10-14
+      text: "For years I have wanted to see the tomb of Saint Peter under the Basilica, and the Scavi tour did not disappoint. Walking the Roman street of tombs to the red wall was very moving. They handled the whole booking with the Excavations Office for us."
+    - name: Catherine
+      from: Boston, USA
+      stars: 5
+      date: 2026-05-09
+      text: "Small group of about ten, a superb guide, and the most memorable hour of our trip to Rome. Coming up into the Grottoes and walking straight into St. Peter's Basilica without the line was a bonus."
+    - name: David O.
+      from: Auckland, New Zealand
+      stars: 4
+      date: 2026-07-30
+      text: "Fascinating to see the necropolis under St. Peter's. It's warm and humid down there in summer and the passages are tight, so not for anyone claustrophobic. No kids under 15 either, worth knowing before you book."
+
+- slug: highlights-st-peters-basilica-dome-papal-tombs
+  code: 107
+  rating: 4.7
+  reviews:
+    - name: Laura
+      from: Madrid, Spain
+      stars: 5
+      date: 2026-03-30
+      text: "Our guide brought St. Peter's Basilica to life, from the Pietà to Bernini's canopy over the altar. The papal tombs were very peaceful and the view from the dome over St. Peter's Square was incredible."
+    - name: Ken & Pat
+      from: Calgary, Canada
+      stars: 5
+      date: 2026-09-21
+      text: "Two hours was just right. We'd already done the Vatican Museums on another day and wanted more time in the Basilica itself. Priority entry meant no queuing in the square."
+    - name: Ollie
+      from: Leeds, UK
+      stars: 4
+      date: 2026-08-06
+      text: "Great guide and well worth it. The last stretch up the dome is steep and narrow, we were sweating by the top. If you're visiting on a Wednesday, note the tour runs in the afternoon because of the Papal Audience."
+
+- slug: guided-vatican-gardens-skip-line-vatican-museums
+  code: 108
+  rating: 4.5
+  reviews:
+    - name: Rachel
+      from: Austin, USA
+      stars: 5
+      date: 2026-05-13
+      text: "The Vatican Gardens are gorgeous and so quiet. Our guide showed us the Lourdes Grotto and the Casina of Pius IV, and the views of the dome from the gardens are amazing. Afterwards we spent the afternoon in the Vatican Museums on our own."
+    - name: Joanna
+      from: Kraków, Poland
+      stars: 5
+      date: 2026-09-10
+      text: "A very different side of the Vatican. The skip-the-line museum ticket was a great extra and we stayed until closing. Remember your passport, they check names for the gardens."
+    - name: Mark
+      from: Brisbane, Australia
+      stars: 4
+      date: 2026-07-08
+      text: "Lovely walk through the Vatican Gardens, but it was very hot in July with not much shade. Take water and a hat. The Sistine Chapel afterwards was the cherry on top."
+
+- slug: audience-tickets-assistance-on-site
+  code: 109
+  rating: 4.7
+  reviews:
+    - name: Maria Elena
+      from: San Antonio, USA
+      stars: 5
+      date: 2026-10-22
+      text: "Seeing Pope Leo at the Wednesday General Audience was a dream for my mother. Our assistant met us at 7:30, walked us through security and found us a great spot. The Popemobile came right past us!"
+    - name: Bernadette
+      from: Galway, Ireland
+      stars: 5
+      date: 2026-04-15
+      text: "We had no idea how to get Papal Audience tickets on our own. They sorted everything and the earpiece radio helped us follow the blessing in English. We brought rosaries for the whole family to be blessed."
+    - name: Steve & Linda
+      from: Cleveland, USA
+      stars: 4
+      date: 2026-09-16
+      text: "Very well organised and our assistant was lovely. It's an early start and a lot of standing in St. Peter's Square, so bring water and sun protection. A special morning we won't forget."

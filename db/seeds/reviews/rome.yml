@@ -1,0 +1,260 @@
+# Sample traveller reviews for the Rome tours. See vatican_city.yml for the format.
+- slug: ancient-rome-walking-tour
+  code: 0
+  rating: 4.7
+  reviews:
+    - name: Kevin & Amy
+      from: Minneapolis, USA
+      stars: 5
+      date: 2026-09-05
+      text: "Skipped the Colosseum line completely, which was huge in September. Our guide Luca was an archaeologist and made the Roman Forum and Palatine Hill come alive. Way better than wandering the ruins on our own."
+    - name: Emma
+      from: Brighton, UK
+      stars: 5
+      date: 2026-04-18
+      text: "Brought our 10-year-old who is obsessed with gladiators and she loved it. Standing on the first tier of the Colosseum while the guide explained how 50,000 people got in and out was fascinating."
+    - name: Rick
+      from: Vancouver, Canada
+      stars: 4
+      date: 2026-06-27
+      text: "Excellent Colosseum tour and good value. The Palatine Hill is steeper than you'd think and the paving is uneven, so wear proper shoes. Don't forget your passport, they check names at the gate."
+
+- slug: ancient-rome-in-depth-underground-colosseum
+  code: 1
+  rating: 4.8
+  reviews:
+    - name: Natalie
+      from: San Diego, USA
+      stars: 5
+      date: 2026-05-20
+      text: "The Colosseum underground was the highlight of our whole trip to Italy. Walking through the hypogeum where the animals were kept, then standing on the arena floor, gave me chills. Tickets for this are almost impossible to get on your own."
+    - name: Ben & Sophie
+      from: Cambridge, UK
+      stars: 5
+      date: 2026-10-02
+      text: "Five hours sounds like a lot but it never dragged. The cappuccino break in a local bar was perfect timing. Our archaeologist guide knew every corner of the Forum and the House of Augustus."
+    - name: Stefan
+      from: Vienna, Austria
+      stars: 4
+      date: 2026-08-11
+      text: "Fantastic access to the Colosseum underground and arena floor. Lots of steep steps though, so it's not for everyone. In August the Palatine part was very hot by late morning."
+
+- slug: old-rome-walking-tour
+  code: 2
+  rating: 4.6
+  reviews:
+    - name: Julia
+      from: Chicago, USA
+      stars: 5
+      date: 2026-03-24
+      text: "Spanish Steps, Trevi Fountain, Pantheon and Piazza Navona in one morning, plus little places we'd never have found like a 400-year-old pharmacy. Best espresso of the trip too. A great first day in Rome."
+    - name: Tom & Katie
+      from: Edinburgh, Scotland
+      stars: 5
+      date: 2026-09-18
+      text: "Our guide Francesca was full of stories, like how the Pantheon dome has stood for nearly 2,000 years with no steel. We did it with a stroller and had no problems at all."
+    - name: Priya
+      from: Mumbai, India
+      stars: 4
+      date: 2026-07-14
+      text: "Lovely walking tour of the centro storico. The Trevi Fountain was very crowded even early on, but that's not the tour's fault. Wear comfortable shoes for the cobblestones."
+
+- slug: old-rome-by-golf-cart
+  code: 3
+  rating: 4.7
+  reviews:
+    - name: Margaret
+      from: Sydney, Australia
+      stars: 5
+      date: 2026-10-11
+      text: "My husband has limited mobility and this golf cart tour of Rome was perfect for us. Picked up right at our hotel door, and we saw the Trevi Fountain, the Pantheon and Piazza Navona without walking far at all."
+    - name: The Hendersons
+      from: Nashville, USA
+      stars: 5
+      date: 2026-06-08
+      text: "With three kids under 8 this was a lifesaver. The view from the Gianicolo terrace was the best of the trip, and the kids loved riding through the Jewish Ghetto lanes. Our driver was hilarious."
+    - name: Ingrid
+      from: Oslo, Norway
+      stars: 4
+      date: 2026-04-02
+      text: "A fun way to see Rome's top sights in two hours. Traffic slowed us down a bit around Piazza Venezia, and you only see some places from the cart. Still very good."
+
+- slug: rome-night-walk
+  code: 4
+  rating: 4.6
+  reviews:
+    - name: Alex & Jordan
+      from: Portland, USA
+      stars: 5
+      date: 2026-05-29
+      text: "Seeing the Trevi Fountain at night without the daytime crowds was magical. The gelato stop halfway was a great touch and the walk ended in Piazza Navona with dinner recommendations from our guide."
+    - name: Claire
+      from: Lyon, France
+      stars: 5
+      date: 2026-09-26
+      text: "We did this on our first evening in Rome and it was the perfect introduction. Relaxed pace, beautiful lights on the Pantheon, and an easy walk for our kids."
+    - name: Ian
+      from: Glasgow, Scotland
+      stars: 4
+      date: 2026-07-19
+      text: "Really enjoyable night walk. Via del Corso was busy on a Saturday night so it took a while to get through. Lovely guide and the pistachio gelato was outstanding."
+
+- slug: appian-way-and-catacombs
+  code: 5
+  rating: 4.5
+  reviews:
+    - name: Lisa
+      from: Houston, USA
+      stars: 5
+      date: 2026-04-09
+      text: "Walking the Appian Way felt like stepping back 2,000 years. The Catacombs of San Callisto were fascinating, especially the crypt of the popes. Easy to get there on bus 118 from the Colosseum."
+    - name: Matteo & Giulia
+      from: Zurich, Switzerland
+      stars: 5
+      date: 2026-10-05
+      text: "A peaceful escape from busy central Rome. Our specialist guide in the catacombs was excellent, and the tomb of Cecilia Metella at the end was a nice surprise."
+    - name: Rebecca
+      from: Cardiff, Wales
+      stars: 4
+      date: 2026-08-22
+      text: "Interesting tour, though the ancient paving on the Appian Way is hard going in sandals. Lesson learned! The catacombs were cool and a welcome break from the August heat."
+
+- slug: rome-baroque-walking-tour
+  code: 6
+  rating: 4.7
+  reviews:
+    - name: Elizabeth
+      from: New York, USA
+      stars: 5
+      date: 2026-03-16
+      text: "The Borghese Gallery is unmissable and our art historian guide was superb. Bernini's Apollo and Daphne took my breath away. Then the Caravaggios in Santa Maria del Popolo, and the Bernini and Borromini rivalry explained along the way."
+    - name: Henrik
+      from: Copenhagen, Denmark
+      stars: 5
+      date: 2026-11-04
+      text: "If you love Caravaggio and Bernini, book this. Borghese Gallery tickets were sold out everywhere else and this got us in. The walk through the Pincio gardens was lovely."
+    - name: Nicole
+      from: Atlanta, USA
+      stars: 4
+      date: 2026-06-15
+      text: "Wonderful tour, very knowledgeable guide. The gallery is strict about bags so leave yours at the hotel if you can. Would have liked a bit more time inside the Borghese."
+
+- slug: jewish-rome-walking-tour
+  code: 7
+  rating: 4.8
+  reviews:
+    - name: Rachel & Dan
+      from: Teaneck, USA
+      stars: 5
+      date: 2026-05-06
+      text: "A moving tour of the Jewish Ghetto with a guide who clearly cared about its history. The Great Synagogue and the Jewish Museum of Rome were beautiful. We stayed afterwards for carciofi alla giudia on Via del Portico d'Ottavia."
+    - name: Miriam
+      from: London, UK
+      stars: 5
+      date: 2026-10-19
+      text: "I learned so much about the oldest Jewish community in Europe, and the raid of 16 October 1943 was explained with real care. Tiber Island and the Theatre of Marcellus were lovely too."
+    - name: Gary
+      from: Toronto, Canada
+      stars: 4
+      date: 2026-09-01
+      text: "Very informative and well paced. Security at the synagogue takes a while, so bring your ID and leave big bags behind. Great artichokes afterwards!"
+
+- slug: rome-underground-for-smart-kids
+  code: 8
+  rating: 4.8
+  reviews:
+    - name: Jess
+      from: Denver, USA
+      stars: 5
+      date: 2026-07-03
+      text: "Our kids (7 and 10) still talk about the underground river beneath San Clemente. The explorer maps and stickers kept them hooked the whole time. The best kid-friendly tour we did in Rome."
+    - name: Fiona & Rob
+      from: Perth, Australia
+      stars: 5
+      date: 2026-04-12
+      text: "Finally a tour designed for children and not just tolerated by them. The secret Mithras temple was a huge hit, and the gladiator school part near the Colosseum had our son totally engaged."
+    - name: Céline
+      from: Montreal, Canada
+      stars: 4
+      date: 2026-08-17
+      text: "Great family guide and the kids loved it. The stairs underground are steep, so we had to leave the stroller at the entrance with our toddler on my hip. Otherwise brilliant."
+
+- slug: angels-and-demons-tour
+  code: 9
+  rating: 4.5
+  reviews:
+    - name: Brandon
+      from: Columbus, USA
+      stars: 5
+      date: 2026-06-20
+      text: "As a big Dan Brown fan I loved following the Path of Illumination from the Chigi Chapel to Bernini's Ecstasy of St. Teresa. Our guide was great at separating fact from fiction about the Illuminati."
+    - name: Sanne
+      from: Utrecht, Netherlands
+      stars: 5
+      date: 2026-09-28
+      text: "Fun way to see Rome's churches and Bernini fountains with a story running through it. You don't need to have read the book, my husband hadn't and still enjoyed it."
+    - name: Chris
+      from: Leeds, UK
+      stars: 4
+      date: 2026-04-25
+      text: "Good tour, interesting guide. The metro ride in the middle breaks the flow a bit, but it would be a long walk otherwise. Cover your knees, all four stops are working churches."
+
+- slug: rome-photography-tour
+  code: 10
+  rating: 4.7
+  reviews:
+    - name: Olivia
+      from: Los Angeles, USA
+      stars: 5
+      date: 2026-10-27
+      text: "Sunrise at the Spanish Steps with almost nobody around was unreal. I only had my iPhone and still came away with my best photos of Rome. The edited shots arrived by email the next day."
+    - name: Kenji
+      from: Osaka, Japan
+      stars: 5
+      date: 2026-05-15
+      text: "Very useful photography tips on light and composition. The small group meant real one-on-one time at the Trevi Fountain. A great mix of a photo workshop and a Rome walking tour."
+    - name: Martin
+      from: Stockholm, Sweden
+      stars: 4
+      date: 2026-08-02
+      text: "Great photographer and secret angles I'd never have found. The 6am start was rough but worth it for the golden light. Bring a spare battery, mine died at Piazza Navona."
+
+- slug: rome-all-the-sights
+  code: 11
+  rating: 4.6
+  reviews:
+    - name: Debbie
+      from: Dallas, USA
+      stars: 5
+      date: 2026-04-30
+      text: "We only had one day in Rome and this covered everything: Colosseum, Roman Forum, Pantheon, Piazza Navona and the Trevi Fountain. The long lunch with pasta and wine in Monti was the best meal of our trip."
+    - name: Andy & Claire
+      from: Belfast, Northern Ireland
+      stars: 5
+      date: 2026-09-12
+      text: "Perfect for a cruise stopover. Priority entry at the Colosseum saved so much time, and the pace was steady with plenty of breaks. Gelato near the Trevi to finish."
+    - name: Sven
+      from: Gothenburg, Sweden
+      stars: 4
+      date: 2026-07-09
+      text: "A big day, around 8 km in total, and it was very hot in July. The guide kept us going and we saw all the major sights of Rome. Good shoes essential."
+
+- slug: rome-all-the-sights-with-driver
+  code: 207
+  rating: 4.7
+  reviews:
+    - name: Barbara
+      from: Scottsdale, USA
+      stars: 5
+      date: 2026-10-16
+      text: "Having an English-speaking driver between stops made a full day in Rome manageable for us. We saw the Colosseum, the Forum, the Pantheon and the Trevi Fountain without wearing ourselves out."
+    - name: Raj & Anita
+      from: Leicester, UK
+      stars: 5
+      date: 2026-05-02
+      text: "Excellent way to see Rome in one day with my elderly parents. The car took the strain out of it and the lunch in Monti was delicious. Skip-the-line Colosseum entry was smooth."
+    - name: Joe
+      from: Boston, USA
+      stars: 4
+      date: 2026-08-25
+      text: "Very good tour. Rome traffic means the car isn't always quicker than walking, but it gave us a rest. Our guide was great at the Colosseum."
