@@ -1,6 +1,6 @@
 <%# locals: (tour:, quote: nil) -%>
 <%# The booking card beside the tour summary. Driven by the booking controller on the page wrapper. %>
-<aside class="pt-6 lg:pt-8" aria-label="Book this tour">
+<aside class="pt-4 lg:pt-5" aria-label="Book this tour">
   <div class="sticky scroll-mt-6 rounded-[16px] border border-line bg-white p-6 transition-[top] duration-200" data-booking-target="card">
     <%# Group/private toggle, only for tours that sell both %>
     <% if @group_tickets.any? && @private_tickets.any? %>

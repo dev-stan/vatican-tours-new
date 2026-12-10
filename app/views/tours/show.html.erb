@@ -13,19 +13,19 @@
 <% rating = @tour.display_rating %>
 <% further_reading = @tour.planning_guides.first(6) %>
 <% chips = tour_chips(@tour, group_capacity: @booking_options&.dig(:group, :max_guests)) %>
-<% section_class = "mt-10 border-t border-line pt-8 lg:mt-12 lg:pt-10" %>
-<% heading_class = "font-serif text-[clamp(26px,2.6vw,30px)] leading-[1.15] font-medium tracking-[-.3px]" %>
+<% section_class = "mt-7 border-t border-line pt-6 lg:mt-8 lg:pt-7" %>
+<% heading_class = "font-serif text-[clamp(22px,2.2vw,26px)] leading-[1.15] font-medium tracking-[-.3px]" %>
 
 <%# Header %>
 <%= render "shared/header", variant: :plain %>
 
-<%= tag.div class: "mx-auto max-w-[1180px] px-6 pb-16 lg:pb-20",
+<%= tag.div class: "mx-auto max-w-[1180px] px-6 pb-10 lg:pb-12",
             data: (@booking_options ? { controller: "booking", booking_options_value: @booking_options.to_json,
                                         booking_today_value: Date.current.iso8601 } : {}) do %>
 
   <%# The top of the page: title, photos and the tour summary beside the booking card %>
-  <div class="grid grid-cols-[minmax(0,1fr)] <%= "lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-12" if @booking_options %>">
-    <div class="pt-6 lg:pt-8">
+  <div class="grid grid-cols-[minmax(0,1fr)] <%= "lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-10" if @booking_options %>">
+    <div class="pt-4 lg:pt-5">
       <nav aria-label="Breadcrumb">
         <ol class="flex flex-wrap items-center gap-2 text-sm text-muted">
           <% crumbs = tour_breadcrumbs(@tour) %>
@@ -40,15 +40,15 @@
         </ol>
       </nav>
 
-      <p class="mt-5 text-[13px] font-semibold tracking-[.16em] text-navy uppercase"><%= @tour.tagline.presence || @tour.region %></p>
+      <p class="mt-3 text-[12px] font-semibold tracking-[.16em] text-navy uppercase"><%= @tour.tagline.presence || @tour.region %></p>
       <%# The subtitle stays inside the H1 (keyword-rich heading for search), shown as a smaller line below the title %>
-      <h1 class="mt-2 font-serif text-[clamp(32px,4vw,44px)] leading-[1.12] font-medium tracking-[-.5px] text-pretty">
-        <%= @tour.title %><% if @tour.subtitle.present? %><span class="sr-only">:</span> <span class="mt-2 block font-sans text-[clamp(17px,1.6vw,20px)] leading-[1.4] font-normal tracking-normal text-muted"><%= @tour.subtitle %></span><% end %>
+      <h1 class="mt-1.5 font-serif text-[clamp(28px,3.4vw,38px)] leading-[1.12] font-medium tracking-[-.5px] text-pretty">
+        <%= @tour.title %><% if @tour.subtitle.present? %><span class="sr-only">:</span> <span class="mt-1.5 block font-sans text-[clamp(16px,1.5vw,18px)] leading-[1.4] font-normal tracking-normal text-muted"><%= @tour.subtitle %></span><% end %>
       </h1>
 
       <%# Rating summary, linked to the reviews %>
       <% if rating && reviews.any? %>
-        <p class="mt-3 flex flex-wrap items-center gap-2 text-[15px]">
+        <p class="mt-2 flex flex-wrap items-center gap-2 text-[15px]">
           <%= star_rating(rating, size: 16) %>
           <span class="font-semibold"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></span>
           <a href="#reviews" class="underline decoration-1 underline-offset-2 hover:text-navy"><%= pluralize(@tour.display_review_count, "traveller review") %></a>
@@ -56,19 +56,19 @@
       <% end %>
 
       <%# Tour at a glance %>
-      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tour at a glance">
+      <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Tour at a glance">
         <% chips.each do |chip| %>
-          <li class="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm"><%= chip %></li>
+          <li class="rounded-full border border-line bg-white px-3 py-1 text-sm"><%= chip %></li>
         <% end %>
       </ul>
 
       <%# Gallery %>
       <% if photos.any? %>
-        <div class="mt-5" data-controller="gallery">
+        <div class="mt-4" data-controller="gallery">
           <%# Phones: a swipeable row %>
           <div class="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:hidden" role="group" aria-label="Tour photos">
             <% photos.each_with_index do |photo, i| %>
-              <button type="button" class="h-[260px] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-[12px]"
+              <button type="button" class="h-[230px] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-[12px]"
                       aria-label="View photo <%= i + 1 %> of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="<%= i %>">
                 <%= image_tag photo, alt: @tour.photo_alt(i), loading: (i.zero? ? "eager" : "lazy"), class: "size-full object-cover" %>
               </button>
@@ -77,7 +77,7 @@
 
           <%# Wider screens: one wide photo above a row of up to three more %>
           <div class="hidden space-y-2 md:block" role="group" aria-label="Tour photos">
-            <button type="button" class="group block h-[380px] w-full cursor-pointer overflow-hidden rounded-[12px]"
+            <button type="button" class="group block h-[330px] w-full cursor-pointer overflow-hidden rounded-[12px]"
                     aria-label="View photo 1 of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="0">
               <%= image_tag photos.first, alt: @tour.photo_alt(0), loading: "eager", fetchpriority: "high",
                     class: "size-full object-cover transition-[filter] duration-200 group-hover:brightness-90" %>
@@ -85,7 +85,7 @@
             <% if thumbs.any? %>
               <div class="grid gap-2" style="grid-template-columns: repeat(<%= thumbs.size %>, minmax(0, 1fr))">
                 <% thumbs.each.with_index(1) do |photo, i| %>
-                  <button type="button" class="group relative h-[140px] cursor-pointer overflow-hidden rounded-[12px]"
+                  <button type="button" class="group relative h-[115px] cursor-pointer overflow-hidden rounded-[12px]"
                           aria-label="View photo <%= i + 1 %> of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="<%= i %>">
                     <%= image_tag photo, alt: @tour.photo_alt(i), loading: "lazy",
                           class: "size-full object-cover transition-[filter] duration-200 group-hover:brightness-90" %>
@@ -123,9 +123,9 @@
 
       <%# About this tour %>
       <% if details.any? %>
-        <section class="mt-10 border-t border-line pt-8 lg:pt-10" aria-labelledby="details-heading">
+        <section class="mt-6 border-t border-line pt-6" aria-labelledby="details-heading">
           <h2 id="details-heading" class="<%= heading_class %>">About this tour</h2>
-          <div class="mt-4 space-y-4 text-base leading-[1.65]">
+          <div class="mt-3 space-y-3 text-base leading-[1.6]">
             <% details.each do |paragraph| %>
               <p><%= paragraph %></p>
             <% end %>
@@ -143,7 +143,7 @@
   <% if @tour.route_stops.any? %>
     <section class="<%= section_class %>" aria-labelledby="route-heading">
       <h2 id="route-heading" class="<%= heading_class %>">What you’ll see on the route</h2>
-      <ol class="mt-5 max-w-[720px] space-y-4">
+      <ol class="mt-4 max-w-[720px] space-y-3">
         <% @tour.route_stops.each.with_index(1) do |stop, number| %>
           <li class="flex gap-4">
             <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-stepper text-sm font-semibold" aria-hidden="true"><%= number %></span>
@@ -163,8 +163,8 @@
   <% if reviews.any? %>
     <section id="reviews" class="<%= section_class %> scroll-mt-6" aria-labelledby="reviews-heading">
       <h2 id="reviews-heading" class="<%= heading_class %>">What travellers say</h2>
-      <div class="mt-4 flex items-center gap-4">
-        <p class="font-serif text-[44px] leading-none font-medium"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></p>
+      <div class="mt-3 flex items-center gap-3">
+        <p class="font-serif text-[36px] leading-none font-medium"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></p>
         <div class="flex flex-col gap-1">
           <%= star_rating(rating, size: 16) %>
           <p class="text-sm leading-none text-muted">
@@ -173,12 +173,12 @@
         </div>
       </div>
 
-      <div class="mt-5 grid gap-4 md:grid-cols-3">
+      <div class="mt-4 grid gap-3 md:grid-cols-3">
         <% reviews.first(3).each do |review| %>
-          <figure class="flex flex-col rounded-[12px] border border-line bg-white p-5">
+          <figure class="flex flex-col rounded-[12px] border border-line bg-white p-4">
             <p class="sr-only"><%= review.rating %> out of 5 stars</p>
             <%= star_rating(review.rating) %>
-            <blockquote class="mt-3 mb-4 text-[15px] leading-[1.55]"><%= review.body %></blockquote>
+            <blockquote class="mt-2 mb-3 text-[15px] leading-[1.55]"><%= review.body %></blockquote>
             <figcaption class="mt-auto text-[13px] text-muted"><%= review.byline %></figcaption>
           </figure>
         <% end %>
@@ -189,12 +189,12 @@
 
   <%# What's included / Not included %>
   <% if @tour.inclusions.any? %>
-    <section class="<%= section_class %> grid gap-8 md:grid-cols-2" aria-label="What’s included">
+    <section class="<%= section_class %> grid gap-6 md:grid-cols-2" aria-label="What’s included">
       <% [ [ "What’s included", included, "included-heading" ], [ "Not included", excluded, "excluded-heading" ] ].each do |title, items, id| %>
         <% next if items.empty? %>
         <div>
           <h2 id="<%= id %>" class="<%= heading_class %>"><%= title %></h2>
-          <ul class="mt-4 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.5] marker:text-muted">
+          <ul class="mt-3 list-disc space-y-1 pl-5 text-[15px] leading-[1.5] marker:text-muted">
             <% items.each do |item| %>
               <li><%= item.label %></li>
             <% end %>
@@ -210,15 +210,15 @@
     <% last_row = facts.size % 3 %>
     <section class="<%= section_class %>" aria-labelledby="know-heading">
       <h2 id="know-heading" class="<%= heading_class %>">Good to know</h2>
-      <dl class="mt-5 grid gap-3 md:grid-cols-6">
+      <dl class="mt-4 grid gap-3 md:grid-cols-6">
         <% facts.each_with_index do |fact, i| %>
           <% span = if i < facts.size - last_row then "md:col-span-2"
                     elsif last_row == 2 then "md:col-span-3"
                     else "md:col-span-6"
                     end %>
-          <div class="rounded-[12px] bg-surface p-5 <%= span %>">
+          <div class="rounded-[12px] bg-surface p-4 <%= span %>">
             <dt class="text-[15px] font-semibold"><%= fact.label %></dt>
-            <dd class="mt-1.5 text-sm leading-[1.55] whitespace-pre-line text-muted"><%= fact.body %></dd>
+            <dd class="mt-1 text-sm leading-[1.55] whitespace-pre-line text-muted"><%= fact.body %></dd>
           </div>
         <% end %>
       </dl>
@@ -249,11 +249,11 @@
   <% if further_reading.any? %>
     <section class="<%= section_class %>" aria-labelledby="further-heading">
       <h2 id="further-heading" class="<%= heading_class %>">Further reading</h2>
-      <div class="mt-5 grid gap-4 md:grid-cols-3">
+      <div class="mt-4 grid gap-3 md:grid-cols-3">
         <% further_reading.each do |reading| %>
-          <%= link_to polymorphic_path(reading.article), class: "group flex flex-col rounded-[12px] border border-line bg-white p-5 transition-colors hover:border-navy/40" do %>
+          <%= link_to polymorphic_path(reading.article), class: "group flex flex-col rounded-[12px] border border-line bg-white p-4 transition-colors hover:border-navy/40" do %>
             <span class="font-serif text-[19px] leading-[1.35] font-medium text-pretty"><%= reading.article.title %></span>
-            <span class="mt-auto pt-4 text-sm font-semibold text-navy">
+            <span class="mt-auto pt-3 text-sm font-semibold text-navy">
               Read further <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </span>
           <% end %>
