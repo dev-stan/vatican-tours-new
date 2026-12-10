@@ -34,6 +34,9 @@ class Tour < ApplicationRecord
   enum :badge, { wine: "wine", day_trip: "day_trip", transfers: "transfers", wheelchair: "wheelchair",
                  with_kids: "with_kids", cruises: "cruises", active: "active" }, prefix: true, validate: { allow_nil: true }
 
+  # New tours start with a random review count from 50 to 110; change it in the admin.
+  attribute :review_count, :integer, default: -> { rand(50..110) }
+
   normalizes :languages, :tags, with: ->(values) { Array(values).map(&:to_s).compact_blank.uniq }
 
   validates :title, :region, presence: true
@@ -101,6 +104,11 @@ class Tour < ApplicationRecord
     return rating.to_f if rating
 
     (reviews.sum(&:rating).to_f / reviews.size).round(1) if reviews.any?
+  end
+
+  # The number in "from N reviews": the one set in the admin, or until then the number of reviews on the tour.
+  def display_review_count
+    review_count || reviews.size
   end
 
   # The live articles under "Further reading", in order.

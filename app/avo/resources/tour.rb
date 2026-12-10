@@ -27,6 +27,8 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :duration_minutes, as: :number, name: "Duration (minutes)"
     field :rating, as: :number, step: 0.1, min: 1, max: 5, hide_on: :index, name: "Star rating",
                    help: "Shown under the title and sent to search engines, e.g. 4.7. Leave blank to use the average of the reviews."
+    field :review_count, as: :number, min: 0, hide_on: :index, name: "Review count",
+                         help: "The number in \"from N reviews\" on the tour page. Leave blank to count the tour's reviews."
     field :subtitle, as: :text, hide_on: :index
     field :tagline, as: :text, hide_on: :index
     field :finer_details, as: :textarea, hide_on: :index, help: "Shown under \"About this tour\". Leave a blank line between paragraphs."

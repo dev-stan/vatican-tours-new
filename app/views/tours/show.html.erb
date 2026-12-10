@@ -51,7 +51,7 @@
         <p class="mt-4 flex flex-wrap items-center gap-2 text-[15px]">
           <%= star_rating(rating, size: 16) %>
           <span class="font-semibold"><span class="sr-only">Rated </span><%= rating %><span class="sr-only"> out of 5</span></span>
-          <a href="#reviews" class="underline decoration-1 underline-offset-2 hover:text-navy"><%= pluralize(reviews.size, "traveller review") %></a>
+          <a href="#reviews" class="underline decoration-1 underline-offset-2 hover:text-navy"><%= pluralize(@tour.display_review_count, "traveller review") %></a>
         </p>
       <% end %>
 
@@ -168,7 +168,7 @@
         <div class="flex flex-col gap-1">
           <%= star_rating(rating, size: 16) %>
           <p class="text-sm leading-none text-muted">
-            from <%= pluralize(reviews.size, "review") %>
+            from <%= pluralize(@tour.display_review_count, "review") %>
           </p>
         </div>
       </div>
@@ -178,8 +178,8 @@
           <figure class="flex flex-col rounded-[12px] border border-line bg-white p-5">
             <p class="sr-only"><%= review.rating %> out of 5 stars</p>
             <%= star_rating(review.rating) %>
-            <blockquote class="mt-3 text-[15px] leading-[1.55]"><%= review.body %></blockquote>
-            <figcaption class="mt-4 text-[13px] text-muted"><%= review.byline %></figcaption>
+            <blockquote class="mt-3 mb-4 text-[15px] leading-[1.55]"><%= review.body %></blockquote>
+            <figcaption class="mt-auto text-[13px] text-muted"><%= review.byline %></figcaption>
           </figure>
         <% end %>
       </div>

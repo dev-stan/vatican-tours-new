@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_130100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -260,12 +260,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_130100) do
     t.string "meta_description"
     t.text "photo_alts"
     t.decimal "rating", precision: 2, scale: 1
+    t.integer "review_count"
     t.index ["code"], name: "index_tours_on_code", unique: true
     t.index ["slug"], name: "index_tours_on_slug", unique: true
     t.index ["status"], name: "index_tours_on_status"
     t.check_constraint "badge IS NULL OR ( badge IN ('wine', 'day_trip', 'transfers', 'wheelchair', 'with_kids', 'cruises', 'active') AND instr(tags, '\"' || badge || '\"') > 0 )", name: "tours_badge_valid"
     t.check_constraint "duration_minutes > 0", name: "tours_duration_positive"
     t.check_constraint "rating IS NULL OR rating BETWEEN 1 AND 5", name: "tours_rating_range"
+    t.check_constraint "review_count IS NULL OR review_count >= 0", name: "tours_review_count_non_negative"
     t.check_constraint "status IN ('draft', 'published')", name: "tours_status_valid"
     t.check_constraint "transport IN ('walking', 'boat', 'car', 'train')", name: "tours_transport_valid"
   end
