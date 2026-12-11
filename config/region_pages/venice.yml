@@ -1,0 +1,106 @@
+# The Venice region page, /venice-tours (RegionPage). Same shape as vatican-city.yml.
+slug: venice-tours
+region: Venice
+hero_image: hero-images/venice.webp
+hero_alt: Gondolas on a Venetian canal
+
+meta_title: Venice Tours — San Marco, Murano, Burano and Water Taxis | Vatican Tours & Beyond
+meta_description: Venice tours and transfers. San Marco and the Rialto, hidden Venice, the Grand Canal by water taxi, Murano, Burano and Torcello, and transfers to Milan and Lake Como.
+
+kicker: Venice & the lagoon
+title: Venice Tours
+lede: San Marco and the Rialto, hidden lanes, the Grand Canal by water taxi and the lagoon islands of Murano, Burano and Torcello.
+intro: >-
+  Start with the essentials around San Marco: the Basilica, the Doge’s Palace, the Bridge of Sighs and the Rialto.
+  Then lose the crowds in the quiet lanes most visitors miss, or see the Grand Canal from a private water taxi. Out in
+  the lagoon, watch glass being made on Murano, wander the coloured houses of Burano and see the ancient mosaics of
+  Torcello, or visit a lagoon winery. Arriving or moving on? We meet you at the airport or the station, and drive you
+  to Milan, Lake Como or the cruise pier.
+
+stats:
+  - { value: "%{count} tours", note: "Walks, islands and transfers" }
+  - { value: "From %{from_price}", note: Per person on a group tour }
+  - { value: "%{hours}", note: From a transfer to a full day }
+  - { value: By foot or boat, note: Including private water taxis }
+see_all: See all %{count} Venice tours
+
+tours_title: All Venice tours
+tours_intro: Group prices are per person; private prices are for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: Venice on foot
+    intro: The landmarks, the hidden corners, and the Grand Canal.
+    tours: [49, 50, 51]
+  - title: The lagoon islands
+    intro: Glass, lace, mosaics and wine across the lagoon.
+    link: { label: "Murano and Burano tours: compare all 3 and plan your day", href: null }
+    tours: [52, 53, 54]
+  - title: Arrivals & transfers
+    intro: Getting into Venice, and on to your next stop.
+    tours: [56, 55, 57, 58, 59, 60]
+tours_footnote: Heading on to Milan or Lake Como? See our [Milan and Lake Como tours](/milan-lake-como-tours).
+
+chooser:
+  title: Which Venice tour is right for you?
+  items:
+    - title: First time in Venice
+      body: "Essential Venice: San Marco to the Rialto in 2 hours."
+    - title: Been before
+      body: Hidden Venice, away from the crowds.
+    - title: The islands
+      body: Murano, Burano and Torcello.
+    - title: Arriving by plane
+      body: Straight to your hotel by water taxi.
+
+know:
+  title: Know before you go
+  intro: "Example: our Essential Venice tour. Each tour page has its own details."
+  items:
+    - title: Where we meet
+      body: Piazza San Marco, under the Clock Tower. Look for your guide’s Vatican Tours Inc sign.
+    - title: Bridges and steps
+      body: About 2 km with several bridges and steps. Strollers are hard going; a baby carrier is easier.
+    - title: Acqua alta
+      body: In autumn and winter the square may flood. The tour still runs, and we provide boot covers if needed.
+    - title: Entry
+      body: "The Basilica and the Doge’s Palace are seen from outside: entry isn’t included on Essential Venice."
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Venice FAQ
+faqs:
+  - question: How big are the groups?
+    answer: On Essential Venice, small groups have no more than 12 guests. Private tours are for your party only, up to 8 guests.
+  - question: Do children pay full price?
+    answer: Children aged 6–17 pay less and children under 6 go free. Check each tour page for its prices.
+  - question: What happens if Venice floods?
+    answer: In autumn and winter, San Marco may flood. Tours still run, and we provide boot covers if needed.
+  - question: Does Essential Venice go inside St Mark’s?
+    answer: No, the Basilica and the Doge’s Palace are seen from outside, and entry isn’t included.
+  - question: Can you take us from Venice to Milan or Lake Como?
+    answer: "Yes: direct transfers to Milan or Lake Como, or a day via Verona and Franciacorta."
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the tour are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "Acqua Alta in Venice: What to Expect"
+    body: When the tide comes in, and how to plan around it.
+    href: null
+  - title: "Murano, Burano and Torcello: Which Lagoon Islands to Visit"
+    body: Glass, lace and mosaics, and how to fit them into a day.
+    href: null
+  - title: Getting from Venice Airport to Your Hotel
+    body: "Water taxi, water bus or land transfer: what each costs you in time."
+    href: null
+
+explore:
+  title: Explore more of Italy
+  links:
+    - { title: Murano and Burano tours, body: "Glass, lace and the lagoon", href: null }
+    - { title: Milan & Lake Como, body: "The Last Supper, the lake", href: /milan-lake-como-tours }
+    - { title: Florence tours, body: "The David, the Uffizi, the Duomo", href: /florence-tours }
+    - { title: Tuscany tours, body: "Chianti, Siena, Lucca, Pisa", href: /tuscany-tours }
+    - { title: Rome tours, body: "Colosseum, Old Rome, night walks", href: /rome-tours }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Venice tour, or plan a private one.

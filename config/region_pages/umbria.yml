@@ -1,0 +1,106 @@
+# The Umbria region page, /umbria-tours (RegionPage). Same shape as vatican-city.yml.
+slug: umbria-tours
+region: Umbria
+hero_image: hero-images/umbria.webp
+hero_alt: A hill town in the green Umbrian countryside
+
+meta_title: Umbria Tours — Assisi, Orvieto and Civita di Bagnoregio | Vatican Tours & Beyond
+meta_description: Private Umbria trips from Rome. Assisi by train, Orvieto and Civita di Bagnoregio, Orvieto Classico and Sagrantino wineries, and Assisi and Perugia between Rome and Florence.
+
+kicker: Day trips from Rome
+title: Umbria Tours
+lede: Assisi, Orvieto and the hilltop village of Civita di Bagnoregio, the green heart of Italy, an easy day from Rome.
+intro: >-
+  Walk the medieval streets of Assisi with a local guide, by train from Rome or on a full day that adds Cortona. See
+  Signorelli’s Last Judgement in Orvieto Cathedral and cross the footbridge to Civita di Bagnoregio, or bring the
+  children for a fun day in Orvieto by train. Wine lovers can taste Orvieto Classico and Sagrantino di Montefalco in
+  the vineyards. Moving between Rome and Florence? Stop in Assisi and Perugia on the way. Every Umbria trip is
+  private, just for your party.
+
+stats:
+  - { value: "%{count} trips", note: "Assisi, Orvieto, Civita, wine" }
+  - { value: "From %{from_price}", note: "Private, per party" }
+  - { value: "%{hours}", note: Out and back from Rome }
+  - { value: Train or car, note: "By rail, or with a private driver" }
+see_all: See all %{count} Umbria tours
+
+tours_title: All Umbria tours
+tours_intro: Every tour is private, and the price is for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: Assisi
+    intro: The town of St Francis, by train or by car.
+    link: { label: "Assisi tours: compare all 3 and plan your day", href: null }
+    tours: [601, 602, 607]
+  - title: Orvieto & Civita di Bagnoregio
+    intro: Hilltop towns on volcanic rock.
+    tours: [603, 604]
+  - title: Umbrian wine
+    intro: Orvieto Classico and Sagrantino in the vineyards.
+    tours: [605, 606]
+tours_footnote: Prefer a group? Assisi and Umbria from Rome also runs as a group trip, on our [Day trips from Rome](/day-trips-from-rome) page.
+
+chooser:
+  title: Which Umbria trip is right for you?
+  items:
+    - title: A taste of Assisi
+      body: Assisi by train, back in Rome the same day.
+    - title: Hill towns
+      body: "Orvieto and Civita: the classic Umbria day."
+    - title: With children
+      body: Fun in Orvieto by Train, made for families.
+    - title: Wine lovers
+      body: Sagrantino and Orvieto Classico at the source.
+
+know:
+  title: Know before you go
+  intro: "Example: our Orvieto and Civita di Bagnoregio trip. Each trip page has its own details."
+  items:
+    - title: Pickup in Rome
+      body: Hotel pickup in central Rome, in a private air-conditioned car with a driver. Civita is about two hours’ drive from Rome.
+    - title: The bridge to Civita
+      body: "The footbridge to Civita is steep: about 15 minutes each way at an easy pace. It isn’t suitable for wheelchairs."
+    - title: Cover up for Orvieto
+      body: Shoulders and knees must be covered in Orvieto Cathedral.
+    - title: Entry fees
+      body: The Civita entry fee and Orvieto Cathedral entry aren’t included, and nor is lunch. You pay on the day.
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Umbria FAQ
+faqs:
+  - question: Can I visit Umbria as a day trip from Rome?
+    answer: Yes. Assisi and Orvieto are easy by train, and Civita is about two hours’ drive from Rome with your private driver.
+  - question: Is the price per person?
+    answer: No. Our Umbria trips are private, and the price covers your whole party. On Orvieto and Civita that’s up to 6 guests.
+  - question: Is Civita di Bagnoregio accessible?
+    answer: The footbridge is steep, about 15 minutes each way, and isn’t suitable for wheelchairs.
+  - question: Is Umbria good with children?
+    answer: Yes. Fun in Orvieto by Train is designed for families, and Orvieto and Civita is suitable for children.
+  - question: We’re travelling from Rome to Florence. Can we stop on the way?
+    answer: Yes. Assisi and Perugia turns the transfer into a day of sightseeing.
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the trip are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "Civita di Bagnoregio: How to Visit the Hilltop Village"
+    body: The footbridge, the entry fee and the best time of day.
+    href: null
+  - title: "Assisi in a Day: What to See in the Town of St Francis"
+    body: The Basilica, the old town and the views over Umbria.
+    href: null
+  - title: "Sagrantino and Orvieto Classico: A Guide to Umbrian Wine"
+    body: The region’s two great wines, and where to taste them.
+    href: null
+
+explore:
+  title: Explore more of Italy
+  links:
+    - { title: Assisi tours, body: Every way to see Assisi in a day, href: null }
+    - { title: Day trips from Rome, body: "Pompeii, Tuscany, Tivoli", href: /day-trips-from-rome }
+    - { title: Tuscany tours, body: "Chianti, Siena, Lucca, Pisa", href: /tuscany-tours }
+    - { title: Florence tours, body: "The David, the Uffizi, the Duomo", href: /florence-tours }
+    - { title: Rome tours, body: "Colosseum, Old Rome, night walks", href: /rome-tours }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Umbria trip, or plan a private one.

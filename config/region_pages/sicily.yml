@@ -1,0 +1,109 @@
+# The Sicily region page, /sicily-tours (RegionPage). Same shape as vatican-city.yml.
+slug: sicily-tours
+region: Sicily
+hero_image: hero-images/sicily.webp
+hero_alt: Taormina’s Greek theatre with Mount Etna behind
+
+meta_title: Sicily Tours — Palermo, Taormina, Etna and Shore Excursions | Vatican Tours & Beyond
+meta_description: Private Sicily tours. Palermo’s markets and mosaics, Monreale and Cefalù, Syracuse and Noto, Etna wineries, the Godfather villages, and shore excursions from Palermo and Catania.
+
+kicker: Palermo, Taormina & eastern Sicily
+title: Sicily Tours
+lede: Palermo’s markets and mosaics, Taormina’s Greek theatre, Syracuse and Baroque Noto, Etna’s wineries, and shore excursions for cruise guests.
+intro: >-
+  In Palermo, walk the layered city with a private guide, follow its street food, or discover its Jewish heritage,
+  then head out to the Norman mosaics of Monreale and medieval Cefalù, or the wine cellars of Marsala. From Taormina,
+  visit Syracuse and Baroque Noto, taste wine on the slopes of Etna, or find the villages from The Godfather. Arriving
+  by ship? Our shore excursions from Palermo and Catania bring you back to the ship with time to spare. Every tour in
+  Sicily is private.
+
+stats:
+  - { value: "%{count} tours", note: "Palermo, Taormina, Etna, Noto" }
+  - { value: "From %{from_price}", note: "Private, per party" }
+  - { value: 4 shore excursions, note: From Palermo and Catania }
+  - { value: Private, note: Your own guide and driver }
+see_all: See all %{count} Sicily tours
+
+tours_title: All Sicily tours
+tours_intro: Every tour is private, and the price is for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: Palermo & western Sicily
+    intro: The capital, its food and its history, and day trips from the city.
+    tours: [61, 62, 64, 63, 66, 65]
+  - title: Taormina & eastern Sicily
+    intro: Day trips from Taormina.
+    link: { label: "Mount Etna tours: compare both and plan your day", href: null }
+    tours: [73, 74, 72]
+  - title: Shore excursions
+    intro: For cruise guests in Palermo and Catania, back at the ship in good time.
+    tours: [67, 68, 69, 70]
+  - title: Transfers
+    intro: Getting around Sicily, and onward to the mainland.
+    tours: [71, 75]
+tours_footnote: Continuing to the mainland? See our [Naples, Pompeii and Amalfi Coast tours](/naples-pompeii-amalfi-coast-tours).
+
+chooser:
+  title: Which Sicily tour is right for you?
+  items:
+    - title: Arriving by ship
+      body: A shore excursion from Palermo or Catania.
+    - title: Food lovers
+      body: The Palermo Food Tour.
+    - title: Wine lovers
+      body: Etna or Marsala.
+    - title: Film fans
+      body: The Godfather Tour from Taormina.
+
+know:
+  title: Know before you go
+  intro: "Example: our Catania and Taormina shore excursion. Each tour page has its own details."
+  items:
+    - title: Pickup at the ship
+      body: We meet you at the passenger exit of the Catania cruise terminal. Send us your ship’s name when you book.
+    - title: Back in good time
+      body: We have you back at the ship at least an hour before departure.
+    - title: Pay on the day
+      body: Entry to the Greek theatre in Taormina and lunch aren’t included. Catania to Taormina is about an hour’s drive.
+    - title: Travelling with children
+      body: Children are welcome. Tell us their ages, so we can bring child seats.
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Sicily FAQ
+faqs:
+  - question: Will we be back at the ship in time?
+    answer: Yes. On our shore excursions we have you back at the ship at least an hour before departure.
+  - question: Is the price per person?
+    answer: No. Sicily tours are private, and the price covers your whole party. On Catania and Taormina that’s up to 6 guests.
+  - question: When is Catania’s fish market open?
+    answer: Monday to Saturday mornings, so plan a weekday morning to see it.
+  - question: Can we go from Sicily to the Amalfi Coast?
+    answer: "Yes: our private transfer from Taormina to the Amalfi Coast takes you door to door."
+  - question: Are children welcome?
+    answer: Yes. Tell us their ages when you book, so we can bring child seats.
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the tour are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "Sicily Shore Excursions: How to Plan Your Port Day"
+    body: "Palermo or Catania: what you can see before the ship sails."
+    href: null
+  - title: "Palermo Street Food: What to Try"
+    body: Arancine, panelle, sfincione and where to find them.
+    href: null
+  - title: An Etna Wine Guide
+    body: Volcanic soils, local grapes and the wineries worth visiting.
+    href: null
+
+explore:
+  title: Explore more of Italy
+  links:
+    - { title: Mount Etna tours, body: "Wineries on the volcano, from Taormina or Catania", href: null }
+    - { title: Naples & Amalfi Coast, body: "Naples, Pompeii, Capri", href: /naples-pompeii-amalfi-coast-tours }
+    - { title: Puglia & Basilicata, body: "Bari, Matera, Alberobello", href: /puglia-basilicata-tours }
+    - { title: Rome tours, body: "Colosseum, Old Rome, night walks", href: /rome-tours }
+    - { title: Pompeii from Rome, body: 5 day trips by train, href: null }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Sicily tour, or plan a private one.

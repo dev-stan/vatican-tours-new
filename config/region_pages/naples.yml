@@ -1,0 +1,109 @@
+# The Naples, Pompeii and Amalfi Coast region page, /naples-pompeii-amalfi-coast-tours (RegionPage).
+# Same shape as vatican-city.yml.
+slug: naples-pompeii-amalfi-coast-tours
+region: Naples, Pompeii and Amalfi Coast
+hero_image: hero-images/naples.webp
+hero_alt: The Bay of Naples with Vesuvius
+
+meta_title: Naples, Pompeii & Amalfi Coast Tours | Vatican Tours & Beyond
+meta_description: Tours from Naples. Old Naples and its pizza, the Archaeological Museum, Pompeii, Herculaneum and Oplontis, Positano, Amalfi and Ravello, and the island of Capri.
+
+kicker: Naples & the Bay of Naples
+title: Naples, Pompeii & Amalfi Coast Tours
+lede: Old Naples and its pizza, the ruins of Pompeii and Herculaneum, the Amalfi Coast and Capri, all starting from Naples.
+intro: >-
+  Start in the city: walk Spaccanapoli and San Gregorio Armeno with a street pizza on the way, then see the treasures
+  of the Archaeological Museum, or go below ground in the Naples Underground. From Naples, Pompeii is close: see it
+  with the city in a day, or with Herculaneum and Oplontis. Then follow the coast to Positano, Amalfi and Ravello, or
+  cross to the island of Capri. Most tours run as a small group or private.
+
+stats:
+  - { value: "%{count} tours", note: "Naples, Pompeii, Amalfi, Capri" }
+  - { value: "From %{from_price}", note: Per person on a group tour }
+  - { value: "%{hours}", note: From a morning to a full day }
+  - { value: Group or private, note: Small groups or your own guide }
+see_all: See all %{count} tours
+
+tours_title: All Naples, Pompeii & Amalfi Coast tours
+tours_intro: Group prices are per person; private prices are for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: Naples
+    intro: "The living city: its streets, museums and underground."
+    tours: [40, 41, 42]
+  - title: Pompeii & Herculaneum from Naples
+    intro: The ruins buried by Vesuvius, a short drive from the city.
+    tours: [43, 44]
+  - title: The Amalfi Coast & Capri
+    intro: Cliffside towns and the island, from Naples.
+    link: { label: "Amalfi Coast tours: compare all 4 and plan your day", href: null }
+    tours: [45, 46, 47, 48]
+tours_footnote: "Staying in Rome? See [Pompeii from Rome](/day-trips-from-rome): 5 day trips by high-speed train. Coming from Sicily? [Transfer from Taormina to the Amalfi Coast](/sicily-tours)."
+
+chooser:
+  title: Which tour is right for you?
+  items:
+    - title: First time in Naples
+      body: "Essential Naples Part 1: the old city and the museum."
+    - title: City and ruins
+      body: Naples and Pompeii in one day.
+    - title: The coast
+      body: Positano, Amalfi and Ravello.
+    - title: The island
+      body: Capri, or Capri with Pompeii and Sorrento.
+
+know:
+  title: Know before you go
+  intro: "Example: our Essential Naples Part 1 tour. Each tour page has its own details."
+  items:
+    - title: Where we meet
+      body: Piazza del Gesù Nuovo, by the Guglia dell’Immacolata. Look for your guide’s Vatican Tours Inc sign.
+    - title: Not on Tuesdays
+      body: The Archaeological Museum is closed on Tuesdays, so Essential Naples Part 1 doesn’t run that day.
+    - title: Cobbled streets
+      body: Expect about 3 km on cobbled streets. Wear comfortable shoes.
+    - title: Pizza included
+      body: A street pizza tasting is included. Lunch isn’t.
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Naples, Pompeii & Amalfi Coast FAQ
+faqs:
+  - question: Should I see Pompeii from Naples or from Rome?
+    answer: "If you’re staying in Naples or on the coast, start here: it’s a short drive. Staying in Rome? See our [day trips from Rome](/day-trips-from-rome)."
+  - question: Which days do the Naples tours run?
+    answer: Essential Naples Part 1 doesn’t run on Tuesdays, when the Archaeological Museum is closed.
+  - question: How big are the groups?
+    answer: On Essential Naples Part 1, small groups have no more than 12 guests. Private tours are for your party only, up to 8 guests.
+  - question: Is Naples good with children?
+    answer: Yes. Children aged 6–17 pay less and under-6s go free. In the Archaeological Museum, the guide skips the Secret Cabinet, which is for adults.
+  - question: Can we visit Capri in a day?
+    answer: "Yes: Capri Island takes 6 hours, or combine it with Pompeii and Sorrento."
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the tour are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "Where to Eat Pizza in Naples: A Local’s Shortlist"
+    body: The classics, the newcomers and how to order.
+    href: null
+  - title: "Naples Archaeological Museum: Highlights and Tips"
+    body: The treasures from Pompeii, and how to plan your visit.
+    href: null
+  - title: "Positano, Amalfi or Ravello? Choosing Your Amalfi Coast Town"
+    body: Three towns, three moods, and how to see them in a day.
+    href: null
+  - title: "Capri in a Day: How to Plan It"
+    body: Ferries, the Blue Grotto and what to skip.
+    href: null
+
+explore:
+  title: Explore more of Italy
+  links:
+    - { title: Amalfi Coast tours, body: "Positano, Amalfi, Ravello and Capri", href: null }
+    - { title: Pompeii from Rome, body: 5 day trips by train, href: null }
+    - { title: Day trips from Rome, body: "Pompeii, Tuscany, Tivoli", href: /day-trips-from-rome }
+    - { title: Sicily tours, body: "Palermo, Taormina, Etna", href: /sicily-tours }
+    - { title: Puglia & Basilicata, body: "Bari, Matera, Alberobello", href: /puglia-basilicata-tours }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Naples tour, or plan a private one.

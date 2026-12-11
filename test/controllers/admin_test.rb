@@ -41,6 +41,20 @@ class AdminTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "the tour's photos are put in order by dragging them on the edit page" do
+    tour = tours(:ancient_rome)
+    %w[a b].each { |name| tour.photos.attach(io: StringIO.new(name), filename: "#{name}.webp", content_type: "image/webp") }
+    first, second = tour.photos_attachments.map(&:id)
+
+    get "/admin/resources/tours/#{tour.to_param}/edit", headers: AUTH
+    assert_response :success
+    assert_select "photo-order input[name='tour[photo_order]'][value='#{first},#{second}']"
+    assert_select "photo-order li[draggable]", 2
+
+    patch "/admin/resources/tours/#{tour.to_param}", headers: AUTH, params: { tour: { photo_order: "#{second},#{first}" } }
+    assert_equal %w[b.webp a.webp], tour.reload.photos.map { |photo| photo.filename.to_s }
+  end
+
   test "editing a booking preselects its departure and lists only the tour's upcoming ones" do
     booking = bookings(:confirmed)
     booking.update_column :departure_id, departures(:group_past).id

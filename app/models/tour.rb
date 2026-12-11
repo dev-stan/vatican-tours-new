@@ -11,6 +11,10 @@ class Tour < ApplicationRecord
   DEFAULT_REGION_COLOR = "#93421F"
 
   has_many_attached :photos
+  # Photos in the order set in the admin (drag to reorder); ones uploaded since go last, oldest first.
+  has_many :photos_attachments, -> { where(name: "photos").order(Arel.sql("position IS NULL, position, id")) },
+           as: :record, class_name: "ActiveStorage::Attachment", inverse_of: :record, dependent: :destroy
+  has_many :photos_blobs, through: :photos_attachments, class_name: "ActiveStorage::Blob", source: :blob
 
   has_many :highlights, -> { order(:position) }, dependent: :destroy
   has_many :inclusions, -> { order(:position) }, dependent: :destroy
@@ -116,12 +120,43 @@ class Tour < ApplicationRecord
     planning_articles.select { |planning| planning.article&.live? }
   end
 
+  # The admin's photo order: attachment ids, comma-separated, first photo first. Applied on save,
+  # and the photo descriptions (one line per photo) move with their photos.
+  attr_reader :photo_order
+
+  def photo_order=(ids)
+    @photo_order = ids.to_s.split(",").map(&:to_i).select(&:positive?)
+  end
+
+  before_save :apply_photo_order, if: -> { @photo_order.present? }
+  after_save :save_photo_positions, if: -> { @photo_positions }
+
   # The alt text for the photo at `index`, from photo_alts (one line per photo, in order).
   def photo_alt(index)
     photo_alts.to_s.lines.map(&:strip)[index].presence || "#{title}, photo #{index + 1}"
   end
 
   private
+    # Moves each photo's description line with it, then numbers the photos once the tour is saved.
+    def apply_photo_order
+      current = ActiveStorage::Attachment.where(record: self, name: "photos")
+                                         .order(Arel.sql("position IS NULL, position, id")).ids
+      order = (@photo_order & current) + (current - @photo_order)
+      @photo_order = nil
+      alts = photo_alts.to_s.lines.map(&:chomp)
+      if order != current && alts.any?
+        moved = order.map { |id| alts[current.index(id)].to_s }
+        self.photo_alts = (moved + alts.drop(current.size)).join("\n").sub(/\s+\z/, "")
+      end
+      @photo_positions = order
+    end
+
+    def save_photo_positions
+      positions, @photo_positions = @photo_positions, nil
+      positions.each_with_index { |id, position| ActiveStorage::Attachment.where(id:).update_all(position:) }
+      photos_attachments.reset
+    end
+
     def languages_are_known
       unknown = languages - LANGUAGES
       errors.add(:languages, "contains unknown codes: #{unknown.join(", ")}") if unknown.any?

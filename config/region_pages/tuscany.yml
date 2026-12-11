@@ -1,0 +1,102 @@
+# The Tuscany region page, /tuscany-tours (RegionPage). Same shape as vatican-city.yml.
+slug: tuscany-tours
+region: Tuscany
+hero_image: hero-images/tuscany.webp
+hero_alt: Cypress trees and rolling hills in Tuscany
+
+meta_title: Tuscany Tours — Siena, Chianti, Lucca, Pisa and Cinque Terre | Vatican Tours & Beyond
+meta_description: Day trips from Florence with a driver. Siena and San Gimignano, Chianti and Brunello wineries, Lucca and the Leaning Tower of Pisa, and the Cinque Terre.
+
+kicker: Day trips from Florence
+title: Tuscany Tours
+lede: Siena and San Gimignano, the Chianti hills, Lucca and Pisa, and the villages of the Cinque Terre, in a day from Florence.
+intro: >-
+  Our Tuscan Classic day takes you through the Chianti hills to Monteriggioni, Siena and San Gimignano. Wine lovers can
+  keep it short with a Chianti afternoon and lunch at a winery, or go deep with private visits to Brunello and Chianti
+  producers. Head west for the walls of Lucca and the Leaning Tower of Pisa, or to the coast for the colourful villages
+  of the Cinque Terre. Most trips run as a small group or private, with a driver taking care of the roads.
+
+stats:
+  - { value: "%{count} day trips", note: "Towns, villages, wine and the coast" }
+  - { value: "From %{from_price}", note: Per person on a group trip }
+  - { value: "%{hours}", note: Back in Florence the same day }
+  - { value: With a driver, note: "No car to rent, no parking to find" }
+see_all: See all %{count} Tuscany tours
+
+tours_title: All Tuscany tours
+tours_intro: Group prices are per person; private prices are for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: Classic Tuscany
+    intro: The famous towns and the countryside between them.
+    tours: [34, 38, 39]
+  - title: Tuscan wine
+    intro: From a relaxed afternoon in Chianti to a day for serious wine lovers.
+    link: { label: "Tuscany wine tours: compare all 3 and plan your day", href: null }
+    tours: [37, 35, 36]
+tours_footnote: "From Rome: the Tuscan countryside, and Florence, Siena and Chianti, on our [Day trips from Rome](/day-trips-from-rome) page."
+
+chooser:
+  title: Which Tuscany trip is right for you?
+  items:
+    - title: First time in Tuscany
+      body: "Tuscan Classic: Siena, San Gimignano and Monteriggioni."
+    - title: Wine lovers
+      body: Brunello and Chianti with local sommeliers.
+    - title: A shorter day
+      body: "The Short Chianti Day: 5 hours with lunch."
+    - title: The Leaning Tower or the sea
+      body: Lucca and Pisa, or the Cinque Terre.
+
+know:
+  title: Know before you go
+  intro: "Example: our Tuscan Classic trip. Each trip page has its own details."
+  items:
+    - title: Hotel pickup
+      body: Pickup and drop-off at your hotel in central Florence, in a private air-conditioned car with a driver.
+    - title: Lunch
+      body: Lunch isn’t included on Tuscan Classic. Your driver suggests a good trattoria, and you pay on the day.
+    - title: Cover up for Siena
+      body: Shoulders and knees must be covered to enter Siena Cathedral.
+    - title: Travelling with children
+      body: Tell us the children’s ages when you book, so we can bring child seats. Expect some steep streets in Siena and San Gimignano.
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Tuscany FAQ
+faqs:
+  - question: Do you pick us up at our hotel?
+    answer: "On Tuscan Classic, yes: pickup and drop-off at your hotel in central Florence."
+  - question: Is lunch included?
+    answer: Not on Tuscan Classic. The Short Chianti Day includes a Tuscan lunch. Check each trip page.
+  - question: How big are the groups?
+    answer: On Tuscan Classic, small groups have up to 8 guests. Private trips are for your party only, up to 6 guests.
+  - question: Do children pay full price?
+    answer: On group trips, children aged 6–17 pay less and under-6s go free. Private trips are one price for the whole party.
+  - question: Is the Cinque Terre in Tuscany?
+    answer: No, it’s just over the border in Liguria, but it’s an easy day trip from Florence.
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the trip are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "A Chianti Wine Guide: What to Taste and Where"
+    body: Chianti Classico explained, and how to plan a winery day.
+    href: null
+  - title: "Siena or San Gimignano? Planning a Day in Tuscany"
+    body: What each town is like, and how to see both.
+    href: null
+  - title: Visiting the Cinque Terre from Florence
+    body: Which villages to see, and how to get there and back in a day.
+    href: null
+
+explore:
+  title: Explore more of Italy
+  links:
+    - { title: Tuscany wine tours, body: "Chianti, Brunello and Montalcino", href: null }
+    - { title: Florence tours, body: "The David, the Uffizi, the Duomo", href: /florence-tours }
+    - { title: Umbria tours, body: "Assisi, Orvieto, Perugia", href: /umbria-tours }
+    - { title: Day trips from Rome, body: "Pompeii, Tuscany, Tivoli", href: /day-trips-from-rome }
+    - { title: Rome tours, body: "Colosseum, Old Rome, night walks", href: /rome-tours }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Tuscany trip, or plan a private one.

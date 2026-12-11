@@ -151,7 +151,8 @@ module ToursHelper
   end
 
   def tour_breadcrumbs(tour)
-    [ [ "Home", root_url ], [ tour.region, root_url(anchor: "tours") ], [ tour.title, tour_url(tour) ] ]
+    region_page = RegionPage.for_region(tour.region)
+    [ [ "Home", root_url ], [ tour.region, region_page ? region_url(region_page) : root_url(anchor: "regions") ], [ tour.title, tour_url(tour) ] ]
   end
 
   private

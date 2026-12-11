@@ -1,0 +1,79 @@
+<%# Drag the tour's photos into order; the first is the main image. Writes attachment ids, comma-separated, to tour[photo_order].
+    Inline styles and a small custom element, since Avo builds its own CSS and Stimulus app. %>
+<% attachments = @field.record.photos_attachments.includes(:blob).to_a %>
+<%= field_wrapper(**field_wrapper_args.merge(full_width: true)) do %>
+  <% if attachments.empty? %>
+    <p style="color: #6b7280; font-size: 14px;">Upload photos first, then drag them into order here.</p>
+  <% else %>
+    <photo-order>
+      <%= @form.hidden_field @field.id, value: attachments.map(&:id).join(","), data: { photo_order_input: true } %>
+      <ol data-photo-order-list style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0;">
+        <% attachments.each_with_index do |attachment, i| %>
+          <li draggable="true" data-id="<%= attachment.id %>"
+              style="position: relative; cursor: grab; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; padding: 6px; user-select: none;">
+            <img src="<%= helpers.main_app.rails_blob_path(attachment.blob, only_path: true) %>" alt="" loading="lazy" draggable="false"
+                 style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; pointer-events: none;">
+            <span data-photo-order-number
+                  style="position: absolute; top: 10px; left: 10px; min-width: 24px; padding: 2px 7px; border-radius: 999px; background: rgba(17,24,39,.8); color: #fff; font-size: 12px; font-weight: 600; text-align: center;"><%= i + 1 %></span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 6px;">
+              <button type="button" data-move="-1" aria-label="Move earlier"
+                      style="cursor: pointer; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0 8px; line-height: 24px; background: #f9fafb;">←</button>
+              <span data-photo-order-label style="font-size: 12px; color: #6b7280;"><%= i.zero? ? "Main image" : "Photo #{i + 1}" %></span>
+              <button type="button" data-move="1" aria-label="Move later"
+                      style="cursor: pointer; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0 8px; line-height: 24px; background: #f9fafb;">→</button>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    </photo-order>
+
+    <script>
+      if (!customElements.get("photo-order")) {
+        customElements.define("photo-order", class extends HTMLElement {
+          connectedCallback() {
+            this.list = this.querySelector("[data-photo-order-list]")
+            this.input = this.querySelector("[data-photo-order-input]")
+            this.list.addEventListener("dragstart", (event) => {
+              this.dragged = event.target.closest("li")
+              event.dataTransfer.effectAllowed = "move"
+              requestAnimationFrame(() => this.dragged && (this.dragged.style.opacity = ".4"))
+            })
+            this.list.addEventListener("dragover", (event) => {
+              const target = event.target.closest("li")
+              if (!this.dragged || !target || target === this.dragged) return
+              event.preventDefault()
+              const { left, width } = target.getBoundingClientRect()
+              const after = event.clientX > left + width / 2
+              target.parentNode.insertBefore(this.dragged, after ? target.nextSibling : target)
+            })
+            this.list.addEventListener("drop", (event) => event.preventDefault())
+            this.list.addEventListener("dragend", () => {
+              if (this.dragged) this.dragged.style.opacity = ""
+              this.dragged = null
+              this.renumber()
+            })
+            this.list.addEventListener("click", (event) => {
+              const button = event.target.closest("[data-move]")
+              if (!button) return
+              const item = button.closest("li")
+              const sibling = button.dataset.move === "-1" ? item.previousElementSibling : item.nextElementSibling
+              if (!sibling) return
+              this.list.insertBefore(item, button.dataset.move === "-1" ? sibling : sibling.nextSibling)
+              this.renumber()
+              item.querySelector(`[data-move="${button.dataset.move}"]`).focus()
+            })
+          }
+
+          renumber() {
+            const items = [...this.list.children]
+            items.forEach((item, i) => {
+              item.querySelector("[data-photo-order-number]").textContent = i + 1
+              item.querySelector("[data-photo-order-label]").textContent = i === 0 ? "Main image" : `Photo ${i + 1}`
+            })
+            this.input.value = items.map((item) => item.dataset.id).join(",")
+          }
+        })
+      }
+    </script>
+  <% end %>
+<% end %>

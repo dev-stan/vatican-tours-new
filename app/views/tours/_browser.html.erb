@@ -1,0 +1,37 @@
+<%# locals: (tours:, region: "All Regions", guests: 1, children: 0, regions: PagesController::REGIONS, categories: PagesController::CATEGORIES) -%>
+<%# The tour browser: region tabs, tour-type chips, the travellers picker, and a grid of tour cards they filter and
+    reprice. It carries its own tour-filter controller, so it works on any page. Lifted off the home page when that
+    became a hub of region cards; kept for the region pages. Pass `regions: []` to hide the tabs on a single-region page
+    (and `region:` to filter the cards to it). The controller keeps ?region=, ?guests= and ?children= in the address. %>
+
+<section id="tours" class="mx-auto max-w-[1260px] scroll-mt-6 px-3 pt-7 pb-[60px]"
+         data-controller="tour-filter"
+         data-tour-filter-region-value="<%= region %>"
+         data-tour-filter-adults-value="<%= guests - children %>"
+         data-tour-filter-children-value="<%= children %>"
+         data-tour-filter-max-size-value="<%= PagesController::MAX_GROUP_SIZE %>">
+  <% if regions.any? %>
+    <div class="no-scrollbar flex items-center gap-1 overflow-x-auto px-3.5 py-1" role="group" aria-label="Regions"
+         data-tour-filter-target="regions" data-action="scroll->tour-filter#updateRegionFade resize@window->tour-filter#updateRegionFade">
+      <% regions.each do |tab| %>
+        <button type="button"
+                class="shrink-0 cursor-pointer rounded-full px-5 py-[11px] text-[15px] whitespace-nowrap transition-colors hover:bg-navy-deep/[.05] aria-pressed:bg-navy aria-pressed:text-white"
+                aria-pressed="<%= tab == region %>"
+                data-tour-filter-target="tab"
+                data-region="<%= tab %>"
+                data-region-param="<%= tab.parameterize %>"
+                data-action="tour-filter#selectRegion"><%= tab %></button>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render "tours/filter_bar", categories:, guests:, children: %>
+
+  <div class="mt-9 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-[30px]">
+    <%= render partial: "tours/card", collection: tours, as: :tour, locals: { guests:, children: } %>
+  </div>
+
+  <p class="my-[60px] text-center font-serif text-lg text-muted-serif italic" data-tour-filter-target="empty" hidden>
+    No tours match these filters yet.
+  </p>
+</section>

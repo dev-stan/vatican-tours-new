@@ -1,0 +1,116 @@
+# The Vatican region page, /vatican-tours (RegionPage). Every region page has a file like this one.
+# Links with `href: null` are placeholders for pages that don't exist yet; they render as "#".
+slug: vatican-tours
+region: Vatican City
+hero_image: hero-images/vatican-city.webp
+hero_alt: St Peter’s Square and the Basilica seen from the Dome
+
+meta_title: Vatican Tours — Museums, Sistine Chapel and St Peter’s | Vatican Tours & Beyond
+meta_description: Skip-the-line Vatican tours planned by people who live in Rome. The Vatican Museums, the Sistine Chapel, St Peter’s Basilica, the Scavi, the Gardens and the Papal Audience.
+
+kicker: Vatican City · Rome
+title: Vatican Tours
+lede: The Vatican Museums, the Sistine Chapel and St Peter’s Basilica, with skip-the-line entry and guides who know every room.
+intro: >-
+  Choose a focused visit of the Museums and the Sistine Chapel, a longer day that adds St Peter’s Basilica and the
+  climb to the Dome, or something rarer: the Scavi excavations down to St Peter’s tomb, or a private walk through
+  the Vatican Gardens. Going on a Wednesday? We arrange Papal Audience tickets and help you get in and seated. Prefer
+  to explore alone? Our self-guided priority passes get you past the queue. Every tour is planned by people who live
+  in Rome.
+
+# The "At a glance" band. Values can use %{count}, %{from_price} and %{hours} (from the published tours); a stat
+# whose figure isn't known yet (no prices) is left out.
+stats:
+  - { value: "%{count} tours", note: "Museums, Basilica, Scavi, Gardens, Papal Audience" }
+  - { value: "From %{from_price}", note: "Self-guided, small-group or private" }
+  - { value: "%{hours}", note: From one site to the whole Vatican }
+  - { value: Skip the line, note: "Reserved entry, no queuing in the sun" }
+see_all: See all %{count} Vatican tours
+
+tours_title: All Vatican tours
+tours_intro: Every card opens the full tour page with times, inclusions and booking.
+grouped_tours_intro: Grouped by what you want to see. Every card opens the full tour page with times, inclusions and booking.
+
+# Tours by code (the admin's Tour ID), which also sets their order on the page. Published Vatican tours left out of every group are listed last, under "More".
+groups:
+  - title: Vatican Museums & Sistine Chapel
+    intro: The classic visit, from the essential highlights to the Dome and the papal tombs.
+    tours: [101, 103]
+  - title: St Peter’s, the Scavi & the Gardens
+    intro: "Go deeper: below the Basilica, up to the Dome, or out into the Gardens."
+    link: { label: "Vatican Gardens tours: compare every way to visit the Gardens", href: null }
+    tours: [106, 107, 108]
+  - title: Papal Audience
+    intro: Wednesday audiences with the Pope, with tickets arranged for you.
+    link: { label: "Papal Audience tickets: how they work and how to book", href: /blog/papal-audience-tickets }
+    tours: [109]
+  - title: Self-guided
+    intro: Skip the line, then explore at your own pace.
+    tours: [102, 104, 105]
+
+chooser:
+  title: Which Vatican tour is right for you?
+  items:
+    - title: First visit, limited time
+      body: The guided Vatican Museums, Sistine Chapel and St Peter’s tour, with priority passes, in about four hours.
+    - title: You want to see everything
+      body: The in-depth guided tour adds the Dome and the papal tombs, or go self-guided with the Gardens included.
+    - title: You’ve been before
+      body: Go beneath the Basilica on the Scavi tour, or take a private walk through the Vatican Gardens.
+    - title: You’d rather go at your own pace
+      body: Self-guided priority passes, from €45, with skip-the-line entry.
+
+know:
+  title: Know before you go
+  items:
+    - title: Dress code
+      body: Shoulders and knees must be covered to enter the Sistine Chapel. This applies to men and women alike, so pack a light scarf on hot days.
+    - title: Opening days
+      body: The Vatican Museums close on Sundays, except the last Sunday of the month. Papal Audiences are held on Wednesday mornings.
+    - title: Photos
+      body: Photos without flash are fine almost everywhere. In the Sistine Chapel, photos and talking aren’t allowed, so your guide explains the ceiling before you go in.
+    - title: Where we meet
+      body: Most Museums tours meet at Viale Vaticano 100, opposite the Vatican Museums entrance. Look for your guide’s Vatican Tours Inc sign. Each tour page gives its exact meeting point.
+
+faq_title: Vatican tour FAQ
+faqs:
+  - question: How long does a Vatican tour take?
+    answer: From 2 hours for the Scavi or St Peter’s in depth to 6 hours for the self-guided Dome and papal tombs visit. Most Museums and Sistine Chapel tours take 3 to 4 hours, and your ticket stays valid until closing, so you can stay on afterwards.
+  - question: Is St Peter’s Basilica included?
+    answer: On most of our Museums tours, yes. Check each tour’s title. For the Basilica alone, with the Dome and the papal tombs, choose St Peter’s Basilica in Depth.
+  - question: Can I visit the Vatican on a Sunday?
+    answer: The Museums close on Sundays except the last Sunday of the month. Plan your Museums tour for another day.
+  - question: Do children pay full price?
+    answer: On the Museums and Sistine Chapel tours, children aged 6–17 pay less and children under 6 go free. Check each tour page for its prices.
+  - question: Which languages do your guides speak?
+    answer: The Museums and Sistine Chapel tours run in English, Spanish, French, Italian, German and Portuguese.
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the tour are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "Papal Audience Tickets: Skip the Paperwork with Our Help"
+    body: How Wednesday audiences work, and how we get you in and seated.
+    href: /blog/papal-audience-tickets
+  - title: "Vatican Dress Code: What to Wear to the Sistine Chapel"
+    body: What covers shoulders and knees, and what gets turned away at the door.
+    href: null
+  - title: The Best Time to Visit the Vatican Museums
+    body: Days, hours and seasons with the shortest queues.
+    href: null
+  - title: "Vatican Museums Highlights: 10 Masterpieces Not to Miss"
+    body: From the Laocoön to the Raphael Rooms, in the order you’ll see them.
+    href: null
+
+explore:
+  title: Explore more of Rome
+  links:
+    - { title: Papal Audience tickets, body: How to see the Pope on Wednesday, href: null }
+    - { title: Vatican Gardens tours, body: Every way to see the Gardens, href: null }
+    - { title: Rome tours, body: "Ancient Rome, Old Rome, Baroque and Jewish Rome", href: /rome-tours }
+    - { title: Day trips from Rome, body: "Pompeii, Tivoli, Tuscany, Assisi", href: /day-trips-from-rome }
+    - { title: Papal Audience tickets guide, body: "From our blog: skip the paperwork with our help", href: /blog/papal-audience-tickets }
+    - { title: Travel tips, body: Planning advice from people who live here, href: /travel-tips }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Vatican tour, or plan a private one.

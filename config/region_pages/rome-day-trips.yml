@@ -1,0 +1,109 @@
+# The Rome day trips region page, /day-trips-from-rome (RegionPage). Same shape as vatican-city.yml.
+slug: day-trips-from-rome
+region: Rome Day Trips
+hero_image: hero-images/rome-day-trips.webp
+hero_alt: Hill country outside Rome
+
+meta_title: Day Trips from Rome — Pompeii, Amalfi Coast, Tuscany and Tivoli | Vatican Tours & Beyond
+meta_description: Day trips from Rome with trains, drivers and tickets arranged. Pompeii and the Amalfi Coast, Capri, Tuscany and Umbria, Tivoli, Ostia Antica and the Roman hills.
+
+kicker: From Rome, back the same day
+title: Day Trips from Rome
+lede: Pompeii and the Amalfi Coast, the hill towns of Tuscany and Umbria, and the villas and vineyards just outside the city, all in a day.
+intro: >-
+  Take the high-speed train to Naples and walk Pompeii with an archaeologist, then follow the Amalfi Coast road to
+  Positano or cross to Capri. Head north for Assisi and the Umbrian hills, the Tuscan countryside, or Florence, Siena
+  and Chianti. Or stay close: Hadrian’s Villa and the gardens of Tivoli, Ostia Antica and the Etruscan tombs of
+  Cerveteri, Renaissance palaces, and a winery in the Roman hills. We arrange the trains, the drivers and the tickets,
+  so you just enjoy the day. Every trip runs as a group or private.
+
+stats:
+  - { value: "%{count} day trips", note: "Pompeii, Amalfi, Capri, Tuscany, Umbria and more" }
+  - { value: "From %{from_price}", note: Per person on a group trip }
+  - { value: "%{hours}", note: Back in Rome the same evening }
+  - { value: Train or driver, note: Transport and tickets arranged for you }
+see_all: See all %{count} day trips
+plan_label: Plan your trip
+
+tours_title: All day trips from Rome
+tours_intro: Group prices are per person; private prices are for your whole party. Every card links to the full trip page.
+grouped_tours_intro: Grouped by where you’re going. Group prices are per person; private prices are for your whole party. Every card links to the full trip page.
+
+groups:
+  - title: Pompeii, the Amalfi Coast & Capri
+    intro: By high-speed train from Rome, with Pompeii at the heart of every trip.
+    link: { label: "Pompeii from Rome: compare all 5 trips and plan your day", href: null }
+    tours: [16, 17, 18, 19, 20]
+  - title: Tuscany & Umbria
+    intro: Hill towns, Renaissance art and vineyards, north of Rome.
+    tours: [22, 23, 21]
+  - title: Close to Rome
+    intro: Villas, ancient ports, palaces and wine, a short drive from the city.
+    tours: [12, 13, 14, 15]
+tours_footnote: "More by train from Rome: Highlights of Assisi by Train and Fun in Orvieto by Train, on our [Umbria tours](/umbria-tours) page."
+
+chooser:
+  title: Which day trip is right for you?
+  items:
+    - title: Ancient history
+      body: "Pompeii with Herculaneum and Oplontis, or with Vesuvius. Closer to Rome: Ostia Antica and Cerveteri."
+    - title: The coast
+      body: Pompeii with the Amalfi Coast and Positano, or with Sorrento and Capri.
+    - title: Hill towns and wine
+      body: Tuscany’s villages and countryside, Assisi and Umbria, Florence with Siena and Chianti, or a winery in the Roman hills.
+    - title: A shorter day
+      body: "Tivoli and Hadrian’s Villa, Ostia and Cerveteri, or the Roman hills: about 6 hours each."
+
+know:
+  title: Know before you go
+  intro: "Example: our Pompeii, Amalfi Coast and Positano trip. Each trip page has its own details."
+  items:
+    - title: Getting there
+      body: High-speed train from Roma Termini to Naples, about 70 minutes, then a private driver for the day. Meet in front of the FRECCIALounge at Termini, 20 minutes before departure.
+    - title: Bring ID
+      body: Train tickets and site entries are issued in each guest’s name, so bring a passport or ID card for everyone.
+    - title: Expect to walk
+      body: About 4 km on uneven paving in Pompeii, and steep steps in Positano. Wear comfortable shoes.
+    - title: On the coast
+      body: "Swimming is offered in summer only, so bring swimwear. The coast road is winding: if you get carsick, ask for a front seat when you book."
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Day trip FAQ
+faqs:
+  - question: Can I see Pompeii and the Amalfi Coast in one day from Rome?
+    answer: "Yes. Our Pompeii, Amalfi Coast and Positano trip takes about 10 hours from Roma Termini and back: Pompeii with an archaeologist, lunch over the Bay of Naples, the coast road with photo stops and free time in Positano."
+  - question: Are train tickets and entry included?
+    answer: "On the Pompeii, Amalfi Coast and Positano trip, yes: return high-speed train tickets, the private driver, Pompeii entry with guide, lunch and entry tickets. Hotel pickup in Rome isn’t included."
+  - question: How big are the groups?
+    answer: On the Pompeii, Amalfi Coast and Positano trip, small groups have no more than 8 guests. Private trips are for your party only, up to 8 guests.
+  - question: Do children pay full price?
+    answer: Children aged 6–17 pay less than adults and children under 6 go free. Check each trip page for its prices.
+  - question: Already staying in Naples or on the coast?
+    answer: See our [Naples, Pompeii and Amalfi Coast tours](/naples-pompeii-amalfi-coast-tours), which start from Naples instead of Rome.
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the trip are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: The Best Day Trips from Rome by Train
+    body: Where you can go and be back for dinner, with travel times.
+    href: null
+  - title: How to Get from Rome to Pompeii
+    body: Trains, connections and timings, step by step.
+    href: null
+  - title: "Assisi or Orvieto? Choosing a Day Trip into Umbria"
+    body: Two hill towns, two very different days.
+    href: null
+
+explore:
+  title: Explore further
+  links:
+    - { title: Pompeii from Rome, body: Every way to see Pompeii in a day, href: null }
+    - { title: Naples & Amalfi Coast, body: Tours starting from Naples, href: /naples-pompeii-amalfi-coast-tours }
+    - { title: Tuscany tours, body: "Chianti, Lucca, Pisa, Cinque Terre", href: /tuscany-tours }
+    - { title: Umbria tours, body: "Assisi, Orvieto, Perugia", href: /umbria-tours }
+    - { title: Rome tours, body: "Colosseum, Old Rome, night walks", href: /rome-tours }
+    - { title: Vatican tours, body: "Museums, Sistine Chapel, St Peter’s", href: /vatican-tours }
+
+cta:
+  title: Not sure which trip to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right day trip, or plan a private one.

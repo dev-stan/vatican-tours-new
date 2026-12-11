@@ -30,4 +30,11 @@ Rails.application.routes.draw do
   end
 
   resources :bookings, only: :create
+
+  # Region pages, /vatican-tours, /day-trips-from-rome and the like: any slug with a file in config/region_pages.
+  # Last, so they never shadow another route.
+  region_page = ->(request) { RegionPage.slugs.include?(request.path_parameters[:slug]) }
+  get ":slug" => "regions#show", as: :region, constraints: region_page
+  # The earlier design, tours in titled groups, kept for comparison.
+  get ":slug/old" => "regions#show", as: :grouped_region, constraints: region_page, defaults: { grouped: true }
 end

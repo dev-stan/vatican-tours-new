@@ -23,8 +23,10 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :status, as: :select, options: ::Tour.statuses.keys.index_by(&:humanize), format_display_using: -> { value.to_s.humanize },
           help: "Only published tours appear on the site."
     field :photos, as: :files, hide_on: :index, accept: "image/*", help: "The first photo is the tour's main image."
+    field :photo_order, as: :photo_order, only_on: :edit, name: "Photo order",
+          help: "Drag the photos (or use the arrows) to change their order, then save. The first is the tour's main image; the photo descriptions below move with their photos."
     field :photo_alts, as: :textarea, hide_on: :index, name: "Photo descriptions",
-          help: "Alt text for search engines and screen readers: one line per photo, in the same order, e.g. Roman mausoleums in the necropolis beneath St. Peter's Basilica."
+          help: "Alt text for search engines and screen readers: one line per photo, in the same order as the photos, e.g. Roman mausoleums in the necropolis beneath St. Peter's Basilica."
     field :slug, as: :text, hide_on: :index, help: "The tour's web address: /tours/<slug>. Changing it breaks old links."
     field :region, as: :select, options: PagesController::REGIONS.excluding("All Regions").index_by(&:itself)
     field :duration_minutes, as: :number, name: "Duration (minutes)"

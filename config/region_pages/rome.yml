@@ -1,0 +1,108 @@
+# The Rome region page, /rome-tours (RegionPage). Same shape as vatican-city.yml, which documents every key.
+slug: rome-tours
+region: Rome
+hero_image: hero-images/rome.webp
+hero_alt: The Colosseum in Rome
+
+meta_title: Rome Tours — Colosseum, Old Rome and Night Walks | Vatican Tours & Beyond
+meta_description: Rome tours with guides who live here. The Colosseum, Forum and Palatine, Old Rome, Baroque and Jewish Rome, night walks and all of Rome in a day.
+
+kicker: Rome, Italy
+title: Rome Tours
+lede: The Colosseum, the Forum and the Palatine, the lanes of the centro storico, Bernini’s Rome and the Jewish Ghetto, with guides who live here.
+intro: >-
+  Start with Ancient Rome: priority entry to the Colosseum, then the Palatine Hill and the Sacred Way through the
+  Forum. Walk Old Rome where locals still outnumber tourists, follow Caravaggio, Bernini and Borromini on the Baroque
+  tour, or see the city lit up on a night walk. Short on time? See all the sights in one day, on foot, by car or by
+  golf cart. Travelling with children? Our Rome Underground tour is built for curious kids. Most tours run as a group
+  or private, so you choose the pace.
+
+stats:
+  - { value: "%{count} tours", note: "Ancient, Old, Baroque and Jewish Rome, and more" }
+  - { value: "From %{from_price}", note: Per person on a group tour }
+  - { value: "%{hours}", note: From an evening walk to the whole city }
+  - { value: Group or private, note: "On foot, by car or by golf cart" }
+see_all: See all %{count} Rome tours
+
+tours_title: All Rome tours
+tours_intro: Group prices are per person; private prices are for your whole party. Every card links to the full tour page.
+grouped_tours_intro: Grouped by what you want to see. Group prices are per person; private prices are for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: Ancient Rome
+    intro: The Colosseum, the Roman Forum and the Palatine Hill, with priority entry.
+    link: { label: "Colosseum tours: compare both and plan your visit", href: null }
+    tours: [0, 1]
+  - title: Old Rome, Baroque & Jewish Rome
+    intro: The historic centre on foot, by day or by night.
+    tours: [2, 6, 7, 4]
+  - title: See all of Rome in a day
+    intro: The top sights in one visit, on foot, by car or by golf cart.
+    tours: [11, 207, 3]
+  - title: Special interest
+    intro: "Catacombs, kids and cameras: Rome from another angle."
+    tours: [5, 8, 10, 9]
+
+chooser:
+  title: Which Rome tour is right for you?
+  items:
+    - title: First time in Rome
+      body: Start with the Ancient Rome Walking Tour, then the Old Rome Walking Tour on another morning.
+    - title: Only one day
+      body: "Rome, All the Sights: Old and Ancient Rome in 6 hours at a slow pace, with a lunch break."
+    - title: Travelling with kids
+      body: Rome Underground for Smart Kids makes the ancient sights fun for children.
+    - title: Walking is hard
+      body: "Old Rome by Golf Cart, or All the Sights with a driver: the top sights without the long walks."
+
+know:
+  title: Know before you go
+  items:
+    - title: Bring ID for everyone
+      body: Colosseum tickets are issued in each guest’s name and checked at the gate, so bring a passport or ID card for every guest, children included. Everyone goes through a security check.
+    - title: Wear good shoes
+      body: The Ancient Rome route is about 3 km on uneven paving, with steps and slopes. Strollers are hard going; a baby carrier is easier.
+    - title: Summer heat
+      body: Bring water, a hat and sunscreen. There are drinking fountains along the route to refill your bottle.
+    - title: Where we meet
+      body: Ancient Rome tours meet outside the Colosseo metro station exit on Via dei Fori Imperiali. Look for your guide’s Vatican Tours Inc sign. Each tour page gives its exact meeting point.
+  footer: Planning a longer trip? Trains between Rome, Florence and Venice take under four hours. More in our [travel tips](/travel-tips).
+
+faq_title: Rome tour FAQ
+faqs:
+  - question: Do I skip the line at the Colosseum?
+    answer: Yes. The Ancient Rome Walking Tour includes priority entry to the Colosseum plus access to the Roman Forum and Palatine Hill. Your Forum and Palatine ticket stays valid for the rest of the day, so you can stay on after the guide leaves.
+  - question: Does the tour include the Colosseum underground and arena floor?
+    answer: Not on the Ancient Rome Walking Tour, which visits the first tier. Ask about Ancient Rome in Depth if you want to see more.
+  - question: How big are the groups?
+    answer: On the Ancient Rome Walking Tour, small groups have up to 12 guests. Private tours are for your party only, up to 8 guests.
+  - question: Do children pay full price?
+    answer: Children aged 6–17 pay less than adults and children under 6 go free. Check each tour page for its prices.
+  - question: Is there a tour for limited mobility?
+    answer: Old Rome by Golf Cart covers the top sights without walking. The Colosseum has a lift to the first tier, and we can adapt private routes on request.
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the tour are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "How to Visit the Colosseum: Tickets, Entrances and Tips"
+    body: Which ticket you need, where to go in, and how long to allow.
+    href: null
+  - title: "3 Days in Rome: An Itinerary from People Who Live Here"
+    body: A realistic plan for Ancient Rome, the Vatican and the centro storico.
+    href: null
+  - title: "Rome with Kids: Ancient Sights Children Actually Enjoy"
+    body: Catacombs, gladiators and gelato stops that keep them going.
+    href: null
+
+explore:
+  title: More from Rome
+  links:
+    - { title: Colosseum tours, body: Every way to see the Colosseum, href: null }
+    - { title: Vatican tours, body: "Museums, Sistine Chapel, St Peter’s, Papal Audience", href: /vatican-tours }
+    - { title: Day trips from Rome, body: "Pompeii, Tivoli, Tuscany, Assisi", href: /day-trips-from-rome }
+    - { title: Travel tips, body: Planning advice from people who live here, href: /travel-tips }
+    - { title: Blog, body: Stories and guides from Rome, href: /blog }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Rome tour, or plan a private one.

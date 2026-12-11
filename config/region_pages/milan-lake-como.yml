@@ -1,0 +1,105 @@
+# The Milan and Lake Como region page, /milan-lake-como-tours (RegionPage). Same shape as vatican-city.yml.
+slug: milan-lake-como-tours
+region: Milan and Lake Como
+hero_image: hero-images/milan-lake-como.webp
+hero_alt: Villas on the shore of Lake Como
+
+meta_title: Milan & Lake Como Tours — The Last Supper and the Lake | Vatican Tours & Beyond
+meta_description: Private Milan and Lake Como tours. Leonardo’s Last Supper with reserved tickets, the Duomo and Galleria, a day on Lake Como by car or water taxi, and Barolo wineries.
+
+kicker: Milan & the Italian lakes
+title: Milan & Lake Como Tours
+lede: Leonardo’s Last Supper with reserved tickets, Milan’s Duomo and Galleria, and a day on Lake Como by car or water taxi.
+intro: >-
+  See Leonardo’s Last Supper with tickets reserved for you, then walk Corso Magenta, the Castello Sforzesco, La Scala
+  and the Galleria Vittorio Emanuele II to the Duomo. Spend a day on Lake Como from Milan, with or without a water-taxi
+  cruise past the villages, or from Bellagio if you’re already staying on the lake. Wine lovers can head south-west to
+  the vineyards and hill villages of Barolo. Every tour in Milan and on the lake is private, with your own guide.
+
+stats:
+  - { value: "%{count} tours", note: "Milan, the Last Supper, Lake Como" }
+  - { value: Private, note: "Your own guide, up to 8 guests" }
+  - { value: "%{hours}", note: Half days and full days }
+  - { value: Tickets reserved, note: Last Supper entry included }
+see_all: See all %{count} tours
+
+tours_title: All Milan & Lake Como tours
+tours_intro: Every tour is private, and the price is for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: Milan & the Last Supper
+    intro: Leonardo’s masterpiece and the heart of the city.
+    link: { label: "Last Supper tours: compare both and plan your visit", href: null }
+    tours: [1002, 1003, 1001]
+  - title: Lake Como
+    intro: Lakeside villages and mountain views, from Milan or Bellagio.
+    tours: [1004, 1005, 1006, 1007]
+  - title: Wine country
+    intro: A day among the great wines of Piedmont.
+    tours: [1008]
+tours_footnote: Arriving from Venice? [Direct transfer to Milan, direct to Lake Como, or via Verona and Franciacorta](/venice-tours).
+
+chooser:
+  title: Which tour is right for you?
+  items:
+    - title: The Last Supper
+      body: Essential Milan and the Last Supper, in 3 hours.
+    - title: More time in Milan
+      body: "Milan in Depth: 5 hours, Last Supper included."
+    - title: The lake
+      body: Lake Como with a water-taxi cruise.
+    - title: Wine lovers
+      body: Barolo, a day from Milan.
+
+know:
+  title: Know before you go
+  intro: "Example: our Essential Milan and the Last Supper tour. Each tour page has its own details."
+  items:
+    - title: Be on time
+      body: Last Supper visits are strictly timed at 15 minutes, and latecomers can’t be let in. Meet in front of Santa Maria delle Grazie, 20 minutes before the start.
+    - title: Closed on Mondays
+      body: The Last Supper is closed on Mondays, so our Last Supper tours run Tuesday to Sunday.
+    - title: Bags
+      body: Bags larger than a handbag must be left in the cloakroom. Photos without flash are allowed.
+    - title: The Duomo
+      body: "The cathedral is seen from outside: Duomo entry isn’t included."
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Milan & Lake Como FAQ
+faqs:
+  - question: Are Last Supper tickets included?
+    answer: Yes, our Last Supper tours include reserved tickets.
+  - question: How long do you get in front of the Last Supper?
+    answer: Exactly 15 minutes. Visits are strictly timed, and latecomers can’t be let in.
+  - question: Can I see the Last Supper on a Monday?
+    answer: No. It’s closed on Mondays, so our tours run Tuesday to Sunday.
+  - question: Is the price per person?
+    answer: No. Our Milan tours are private, and the price covers your whole party of up to 8 guests.
+  - question: Can we see Lake Como in a day from Milan?
+    answer: Yes. A Day on Lake Como from Milan takes about 8 hours.
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the tour are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: How to Get Last Supper Tickets
+    body: Why they sell out, and how to make sure you get in.
+    href: null
+  - title: Lake Como in a Day from Milan
+    body: "Bellagio, Varenna or Como town: how to plan the day."
+    href: null
+  - title: Barolo for Beginners
+    body: The king of Italian wines, explained before you taste it.
+    href: null
+
+explore:
+  title: Explore more of Italy
+  links:
+    - { title: Last Supper tours, body: "Leonardo’s masterpiece, with a guide", href: null }
+    - { title: Venice tours, body: "San Marco, the lagoon, transfers", href: /venice-tours }
+    - { title: Florence tours, body: "The David, the Uffizi, the Duomo", href: /florence-tours }
+    - { title: Tuscany tours, body: "Chianti, Siena, Lucca, Pisa", href: /tuscany-tours }
+    - { title: Rome tours, body: "Colosseum, Old Rome, night walks", href: /rome-tours }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Milan tour, or plan a private one.

@@ -9,6 +9,8 @@ class PagesController < ApplicationController
     "Transfers", "Day Trips", "Cruises", "Food and Cooking", "Wine Tours", "Active"
   ].freeze
 
+  # Per-region copy and photos below were written for the home page's region tabs; the region cards use the photos and
+  # hero subtitles, and the rest waits for the region pages.
   # Short place names for the hero title ("Vatican, Seen Up Close"); unlisted regions use their tab label.
   HERO_PLACES = {
     "All Regions" => "Italy",
@@ -64,10 +66,10 @@ class PagesController < ApplicationController
     "Sicily" => "Ancient temples, volcanic peaks, and sunlit Mediterranean shores."
   }.freeze
 
-  # The most travellers (adults + children) the home page's picker allows.
+  # The most travellers (adults + children) the tour browser's picker and the booking card allow.
   MAX_GROUP_SIZE = 20
 
-  FEATURE_ICONS = %i[arrow clock house person].freeze
+  FEATURE_ICONS = %i[ticket route lotus accessible].freeze
 
   # The four feature blocks under the section heading, per region (paired with FEATURE_ICONS by position).
   FEATURES = {
@@ -243,40 +245,27 @@ class PagesController < ApplicationController
     }
   }.freeze
 
+  # The home page is a hub: one card per region, each to become a link to its region
+  # page. The tour browser that used to live here is the tours/browser partial, kept for those pages.
   def home
-    @regions = REGIONS
-    @region = region_from_param
-    @guests = guests_from_param
-    @children = params[:children].to_i.clamp(0, @guests - 1)
-    @categories = CATEGORIES
-    @hero_places = HERO_PLACES
-    @hero_subtitles = HERO_SUBTITLES
-    @hero_images = HERO_IMAGES.transform_values { helpers.image_path(_1) }
-    @section_subtitles = SECTION_SUBTITLES
-    @feature_icons = FEATURE_ICONS
-    @features = FEATURES
-    @guide_advice = GUIDE_ADVICE
-    @tours = Tour.published.with_attached_photos.includes(:ticket_types).by_code
+    tour_counts = Tour.published.group(:region).count
+    @region_cards = REGIONS.excluding("All Regions").map do |name|
+      {
+        name:,
+        image: HERO_IMAGES.fetch(name),
+        blurb: HERO_SUBTITLES[name],
+        color: Tour::REGION_COLORS.fetch(name, Tour::DEFAULT_REGION_COLOR),
+        tours: tour_counts.fetch(name, 0),
+        path: RegionPage.for_region(name)&.then { helpers.region_path(_1) }
+      }
+    end
+    @features = FEATURES["All Regions"].zip(FEATURE_ICONS)
+    @guide_advice = GUIDE_ADVICE.slice("All Regions")
   end
 
   def about
   end
 
   def privacy
-  end
-
-  private
-
-  # The region tab named by ?region=, in its URL form (?region=tuscany, ?region=rome-day-trips). Anything else shows
-  # all regions. The tour-filter controller keeps the parameter in step as visitors switch tabs.
-  def region_from_param
-    REGIONS.find { _1.parameterize == params[:region].to_s.parameterize } || REGIONS.first
-  end
-
-  # The whole party (adults + children) from ?guests=, which prices the tour cards; 1 when missing. ?children= says how
-  # many of them are children (there is always at least one adult). The tour-filter controller keeps both in step with
-  # the travellers picker, whose bounds these are.
-  def guests_from_param
-    params[:guests].to_i.clamp(1, MAX_GROUP_SIZE)
   end
 end

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html<% if content_for?(:html_class) %> class="<%= content_for(:html_class) %>"<% end %>>
   <head>
     <title><%= content_for(:title) || "Vatican Tours" %></title>
     <% if content_for?(:description) %>

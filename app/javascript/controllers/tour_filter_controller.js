@@ -1,10 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Filters the home page tour cards by region tab and tour-type chips,
+// Filters tour cards (the tours/browser partial, region pages) by region tab and tour-type chips, hides tour groups left empty,
 // reprices the cards for the travellers picker (adults + children), keeps ?region=, ?guests= (the whole party) and
 // ?children= in the address bar in step with the tab and the picker, and swaps the hero photo, the hero place name, the section title, the subtitles, the feature blocks, and the guide's advice title and tips for the selected region.
 export default class extends Controller {
-  static targets = ["hero", "tab", "category", "card", "empty", "place", "subtitle", "sectionTitle", "sectionTitleSuffix", "sectionSubtitle", "featureTitle", "featureBody", "adviceTitle", "advicePanel",
+  static targets = ["hero", "tab", "category", "card", "group", "empty", "place", "subtitle", "sectionTitle", "sectionTitleSuffix", "sectionSubtitle", "featureTitle", "featureBody", "adviceTitle", "advicePanel",
     "regions", "chips", "chipArrow", "travellersButton", "travellersPanel", "travellersLabel",
     "adultsCount", "adultsDecrement", "adultsIncrement", "childrenCount", "childrenDecrement", "childrenIncrement"]
   static values = { places: Object, subtitles: Object, heroImages: Object, sectionSubtitles: Object, features: Object, adviceTitles: Object, region: { type: String, default: "All Regions" }, adults: { type: Number, default: 1 }, children: { type: Number, default: 0 }, maxSize: { type: Number, default: 20 } }
@@ -95,6 +95,8 @@ export default class extends Controller {
       if (show) visible++
     })
 
+    // Region pages list their tours in groups; a group with no matching tours hides, heading and all.
+    this.groupTargets.forEach(group => group.hidden = !this.cardTargets.some(card => !card.hidden && group.contains(card)))
     if (this.hasEmptyTarget) this.emptyTarget.hidden = visible > 0
   }
 

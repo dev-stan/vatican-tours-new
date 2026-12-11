@@ -1,0 +1,106 @@
+# The Florence region page, /florence-tours (RegionPage). Same shape as vatican-city.yml.
+slug: florence-tours
+region: Florence
+hero_image: hero-images/florence.webp
+hero_alt: Florence Cathedral and Brunelleschi’s dome
+
+meta_title: Florence Tours — The David, the Uffizi and the Duomo | Vatican Tours & Beyond
+meta_description: Florence tours with reserved entry. Michelangelo’s David at the Accademia, the Uffizi, the Vasari Corridor, the Duomo terraces and Essential Florence in four parts.
+
+kicker: Florence, Tuscany
+title: Florence Tours
+lede: Michelangelo’s David, the Uffizi, the Duomo and the quiet Oltrarno, with guides who know the Renaissance city inside out.
+intro: >-
+  See the David with reserved entry at the Accademia, then Botticelli and Leonardo in the Uffizi, on your own with a
+  timed ticket or with a guide in a small group. Go further with VIP access to the Vasari Corridor or the secret
+  terraces of the Duomo and the climb up Brunelleschi’s dome. Or get to know the city in four parts, from the Medici
+  quarter and the Uffizi to the Oltrarno and the great masters Giotto, Fra Angelico and Donatello. Every guided tour
+  runs as a group or private.
+
+stats:
+  - { value: "%{count} tours", note: "Accademia, Uffizi, Duomo and the city" }
+  - { value: "From %{from_price}", note: Self-guided with timed entry }
+  - { value: "%{hours}", note: Easy to fit into a morning }
+  - { value: Your choice, note: "Self-guided, group or private" }
+see_all: See all %{count} Florence tours
+
+tours_title: All Florence tours
+tours_intro: Group prices are per person; private prices are for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: The David & the Uffizi
+    intro: Florence’s two great museums, guided or at your own pace.
+    link: { label: "Uffizi Gallery tours: compare all 5 and plan your visit", href: null }
+    tours: [28, 30, 31, 29]
+  - title: VIP access
+    intro: Places most visitors never get to see.
+    tours: [32, 33]
+  - title: Essential Florence, in four parts
+    intro: Each part shows a different side of the city. Book one, or all four.
+    tours: [24, 25, 26, 27]
+tours_footnote: "Day trips from Florence: see our [Tuscany tours](/tuscany-tours). Coming from Rome for the day? [Florence, Siena and Chianti by train](/day-trips-from-rome)."
+
+chooser:
+  title: Which Florence tour is right for you?
+  items:
+    - title: First time in Florence
+      body: Start with Essential Florence Part 1, then Part 2 with the Uffizi.
+    - title: Short on time
+      body: The David and the Uffizi in a single morning.
+    - title: At your own pace
+      body: Self-guided timed entry to the Accademia or the Uffizi.
+    - title: Something special
+      body: The Vasari Corridor or the Duomo terraces.
+
+know:
+  title: Know before you go
+  intro: "Example: our Essential Florence Part 1 tour. Each tour page has its own details."
+  items:
+    - title: Accademia closed on Mondays
+      body: The Accademia is closed on Mondays, so tours that visit the David don’t run that day.
+    - title: Where we meet
+      body: Piazza San Marco, by the statue of General Manfredo Fanti. Look for your guide’s Vatican Tours Inc sign.
+    - title: Easy walking
+      body: About 2 km on flat, paved streets. The Accademia is fully step-free, and strollers are fine.
+    - title: What’s included
+      body: Reserved Accademia entry, a licensed Florence guide and headsets. The Duomo and Baptistery are seen from outside.
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Florence FAQ
+faqs:
+  - question: Do I skip the line for the David?
+    answer: Yes. Our Accademia tours include reserved entry, so you don’t queue for a ticket.
+  - question: Can I see the David on a Monday?
+    answer: No. The Accademia is closed on Mondays, so plan your visit for another day.
+  - question: How big are the groups?
+    answer: On Essential Florence Part 1, small groups have no more than 12 guests. Private tours are for your party only, up to 8 guests.
+  - question: Do children pay full price?
+    answer: Children aged 6–17 pay less than adults and children under 6 go free. Check each tour page for its prices.
+  - question: Does the tour go inside the Duomo?
+    answer: Not on Essential Florence Part 1. For the cathedral, its terraces and the dome, book VIP Duomo.
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the tour are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "How to See the David: Accademia Tickets and Tips"
+    body: Timed entry, the best hour to go, and what else is in the gallery.
+    href: null
+  - title: "Uffizi Highlights: The Rooms Not to Miss"
+    body: Botticelli, Leonardo, Caravaggio and a route through them.
+    href: null
+  - title: "Climbing Brunelleschi’s Dome: Tickets, Steps and Views"
+    body: 463 steps, timed tickets, and the view from the top.
+    href: null
+
+explore:
+  title: Explore more of Italy
+  links:
+    - { title: Uffizi Gallery tours, body: "Guided, self-guided and VIP", href: null }
+    - { title: Tuscany tours, body: "Chianti, Siena, Lucca, Pisa", href: /tuscany-tours }
+    - { title: Umbria tours, body: "Assisi, Orvieto, Perugia", href: /umbria-tours }
+    - { title: Venice tours, body: "San Marco, the lagoon, transfers", href: /venice-tours }
+    - { title: Rome tours, body: "Colosseum, Old Rome, night walks", href: /rome-tours }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Florence tour, or plan a private one.

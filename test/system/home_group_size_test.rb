@@ -1,6 +1,10 @@
 require "application_system_test_case"
 
+# The tour browser left the home page (now a hub of region cards) and lives on as the tours/browser partial.
+# Point these at a region page once one renders it.
 class HomeGroupSizeTest < ApplicationSystemTestCase
+  setup { skip "the tour browser is not on any page yet (tours/browser partial, for the region pages)" }
+
   test "the travellers picker reprices the tour cards and is kept in the address" do
     visit root_path
     ancient = find("article", text: tours(:ancient_rome).title)

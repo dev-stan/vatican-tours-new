@@ -1,0 +1,102 @@
+# The Puglia and Basilicata region page, /puglia-basilicata-tours (RegionPage). Same shape as vatican-city.yml.
+slug: puglia-basilicata-tours
+region: Puglia and Basilicata
+hero_image: hero-images/puglia.webp
+hero_alt: The trulli of Alberobello
+
+meta_title: Puglia & Basilicata Tours — Matera, Alberobello and Lecce | Vatican Tours & Beyond
+meta_description: Private tours in Puglia and Basilicata. The Sassi of Matera, the trulli of Alberobello, Baroque Lecce, Bari, Polignano a Mare and Puglia’s wines, with hotel pickup in Bari.
+
+kicker: Southern Italy, from Bari
+title: Puglia & Basilicata Tours
+lede: The cave city of Matera, the trulli of Alberobello, Baroque Lecce and the Adriatic coast, with your own private guide.
+intro: >-
+  Explore the Sassi of Matera, with rock-hewn churches and cave homes, or the whitewashed trulli of Alberobello and the
+  olive groves of the Valle d’Itria. Walk Bari’s medieval lanes, where pasta is still made in the street, or Lecce’s
+  ornate Baroque centre with a pasticciotto on the way. Spend a day on the coast at Polignano a Mare and Monopoli, or
+  taste Primitivo and Negroamaro at the source. Every tour in Puglia is private, with hotel pickup in Bari for the day
+  trips.
+
+stats:
+  - { value: "%{count} tours", note: "Matera, Alberobello, Lecce, the coast" }
+  - { value: Private, note: Your own guide and driver }
+  - { value: "%{hours}", note: City walks and full days }
+  - { value: From Bari, note: Hotel pickup on day trips }
+see_all: See all %{count} Puglia tours
+
+tours_title: All Puglia & Basilicata tours
+tours_intro: Every tour is private, and the price is for your whole party. Every card links to the full tour page.
+
+groups:
+  - title: City walks
+    intro: Three of the south’s most beautiful towns, on foot.
+    link: { label: "Matera tours: the Sassi on foot or a day trip with Alberobello", href: null }
+    tours: [801, 802, 803]
+  - title: Day trips from Bari
+    intro: Trulli, caves, the sea and the wine, with a private driver.
+    tours: [806, 804, 805, 807]
+
+chooser:
+  title: Which Puglia tour is right for you?
+  items:
+    - title: Only one day
+      body: "Matera and Alberobello: the two icons of the south."
+    - title: The trulli
+      body: Alberobello and the Valle d’Itria.
+    - title: The sea
+      body: Polignano a Mare and Monopoli.
+    - title: Baroque and pastry
+      body: Lecce, with a pasticciotto.
+
+know:
+  title: Know before you go
+  intro: "Example: our Matera and Alberobello trip. Each trip page has its own details."
+  items:
+    - title: Pickup in Bari
+      body: Hotel pickup and drop-off in Bari, in a private air-conditioned car. Matera is about an hour’s drive from Bari.
+    - title: Steps in the Sassi
+      body: Matera’s Sassi are steep, with many stone steps. Wear comfortable shoes with a good grip.
+    - title: Pay on the day
+      body: "Entry tickets for Matera and Alberobello aren’t included, and nor is lunch: your driver suggests a good place."
+    - title: Your guide
+      body: A licensed guide shows you Matera. Your driver knows Alberobello well but isn’t licensed to guide inside it.
+  footer: More planning advice in our [travel tips](/travel-tips).
+
+faq_title: Puglia & Basilicata FAQ
+faqs:
+  - question: How far is Matera from Bari?
+    answer: About an hour’s drive. Our Matera and Alberobello trip takes about 9 hours, door to door.
+  - question: Can I see Matera and Alberobello in one day?
+    answer: Yes, on Matera and Alberobello from Bari.
+  - question: Is the price per person?
+    answer: No. Puglia tours are private, and the price covers your whole party. On Matera and Alberobello that’s up to 6 guests.
+  - question: Is it suitable for children?
+    answer: Yes, for children happy with a long day and plenty of steps.
+  - question: Is lunch included?
+    answer: "Not on Matera and Alberobello: your driver suggests a good place. Polignano and Monopoli includes a seaside lunch."
+  - question: What is your cancellation policy?
+    answer: Cancellations made less than 7 days before the trip are non-refundable. Pre-booked admission tickets are non-refundable whenever you cancel.
+
+further_reading:
+  - title: "What Are the Trulli? A Guide to Alberobello"
+    body: How the cone-roofed houses were built, and where to see the best.
+    href: null
+  - title: "Visiting Matera’s Sassi: Tips for Your First Visit"
+    body: Cave churches, viewpoints and how to handle the steps.
+    href: null
+  - title: "Puglia Wine: Primitivo, Negroamaro and Nero di Troia"
+    body: The grapes of the south, and how they taste.
+    href: null
+
+explore:
+  title: Explore more of Italy
+  links:
+    - { title: Matera tours, body: "The Sassi, on foot or from Bari", href: null }
+    - { title: Naples & Amalfi Coast, body: "Naples, Pompeii, Capri", href: /naples-pompeii-amalfi-coast-tours }
+    - { title: Sicily tours, body: "Palermo, Taormina, Etna", href: /sicily-tours }
+    - { title: Rome tours, body: "Colosseum, Old Rome, night walks", href: /rome-tours }
+    - { title: Day trips from Rome, body: "Pompeii, Tuscany, Tivoli", href: /day-trips-from-rome }
+
+cta:
+  title: Not sure which tour to pick?
+  body: Tell us your dates and who’s coming. We’ll suggest the right Puglia tour, or plan a private one.

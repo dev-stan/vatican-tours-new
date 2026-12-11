@@ -83,9 +83,9 @@
                     class: "size-full object-cover transition-[filter] duration-200 group-hover:brightness-90" %>
             </button>
             <% if thumbs.any? %>
-              <div class="grid gap-2" style="grid-template-columns: repeat(<%= thumbs.size %>, minmax(0, 1fr))">
+              <div class="grid grid-cols-3 gap-2">
                 <% thumbs.each.with_index(1) do |photo, i| %>
-                  <button type="button" class="group relative h-[115px] cursor-pointer overflow-hidden rounded-[12px]"
+                  <button type="button" class="group relative aspect-[3/2] cursor-pointer overflow-hidden rounded-[12px]"
                           aria-label="View photo <%= i + 1 %> of <%= photos.size %>" data-action="gallery#open" data-gallery-index-param="<%= i %>">
                     <%= image_tag photo, alt: @tour.photo_alt(i), loading: "lazy",
                           class: "size-full object-cover transition-[filter] duration-200 group-hover:brightness-90" %>

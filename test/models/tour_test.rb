@@ -150,4 +150,20 @@ class TourTest < ActiveSupport::TestCase
     assert_equal 390_00, tours(:ancient_rome).starting_price_cents("private")
     assert_equal 65_00, tours(:ancient_rome).starting_price_cents("group")
   end
+
+  test "photos keep the order set in the admin, their descriptions move with them, and new uploads go last" do
+    tour = tours(:ancient_rome)
+    %w[a b c].each { |name| tour.photos.attach(io: StringIO.new(name), filename: "#{name}.webp", content_type: "image/webp") }
+    a, b, c = tour.photos_attachments.map(&:id)
+    tour.update!(photo_alts: "Alpha\nBravo\nCharlie")
+
+    tour.update!(photo_order: "#{c},#{a},#{b}")
+    tour.reload
+    assert_equal %w[c.webp a.webp b.webp], tour.photos.map { |photo| photo.filename.to_s }
+    assert_equal "Charlie\nAlpha\nBravo", tour.photo_alts
+
+    tour.photos.attach(io: StringIO.new("d"), filename: "d.webp", content_type: "image/webp")
+    assert_equal %w[c.webp a.webp b.webp d.webp], tour.reload.photos.map { |photo| photo.filename.to_s }
+    assert_equal %w[c.webp a.webp b.webp d.webp], Tour.with_attached_photos.find(tour.id).photos.map { |photo| photo.filename.to_s }
+  end
 end
