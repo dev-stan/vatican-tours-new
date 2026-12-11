@@ -34,17 +34,19 @@
     </p>
   </div>
 
-  <div class="mx-auto mt-12 grid max-w-[1100px] gap-px overflow-hidden rounded-[18px] bg-[#e2ddd4] text-left sm:grid-cols-2 lg:grid-cols-4">
+  <div class="mx-auto mt-8 grid max-w-[1100px] gap-px overflow-hidden rounded-[14px] bg-[#e2ddd4] text-left sm:grid-cols-2 lg:grid-cols-4">
     <% @features.each do |feature, icon| %>
-      <div class="bg-[#f4f1eb] px-8 pt-10 pb-11">
-        <svg class="size-6 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= feature_icons[icon].html_safe %></svg>
-        <h3 class="mt-7 font-serif text-[22px] leading-[1.2] font-medium text-balance text-ink"><%= feature[:title] %></h3>
-        <p class="mt-2.5 text-[15px] leading-[1.6] text-pretty text-muted"><%= feature[:body] %></p>
+      <div class="bg-[#f4f1eb] px-5 py-4">
+        <div class="flex items-center gap-2.5">
+          <svg class="size-5 shrink-0 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= feature_icons[icon].html_safe %></svg>
+          <h3 class="font-serif text-[18px] leading-[1.2] font-medium text-balance text-ink"><%= feature[:title] %></h3>
+        </div>
+        <p class="mt-1.5 text-[14px] leading-[1.5] text-pretty text-muted"><%= feature[:body] %></p>
       </div>
     <% end %>
   </div>
 
-  <ul class="mt-14 flex flex-wrap justify-center gap-5 lg:gap-6">
+  <ul class="mt-10 flex flex-wrap justify-center gap-5 lg:gap-6">
     <% @region_cards.each_with_index do |card, i| %>
       <li class="w-full sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-48px)/3)]">
         <%= content_tag (card[:path] ? :a : :div), href: card[:path],
