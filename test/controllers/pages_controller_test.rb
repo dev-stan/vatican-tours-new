@@ -5,7 +5,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get root_path
     assert_response :success
 
-    regions = PagesController::REGIONS.excluding("All Regions")
+    regions = PagesController::REGIONS.excluding("All Regions") + PagesController::UPCOMING_REGIONS.keys
     assert_select "#regions li", regions.size
     assert_select "#regions li:first-child h3", "Vatican City"
     assert_select "#regions h3", PagesController::FEATURES["All Regions"].size + regions.size
@@ -19,6 +19,13 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-region=Sicily]", text: /Coming soon/
   end
 
+  test "upcoming regions get a coming-soon card after their neighbour, linking nowhere yet" do
+    get root_path
+    names = css_select("ul#tours li [data-region]").map { _1["data-region"] }
+    assert_equal "Emilia-Romagna and Bologna", names[names.index("Umbria") + 1]
+    assert_select "ul#tours div[data-region=?]", "Emilia-Romagna and Bologna", text: /Coming soon/
+  end
+
   test "home page no longer has the tour browser" do
     get root_path
     assert_select "[data-controller=tour-filter]", 0
@@ -29,7 +36,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get root_path
     assert_select "#regions a[href='#tours']", text: /Browse all tours/
     assert_select "#regions a[href=?]", plan_path, text: /start planning/
-    assert_select "ul#tours li", PagesController::REGIONS.size - 1
+    assert_select "ul#tours li", PagesController::REGIONS.size - 1 + PagesController::UPCOMING_REGIONS.size
   end
 
   test "trip planning page pushes visitors to get in touch" do

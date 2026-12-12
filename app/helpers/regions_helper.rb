@@ -45,10 +45,13 @@ module RegionsHelper
   end
 
   # The region bar atop each region page: [label, path] for every region with a page, in the home page's order.
+  # Upcoming regions are listed too, with no path until their page exists.
   def region_nav
-    PagesController::REGIONS.filter_map do |name|
+    PagesController.display_regions.filter_map do |name|
       page = RegionPage.for_region(name)
-      [ name.gsub(" and ", " & "), region_path(page) ] if page
+      next unless page || PagesController::UPCOMING_REGIONS.key?(name)
+
+      [ name.gsub(" and ", " & "), page && region_path(page) ]
     end
   end
 

@@ -4,6 +4,17 @@ class PagesController < ApplicationController
     "Naples, Pompeii and Amalfi Coast", "Puglia and Basilicata", "Venice", "Milan and Lake Como", "Sicily"
   ].freeze
 
+  # Regions with a home page card before they have tours or a region page, each placed after the named region.
+  # Kept out of REGIONS so the tour browser, region bar and admin don't offer them yet.
+  UPCOMING_REGIONS = { "Emilia-Romagna and Bologna" => "Umbria" }.freeze
+
+  # Every region in display order, upcoming ones included: the home page's cards and the region bar atop region pages.
+  def self.display_regions
+    REGIONS.excluding("All Regions").tap do |names|
+      UPCOMING_REGIONS.each { |name, after| names.insert(names.index(after) + 1, name) }
+    end
+  end
+
   CATEGORIES = [
     "Self Guided", "Private Tours", "Small Group", "With Kids", "Wheelchair",
     "Transfers", "Day Trips", "Cruises", "Food and Cooking", "Wine Tours", "Active"
@@ -28,6 +39,7 @@ class PagesController < ApplicationController
     "Florence" => "hero-images/florence.webp",
     "Tuscany" => "hero-images/tuscany.webp",
     "Umbria" => "hero-images/umbria.webp",
+    "Emilia-Romagna and Bologna" => "hero-images/emilia-romagna.webp",
     "Naples, Pompeii and Amalfi Coast" => "hero-images/naples.webp",
     "Puglia and Basilicata" => "hero-images/puglia.webp",
     "Venice" => "hero-images/venice.webp",
@@ -43,6 +55,7 @@ class PagesController < ApplicationController
     "Florence" => "Renaissance masterpieces, Medici palaces, and the Duomo up close",
     "Tuscany" => "Vineyards, cypress roads, and medieval hill towns",
     "Umbria" => "Assisi, Orvieto, and the quiet green heart of Italy",
+    "Emilia-Romagna and Bologna" => "Porticoed Bologna, Parma ham, and the food capital of Italy",
     "Naples, Pompeii and Amalfi Coast" => "Pizza, Roman ruins, and cliffside villages above the bluest water in Italy",
     "Puglia and Basilicata" => "Trulli, cave towns, and olive groves running to the sea",
     "Venice" => "Canals, St. Mark’s, and the quiet islands of the lagoon",
@@ -249,7 +262,7 @@ class PagesController < ApplicationController
   # page. The tour browser that used to live here is the tours/browser partial, kept for those pages.
   def home
     tour_counts = Tour.published.group(:region).count
-    @region_cards = REGIONS.excluding("All Regions").map do |name|
+    @region_cards = self.class.display_regions.map do |name|
       {
         name:,
         image: HERO_IMAGES.fetch(name),
