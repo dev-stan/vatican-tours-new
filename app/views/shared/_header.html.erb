@@ -1,9 +1,11 @@
-<%# locals: (variant: :floating, logo: "VATICAN TOURS INC") -%>
+<%# locals: (variant: :floating, logo: "VATICAN TOURS INC", within_hero: false) -%>
 <%# Two variants:
     :floating (default) — transparent; nav links sit on a white card. The logo inherits the surrounding
                           text color, so it reads white inside a hero photo and ink on the white page.
     :plain              — white strip with a hairline under it, ink links. Tour pages only.
-    Both use the 1180px content column, so the logo and links sit in the same place on every page. %>
+    Position: a photo hero is already an inset panel (INSET_PANEL + pt-3 sm:pt-4), so a header inside one
+    passes within_hero: true; everywhere else the header adds that same inset itself. Either way the logo
+    and links land on the same pixels on every page. %>
 <% plain = variant == :plain %>
 <% raise ArgumentError, "unknown header variant: #{variant.inspect}" unless plain || variant == :floating %>
 <% nav_links = [
@@ -16,7 +18,8 @@
 ] %>
 
 <%= tag.header class: ["relative", ("border-b border-line bg-white" if plain)] do %>
-  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-3 mx-auto w-full max-w-[1180px] px-10">
+  <%= tag.div class: (within_hero ? "w-full" : inset_hero_class) do %>
+  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-3 w-full px-10">
     <%= link_to root_path, class: "flex items-center gap-3" do %>
       <span class="text-[14px] font-medium tracking-[2.5px]"><%= logo %></span>
     <% end %>
@@ -34,4 +37,5 @@
       </ul>
     </nav>
   </div>
+  <% end %>
 <% end %>

@@ -54,7 +54,7 @@
     <%= image_tag "tours/positano.webp", alt: "", loading: "eager", fetchpriority: "high", class: "absolute inset-0 size-full object-cover" %>
     <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,22,28,.5),rgba(18,22,28,.3)_45%,rgba(18,22,28,.7))]"></div>
 
-    <%= render "shared/header" %>
+    <%= render "shared/header", within_hero: true %>
 
     <div class="relative my-auto flex flex-col items-center px-6 pt-6 pb-14 text-center md:px-16">
       <p class="<%= eyebrow %> text-white/85">Private, tailor-made travel</p>
