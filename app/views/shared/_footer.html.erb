@@ -7,8 +7,10 @@
   { label: "Privacy Policy", path: privacy_path }
 ] %>
 
-<footer class="bg-ink text-white">
-  <div class="mx-auto max-w-[1180px] px-6">
+<%# A rounded panel inside the content column, like the photo heroes %>
+<div class="<%= ApplicationHelper::INSET_PANEL %> pb-3 sm:pb-4">
+<footer class="<%= ApplicationHelper::PANEL_RADIUS %> bg-ink text-white">
+  <div class="px-6 sm:px-10">
     <%# Newsletter %>
     <section class="grid gap-6 border-b border-white/15 py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,460px)] md:items-end md:gap-12 md:py-12" aria-labelledby="newsletter-heading">
       <div>
@@ -89,3 +91,4 @@
     </div>
   </div>
 </footer>
+</div>

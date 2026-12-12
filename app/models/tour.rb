@@ -4,11 +4,13 @@ class Tour < ApplicationRecord
 
   # Each region's accent: the tour card tint on the home page. The rest of the site uses navy only.
   REGION_COLORS = {
-    "Vatican City" => "#dbd007", "Rome" => "#C0643A", "Rome Day Trips" => "#D4895C", "Florence" => "#6E8466",
+    "Vatican City" => "#D9CF1F", "Rome" => "#C0643A", "Rome Day Trips" => "#D4895C", "Florence" => "#6E8466",
     "Tuscany" => "#8C9150", "Umbria" => "#4F6B4A", "Naples, Pompeii and Amalfi Coast" => "#B38A2B",
     "Puglia and Basilicata" => "#9C6B1F", "Venice" => "#2E6BA8", "Milan and Lake Como" => "#7A6A5A", "Sicily" => "#2F7F7E"
   }.freeze
   DEFAULT_REGION_COLOR = "#93421F"
+  # Card backgrounds taken from the region page mockups; other regions mix their accent with white (application.css).
+  REGION_SOFT_COLORS = { "Vatican City" => "#FBF9E3", "Rome" => "#F0E7D8", "Rome Day Trips" => "#FBEDEA" }.freeze
 
   has_many_attached :photos
   # Photos in the order set in the admin (drag to reorder); ones uploaded since go last, oldest first.
@@ -79,6 +81,7 @@ class Tour < ApplicationRecord
   def to_param = slug
 
   def region_color = REGION_COLORS.fetch(region, DEFAULT_REGION_COLOR)
+  def region_soft_color = REGION_SOFT_COLORS[region]
 
   # The lowest price to join: the cheapest adult group ticket or the private price, optionally of one kind only.
   # Nil until the tour has prices.

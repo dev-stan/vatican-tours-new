@@ -1,6 +1,7 @@
 <%# locals: (post:, kicker:) -%>
 <%# The post's photo (or a dark band without one) behind the header and title. %>
-<section class="relative flex min-h-[460px] flex-col bg-[#3a3a36] bg-cover bg-center bg-no-repeat text-white md:min-h-[540px]"
+<div class="<%= inset_hero_class %>">
+<section class="relative flex min-h-[460px] flex-col overflow-hidden <%= ApplicationHelper::PANEL_RADIUS %> bg-[#3a3a36] bg-cover bg-center bg-no-repeat text-white md:min-h-[540px]"
          <% if post.hero_image.attached? %>style="background-image: url('<%= url_for(post.hero_image) %>')"<% end %>>
   <div class="pointer-events-none absolute inset-0 bg-[rgba(20,30,40,.48)]"></div>
 
@@ -13,3 +14,4 @@
     </h1>
   </div>
 </section>
+</div>

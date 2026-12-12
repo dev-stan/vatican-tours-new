@@ -25,6 +25,24 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "article[data-tour-filter-target=card]", 0
   end
 
+  test "home banner scrolls to the tours and links to trip planning" do
+    get root_path
+    assert_select "#regions a[href='#tours']", text: /Browse all tours/
+    assert_select "#regions a[href=?]", plan_path, text: /start planning/
+    assert_select "ul#tours li", PagesController::REGIONS.size - 1
+  end
+
+  test "trip planning page pushes visitors to get in touch" do
+    get plan_path
+    assert_response :success
+    assert_select "h1", /Made to Measure/
+    assert_select "a[href='#start']"
+    assert_select "#start form[action=?]", contact_path
+    assert_select "#start a[href^='https://wa.me/']"
+    assert_select "#start a[href^='mailto:']"
+    assert_select "header nav a[href=?]", plan_path, count: 0
+  end
+
   test "about and privacy pages render" do
     get about_path
     assert_response :success

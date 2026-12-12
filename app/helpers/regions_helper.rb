@@ -44,6 +44,14 @@ module RegionsHelper
     end.compact)
   end
 
+  # The region bar atop each region page: [label, path] for every region with a page, in the home page's order.
+  def region_nav
+    PagesController::REGIONS.filter_map do |name|
+      page = RegionPage.for_region(name)
+      [ name.gsub(" and ", " & "), region_path(page) ] if page
+    end
+  end
+
   # A region page link; one not written yet (null or empty in the page's file) points nowhere for now.
   def region_page_href(href) = href.presence.then { _1 == "null" ? nil : _1 } || "#"
 end

@@ -15,6 +15,8 @@ Rails.application.routes.draw do
 
   get "about" => "pages#about", as: :about
   get "privacy" => "pages#privacy", as: :privacy
+  # Tailor-made private trips; linked from the home page banner, not the header (yet).
+  get "plan-your-trip" => "pages#plan", as: :plan
   resource :contact, only: %i[show create]
 
   # The travel newsletter: /newsletter and /newsletter/<slug>.

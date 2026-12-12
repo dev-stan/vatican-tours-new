@@ -1,0 +1,224 @@
+<%# Tailor-made private trips: what we do, and a strong push to get in touch. Reached from the home page banner. %>
+<% content_for :title, "Plan a Private Trip to Italy — Vatican Tours Inc" %>
+<% content_for :description, "Tell us how you like to travel and our team in Rome will design a private, tailor-made trip across Italy: guides, reserved entry, drivers, and the quiet places in between." %>
+<% content_for :html_class, "motion-safe:scroll-smooth" %>
+
+<% phone_digits = ContactHelper::CONTACT_PHONE.delete("^0-9") %>
+<% whatsapp = "https://wa.me/#{phone_digits}" %>
+<% eyebrow = "text-[12px] font-semibold tracking-[.16em] uppercase" %>
+<% heading = "font-serif text-[clamp(30px,3.6vw,44px)] leading-[1.08] font-medium tracking-[-.3px] text-balance" %>
+<% input_class = "mt-1 w-full rounded-[12px] border border-line bg-white px-4 text-base outline-none transition-colors placeholder:text-faint focus:border-ink/60" %>
+<% check = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>'.html_safe %>
+
+<% stats = [
+  [ "#{@region_count} regions", "From the Vatican to Sicily, all planned by one team" ],
+  [ "100+ tours", "Proven days out to build your trip around" ],
+  [ "Private", "Your guide, your driver, your pace" ],
+  [ "Same day", "Replies from a real person in Rome" ]
+] %>
+
+<% ideas = [
+  { title: "Families with kids", image: "tours/colloseum.webp",
+    body: "Shorter visits, gladiator stories at the Colosseum, gelato stops built in, and guides who are good with children." },
+  { title: "Food and wine", image: "tours/tuscan-winery.webp",
+    body: "Farmhouse cooking classes, Chianti and Brunello cellars, and markets with someone who actually shops there." },
+  { title: "Celebrations", image: "tours/positano.webp",
+    body: "A honeymoon on the Amalfi Coast, an anniversary dinner, a birthday the whole family will remember." },
+  { title: "Art and faith", image: "tours/sistine-chapel.webp",
+    body: "The Vatican with an art historian, the Scavi beneath St. Peter’s, a papal audience, or a pilgrimage to Assisi." },
+  { title: "Accessible travel", image: "tours/st-peters-basilica-inside.webp",
+    body: "Step-free routes, an unhurried pace, and transport arranged around wheelchairs and limited mobility." },
+  { title: "Italy end to end", image: "tours/canale-grande.webp",
+    body: "Rome, Florence, and Venice in one trip, or slower roads through Puglia and Sicily, with every connection lined up." }
+] %>
+
+<% steps = [
+  { title: "Tell us about your trip", body: "Your dates, who’s coming, what you love, and what you’d rather skip. A few lines is plenty to start." },
+  { title: "We sketch a plan", body: "A day-by-day draft with guides, tickets, and transport, and a clear price for the whole trip." },
+  { title: "Shape it together", body: "Swap a museum for a cooking class, slow a day down, add a night by the sea. We adjust until it feels right." },
+  { title: "Travel, with us on call", body: "Every ticket and contact in one place, and our team a WhatsApp message away wherever you are in Italy." }
+] %>
+
+<% included = [
+  "Private local guides, matched to your interests",
+  "Reserved entry and timed tickets for the big sights",
+  "Drivers and transfers between cities and towns",
+  "Restaurant, tasting, and cooking-class bookings",
+  "A day-by-day plan with every time and contact",
+  "One team in Rome to message when plans change"
+] %>
+
+<%# Hero %>
+<div class="<%= inset_hero_class %>">
+  <section class="relative flex min-h-[520px] flex-col overflow-hidden <%= ApplicationHelper::PANEL_RADIUS %> bg-[#3a3a36] text-white md:min-h-[580px]">
+    <%= image_tag "tours/positano.webp", alt: "", loading: "eager", fetchpriority: "high", class: "absolute inset-0 size-full object-cover" %>
+    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,22,28,.5),rgba(18,22,28,.3)_45%,rgba(18,22,28,.7))]"></div>
+
+    <%= render "shared/header" %>
+
+    <div class="relative my-auto flex flex-col items-center px-6 pt-6 pb-14 text-center md:px-16">
+      <p class="<%= eyebrow %> text-white/85">Private, tailor-made travel</p>
+      <h1 class="mt-4 max-w-[900px] font-serif text-[clamp(44px,7vw,92px)] leading-[1] font-medium tracking-[-1px] text-balance">
+        Your Italy, <em class="font-normal">Made to Measure</em>
+      </h1>
+      <p class="mt-5 max-w-[620px] text-[17px] leading-[1.5] text-pretty text-white/90">
+        Tell us how you like to travel and we’ll build the trip around you, from the first morning in Rome to the last dinner by the sea.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#start" class="flex h-[52px] items-center rounded-full bg-white px-8 text-base font-medium text-navy transition-colors hover:bg-white/90">Start planning</a>
+        <%= link_to whatsapp, target: "_blank", rel: "noopener",
+              class: "flex h-[52px] items-center gap-2.5 rounded-full border border-white/60 px-7 text-base font-medium backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-navy" do %>
+          <%= contact_icon(:chat) %> Message us on WhatsApp
+        <% end %>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="mx-auto max-w-[1180px] px-6">
+  <%# What we do %>
+  <section class="grid gap-8 pt-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-16 md:pt-24" aria-labelledby="what-heading">
+    <div>
+      <p class="<%= eyebrow %> text-navy">What we do</p>
+      <h2 id="what-heading" class="mt-3 <%= heading %>">Custom trips are <em class="font-normal">our speciality</em></h2>
+    </div>
+    <div class="space-y-5 text-[17px] leading-[1.65] text-pretty text-ink/80">
+      <p>
+        Our tours are a good place to start, but most of the trips we’re proudest of were never on a list. A family who wanted the Vatican and a pizza class on the same day. A couple who wanted Umbria without another tourist in sight. A group that needed every stop to be step-free.
+      </p>
+      <p>
+        That’s what we do best. Our team lives in Italy, knows the guides, drivers, and kitchens personally, and puts it all together into one private trip that fits the way you travel.
+      </p>
+    </div>
+  </section>
+
+  <ul class="mt-12 grid grid-cols-2 overflow-hidden rounded-[18px] bg-surface lg:grid-cols-4" aria-label="At a glance">
+    <% stats.each_with_index do |(value, note), i| %>
+      <li class="border-black/[.06] p-5 md:p-6 <%= "border-l" if i.odd? %> <%= "max-lg:border-t" if i >= 2 %> <%= "lg:border-l" if i.positive? %>">
+        <p class="font-serif text-[clamp(22px,2.2vw,28px)] leading-tight font-medium"><%= value %></p>
+        <p class="mt-1.5 text-[13px] leading-[1.4] text-muted"><%= note %></p>
+      </li>
+    <% end %>
+  </ul>
+
+  <%# Ideas %>
+  <section class="pt-20 md:pt-24" aria-labelledby="ideas-heading">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="<%= eyebrow %> text-navy">What we can create</p>
+        <h2 id="ideas-heading" class="mt-3 <%= heading %>">A few places <em class="font-normal">to start</em></h2>
+      </div>
+      <p class="max-w-[420px] text-[15px] leading-[1.5] text-pretty text-muted">Every trip is different. These are some of the requests we hear most, and the shapes they usually take.</p>
+    </div>
+
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      <% ideas.each do |idea| %>
+        <li class="group relative isolate flex h-[340px] flex-col justify-end overflow-hidden rounded-[18px] bg-[#3a3a36] text-white shadow-[0_2px_4px_rgba(0,0,0,.04),0_8px_24px_rgba(0,0,0,.08)]">
+          <%= image_tag idea[:image], alt: "", loading: "lazy", decoding: "async",
+                class: "absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" %>
+          <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(20,30,40,.85)_0%,rgba(20,30,40,.4)_50%,rgba(20,30,40,0)_75%)]"></div>
+          <div class="p-6">
+            <h3 class="font-serif text-[26px] leading-[1.1] font-medium"><%= idea[:title] %></h3>
+            <p class="mt-2.5 text-[15px] leading-[1.45] text-pretty text-white/85"><%= idea[:body] %></p>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+
+  <%# How it works %>
+  <section class="pt-20 md:pt-24" aria-labelledby="how-heading">
+    <p class="<%= eyebrow %> text-navy">How it works</p>
+    <h2 id="how-heading" class="mt-3 <%= heading %>">From first message <em class="font-normal">to last day</em></h2>
+
+    <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <% steps.each_with_index do |step, i| %>
+        <li class="relative rounded-[18px] border border-line bg-white p-6">
+          <span class="flex size-10 items-center justify-center rounded-full bg-navy font-serif text-[17px] text-white" aria-hidden="true"><%= i + 1 %></span>
+          <h3 class="mt-5 text-[17px] font-semibold"><%= step[:title] %></h3>
+          <p class="mt-2 text-[15px] leading-[1.55] text-pretty text-ink/75"><%= step[:body] %></p>
+        </li>
+      <% end %>
+    </ol>
+  </section>
+
+  <%# What's taken care of %>
+  <section class="grid gap-10 pt-20 md:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16" aria-labelledby="included-heading">
+    <div class="relative h-[320px] overflow-hidden rounded-[24px] bg-[#3a3a36] lg:h-[460px]">
+      <%= image_tag "tours/chianti.webp", alt: "Vineyards and cypress trees in the Chianti hills", loading: "lazy", class: "absolute inset-0 size-full object-cover" %>
+    </div>
+    <div>
+      <p class="<%= eyebrow %> text-navy">Taken care of</p>
+      <h2 id="included-heading" class="mt-3 <%= heading %>">You enjoy Italy. <em class="font-normal">We handle the rest.</em></h2>
+      <ul class="mt-8 space-y-4">
+        <% included.each do |item| %>
+          <li class="flex items-start gap-3.5 text-[16px] leading-[1.5]">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-navy-soft text-navy"><%= check %></span>
+            <%= item %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+
+  <%# Get in touch %>
+  <section id="start" class="scroll-mt-6 pt-20 pb-24 md:pt-24" aria-labelledby="start-heading">
+    <div class="grid gap-10 rounded-[24px] bg-navy p-6 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:p-14">
+      <div class="flex flex-col">
+        <p class="<%= eyebrow %> text-white/65">Let’s start planning</p>
+        <h2 id="start-heading" class="mt-3 font-serif text-[clamp(32px,4vw,48px)] leading-[1.05] font-medium text-balance">
+          Tell us about <em class="font-normal">your trip</em>
+        </h2>
+        <p class="mt-4 max-w-[440px] text-[17px] leading-[1.55] text-pretty text-white/80">
+          No forms to wade through and no obligation. Write to us the way you’d write to a friend in Italy, and someone from our team will get back to you, usually the same day.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:max-w-[360px]">
+          <%= link_to whatsapp, target: "_blank", rel: "noopener",
+                class: "flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-white px-7 text-base font-medium text-navy transition-colors hover:bg-white/90" do %>
+            <%= contact_icon(:chat) %> Chat on WhatsApp
+          <% end %>
+          <%= link_to "mailto:#{ContactHelper::CONTACT_EMAIL}?subject=#{ERB::Util.url_encode("Planning a private trip")}",
+                class: "flex h-[52px] items-center justify-center gap-2.5 rounded-full border border-white/50 px-7 text-base font-medium transition-colors hover:border-white hover:bg-white hover:text-navy" do %>
+            <%= contact_icon(:mail) %> <%= ContactHelper::CONTACT_EMAIL %>
+          <% end %>
+        </div>
+        <p class="mt-4 text-[14px] text-white/60">
+          Or call us on <%= link_to ContactHelper::CONTACT_PHONE, "tel:+#{phone_digits}", class: "text-white underline decoration-1 underline-offset-4 hover:text-white/80" %>
+        </p>
+      </div>
+
+      <div class="rounded-[18px] bg-white p-6 text-ink sm:p-8">
+        <h3 class="font-serif text-[clamp(24px,2.6vw,28px)] leading-[1.15] font-medium">Or send us a <em class="font-normal">note</em></h3>
+        <%= form_with model: @contact_message, url: contact_path, class: "mt-6 grid gap-5 sm:grid-cols-2" do |form| %>
+          <div>
+            <%= form.label :name, "Your name", class: "text-[13px] text-muted" %>
+            <%= form.text_field :name, required: true, autocomplete: "name", class: "#{input_class} h-12" %>
+          </div>
+          <div>
+            <%= form.label :email, "Email", class: "text-[13px] text-muted" %>
+            <%= form.email_field :email, required: true, autocomplete: "email", class: "#{input_class} h-12" %>
+          </div>
+          <div class="sm:col-span-2">
+            <%= form.label :body, "Your trip", class: "text-[13px] text-muted" %>
+            <%= form.text_area :body, required: true, rows: 5, maxlength: 5000, class: "#{input_class} py-3",
+                  placeholder: "When are you traveling, how many of you, and what would make this trip for you?" %>
+          </div>
+
+          <%# Honeypot: hidden from people and screen readers %>
+          <div class="hidden" aria-hidden="true">
+            <%= form.label :website, "Leave this empty" %>
+            <%= form.text_field :website, tabindex: -1, autocomplete: "off" %>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
+            <%= form.submit "Send", class: "h-[52px] cursor-pointer rounded-full bg-navy px-9 text-base text-white transition-colors hover:bg-navy-deep" %>
+            <p class="text-[13px] leading-[1.5] text-muted">
+              We only use your details to reply. See our <%= link_to "privacy policy", privacy_path, class: "underline underline-offset-2 hover:text-ink" %>.
+            </p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+</div>

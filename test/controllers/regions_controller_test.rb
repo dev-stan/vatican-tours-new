@@ -53,6 +53,13 @@ class RegionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#reviews", text: /#{rating}/
   end
 
+  test "the region bar links every region page and marks the current one" do
+    get "/vatican-tours"
+    assert_select "nav[aria-label=Regions] a", RegionPage.all.size
+    assert_select "nav[aria-label=Regions] a[aria-current=page][href='/vatican-tours']", "Vatican City"
+    assert_select "nav[aria-label=Regions] a[href='/naples-pompeii-amalfi-coast-tours']", "Naples, Pompeii & Amalfi Coast"
+  end
+
   test "links to pages not written yet point nowhere" do
     get "/vatican-tours"
     assert_select "a[href='#']", minimum: 1

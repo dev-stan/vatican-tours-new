@@ -1,5 +1,8 @@
 <% content_for :title, "Vatican Tours Inc — Italy, Seen Up Close" %>
 <% content_for :description, "Small-group and private tours across Italy, from the Vatican Museums to Sicily, planned by people who live here." %>
+<% content_for :body_class, "bg-[#f0e7d8]" %>
+<%# "Browse all tours" glides down to the cards rather than jumping, unless the visitor prefers reduced motion %>
+<% content_for :html_class, "motion-safe:scroll-smooth" %>
 
 <% feature_icons = {
   ticket: '<path d="M15 5v2M15 11v2M15 17v2"/><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2"/>',
@@ -9,8 +12,9 @@
 } %>
 <% arrow = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8h14"/><path d="M10 3l5 5-5 5"/></svg>'.html_safe %>
 
-<%# Hero %>
-<section class="relative flex min-h-[540px] flex-col bg-[#3a3a36] bg-cover bg-[center_40%] bg-no-repeat text-white"
+<%# Hero: a rounded photo inside the content column %>
+<div class="<%= inset_hero_class %>">
+<section class="relative flex min-h-[500px] flex-col overflow-hidden <%= ApplicationHelper::PANEL_RADIUS %> bg-[#3a3a36] bg-cover bg-[center_40%] bg-no-repeat text-white md:min-h-[540px]"
          style="background-image: url('<%= image_path("bar-hero.jpg") %>')">
   <div class="pointer-events-none absolute inset-0 bg-[rgba(20,30,40,.32)]"></div>
 
@@ -24,8 +28,9 @@
     <p class="mt-3 max-w-[760px] text-base">Small-group and private tours across Italy, planned by people who live here</p>
   </div>
 </section>
+</div>
 
-<%# Regions: the hub. Heading and features as before, then equal cards in rows of three; a short last row is centred. %>
+<%# Regions: the hub. Heading and features, the tours banner, then equal cards in rows of four; a short last row is centred. %>
 <section id="regions" class="mx-auto max-w-[1180px] scroll-mt-6 px-6 pt-[54px] pb-24" aria-labelledby="regions-heading">
   <div class="text-center">
     <h2 id="regions-heading" class="font-serif text-[clamp(30px,3.6vw,42px)] leading-[1.1] font-medium">All Italy <em class="font-normal">by region</em></h2>
@@ -46,14 +51,33 @@
     <% end %>
   </div>
 
-  <ul class="mt-10 flex flex-wrap justify-center gap-5 lg:gap-6">
+  <%# Banner: browse the cards below, or ask us to plan something private %>
+  <div class="mt-10 grid overflow-hidden rounded-[18px] bg-navy text-white md:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)]">
+    <%= image_tag "hero-images/tuscany.webp", alt: "", loading: "eager", decoding: "async", class: "h-36 w-full object-cover md:h-full" %>
+    <div class="flex flex-col gap-6 px-6 py-7 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+      <div>
+        <p class="text-[12px] font-semibold tracking-[.16em] text-white/65 uppercase">Over 100 tours across Italy</p>
+        <h2 class="mt-2 max-w-[600px] font-serif text-[clamp(22px,2.3vw,28px)] leading-[1.2] font-medium text-balance">
+          Choose from over 100 tours <em class="font-normal">or</em> let us create your own private Italian experience.
+        </h2>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-3 lg:flex-col lg:items-stretch">
+        <a href="#tours" class="flex h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-medium text-navy transition-colors hover:bg-white/90">
+          Browse all tours <span aria-hidden="true">→</span>
+        </a>
+        <%= link_to "Let’s start planning", plan_path, class: "flex h-11 items-center justify-center rounded-full border border-white/50 px-6 text-[15px] font-medium transition-colors hover:border-white hover:bg-white hover:text-navy" %>
+      </div>
+    </div>
+  </div>
+
+  <ul id="tours" class="mt-8 flex scroll-mt-6 flex-wrap justify-center gap-5 lg:gap-6">
     <% @region_cards.each_with_index do |card, i| %>
-      <li class="w-full sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-48px)/3)]">
+      <li class="w-full sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-72px)/4)]">
         <%= content_tag (card[:path] ? :a : :div), href: card[:path],
               class: "group relative isolate flex h-[380px] flex-col justify-end overflow-hidden rounded-[18px] bg-[#3a3a36] text-white shadow-[0_2px_4px_rgba(0,0,0,.04),0_8px_24px_rgba(0,0,0,.08)] transition-shadow duration-300 hover:shadow-[0_4px_8px_rgba(0,0,0,.06),0_18px_40px_rgba(0,0,0,.14)] lg:h-[420px]",
               style: "--region: #{card[:color]}",
               data: { region: card[:name] } do %>
-          <%= image_tag card[:image], alt: "", loading: (i < 3 ? "eager" : "lazy"), decoding: "async",
+          <%= image_tag card[:image], alt: "", loading: (i < 4 ? "eager" : "lazy"), decoding: "async",
                 class: "absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" %>
           <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(20,30,40,.82)_0%,rgba(20,30,40,.35)_45%,rgba(20,30,40,0)_70%)]"></div>
 
@@ -62,13 +86,13 @@
             <%= card[:tours].positive? ? pluralize(card[:tours], "tour") : "Coming soon" %>
           </span>
 
-          <div class="p-6">
-            <h3 class="text-[clamp(26px,2.6vw,30px)] font-serif leading-[1.05] font-medium text-balance">
+          <div class="p-5">
+            <h3 class="text-[clamp(24px,2.2vw,28px)] font-serif leading-[1.05] font-medium text-balance">
               <%= card[:name] %>
             </h3>
             <span class="mt-3.5 block h-0.5 w-10 rounded-full bg-region transition-[width] duration-500 group-hover:w-20" aria-hidden="true"></span>
-            <div class="mt-3.5 flex items-end justify-between gap-6">
-              <p class="text-[15px] leading-[1.4] text-pretty text-white/85"><%= card[:blurb] %></p>
+            <div class="mt-3.5 flex items-end justify-between gap-4">
+              <p class="text-[14px] leading-[1.4] text-pretty text-white/85"><%= card[:blurb] %></p>
               <% if card[:path] %>
                 <span class="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/50 transition-colors group-hover:border-white group-hover:bg-white group-hover:text-ink" aria-hidden="true"><%= arrow %></span>
               <% end %>

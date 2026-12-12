@@ -59,7 +59,8 @@
 <% check_icon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>'.html_safe %>
 
 <%# Hero %>
-<section class="relative flex min-h-[440px] flex-col bg-[#3a3a36] bg-cover bg-[center_40%] bg-no-repeat text-white md:min-h-[500px]"
+<div class="<%= inset_hero_class %>">
+<section class="relative flex min-h-[440px] flex-col overflow-hidden <%= ApplicationHelper::PANEL_RADIUS %> bg-[#3a3a36] bg-cover bg-[center_40%] bg-no-repeat text-white md:min-h-[500px]"
          <% if hero_photo %>style="background-image: url('<%= url_for(hero_photo) %>')"<% end %>>
   <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,22,28,.55),rgba(18,22,28,.45)_50%,rgba(18,22,28,.7))]"></div>
 
@@ -84,6 +85,7 @@
     <% end %>
   </div>
 </section>
+</div>
 
 <%# Booking ticket, overlapping the hero %>
 <section class="relative mx-auto -mt-16 max-w-[880px] sm:-mt-24 px-6" aria-labelledby="ticket-heading">

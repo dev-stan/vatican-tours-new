@@ -16,18 +16,18 @@
 ] %>
 
 <%= tag.header class: ["relative", ("border-b border-line bg-white" if plain)] do %>
-  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 mx-auto w-full max-w-[1180px] px-6">
+  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-3 mx-auto w-full max-w-[1180px] px-10">
     <%= link_to root_path, class: "flex items-center gap-3" do %>
-      <span class="text-[15px] font-medium tracking-[3px]"><%= logo %></span>
+      <span class="text-[14px] font-medium tracking-[2.5px]"><%= logo %></span>
     <% end %>
 
     <%# Same padding in both variants so the links never shift between pages; only :floating paints the card. %>
-    <nav aria-label="Main" class="rounded-full px-4 py-1.5 <%= "bg-white shadow-[0_4px_20px_rgba(0,0,0,.12)]" unless plain %>">
-      <ul class="-mx-3 flex flex-wrap items-center text-[15px]">
+    <nav aria-label="Main" class="rounded-full px-3 py-1 <%= "bg-white shadow-[0_4px_20px_rgba(0,0,0,.12)]" unless plain %>">
+      <ul class="-mx-2.5 flex flex-wrap items-center text-[14px]">
         <% nav_links.each do |link| %>
           <li>
             <%= link_to link[:label], link[:path],
-                  class: "block rounded-full px-3 py-1.5 underline-offset-[6px] decoration-1 text-ink/80 hover:text-ink hover:underline aria-[current=page]:underline",
+                  class: "block rounded-full px-2.5 py-1 underline-offset-[5px] decoration-1 text-ink/80 hover:text-ink hover:underline aria-[current=page]:underline",
                   aria: { current: ("page" if current_page?(link[:path])) } %>
           </li>
         <% end %>

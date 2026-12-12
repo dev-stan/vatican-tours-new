@@ -16,9 +16,9 @@ module ToursHelper
 
   LANGUAGE_NAMES = { "en" => "English", "es" => "Spanish", "fr" => "French", "it" => "Italian", "de" => "German", "pt" => "Portuguese" }.freeze
 
-  # Sets the --region CSS variable behind the `region` and `region-soft` colours (see application.css). Home page tour cards only.
+  # Sets the --region (and, where the mockups fix one, --region-soft) CSS variables behind the `region` and `region-soft` colours (see application.css). Home page tour cards only.
   def region_style(tour)
-    "--region: #{tour.region_color}"
+    [ "--region: #{tour.region_color}", ("--region-soft: #{tour.region_soft_color}" if tour.region_soft_color) ].compact.join("; ")
   end
 
   # 180 => "3 hours", 150 => "2 hours 30 min"

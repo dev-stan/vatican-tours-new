@@ -268,4 +268,9 @@ class PagesController < ApplicationController
 
   def privacy
   end
+
+  def plan
+    @region_count = REGIONS.excluding("All Regions").size
+    @contact_message = ContactMessage.new
+  end
 end
