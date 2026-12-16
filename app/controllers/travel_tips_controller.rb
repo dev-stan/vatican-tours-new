@@ -1,6 +1,7 @@
 class TravelTipsController < ApplicationController
   def index
-    @posts = TravelTip.live.with_attached_hero_image
+    @region = TravelTip.region_for(params[:region])
+    @posts = TravelTip.live.in_region(@region).with_attached_hero_image
   end
 
   def show

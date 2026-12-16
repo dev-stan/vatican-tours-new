@@ -1,7 +1,16 @@
 <figure class="attachment attachment--<%= blob.representable? ? "preview" : "file" %> attachment--<%= blob.filename.extension %>">
   <% if blob.representable? %>
-    <%# main_app: this partial also renders inside Avo's isolated engine, whose routes lack ActiveStorage's resolvers %>
-    <%= image_tag main_app.polymorphic_path(blob.representation(resize_to_limit: local_assigns[:in_gallery] ? [ 800, 800 ] : [ 1024, 768 ])) %>
+    <% limit = local_assigns[:in_gallery] ? [ 800, 800 ] : [ 1024, 768 ] %>
+    <%# Its size once scaled to fit `limit`, when the image has been analyzed, so the page doesn't jump as it loads %>
+    <% width, height = blob.metadata.values_at("width", "height") %>
+    <% if width && height %>
+      <% scale = [ limit[0].fdiv(width), limit[1].fdiv(height), 1 ].min %>
+      <% size = { width: (width * scale).round, height: (height * scale).round } %>
+    <% end %>
+    <%# main_app: this partial also renders inside Avo's isolated engine, whose routes lack ActiveStorage's resolvers.
+        Alt text lives in the blob's metadata ("alt"), set when the photo was added, so editing the story keeps it. %>
+    <%= image_tag main_app.polymorphic_path(blob.representation(resize_to_limit: limit)),
+          alt: blob.metadata["alt"].to_s, loading: "lazy", decoding: "async", **size.to_h %>
   <% end %>
 
   <figcaption class="attachment__caption">

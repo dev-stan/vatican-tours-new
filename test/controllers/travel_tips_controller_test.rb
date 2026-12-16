@@ -8,8 +8,27 @@ class TravelTipsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", /Travel Advisor/
     assert_select "nav[aria-label=Breadcrumb] [aria-current=page]", "Travel Advisor"
     assert_select "article", count: 1
+    assert_select "h2", "Choose where you’re going"
+    assert_select "nav[aria-label=Regions] a[href=?][data-turbo-frame=posts]", "/travel-tips?region=vatican-city", "Vatican City"
+    assert_select "nav[aria-label=Regions] a[aria-current=page]", "All Italy"
     assert_select "article a[href=?]", travel_tip_path(travel_tips(:meet_the_pope))
     assert_select "header nav a[aria-current=page][href=?]", travel_tips_path
+  end
+
+  test "the region bar filters the guides" do
+    get travel_tips_path(region: "vatican-city")
+    assert_response :success
+    assert_select "nav[aria-label=Regions] a[aria-current=page]", "Vatican City"
+    assert_select "article", count: 1
+    assert_select "link[rel=canonical][href=?]", travel_tips_url
+
+    get travel_tips_path(region: "florence")
+    assert_select "article", count: 0
+    assert_select "p", /No guides for Florence yet/
+    assert_select "a[href=?]", travel_tips_path, "See all guides"
+
+    get travel_tips_path(region: "atlantis")
+    assert_select "article", count: 1
   end
 
   test "a guide shows its story, booking buttons and live blog posts" do

@@ -51,4 +51,15 @@ class TravelTipTest < ActiveSupport::TestCase
     assert_nil blog_posts(:papal_tickets).reload.travel_tip
     assert_not PromotedTour.exists?(button.id)
   end
+
+  test "a region is one of the site's regions, or none" do
+    tip = travel_tips(:meet_the_pope)
+    tip.region = ""
+    assert tip.valid?
+    assert_nil tip.region
+    tip.region = "Atlantis"
+    assert_not tip.valid?
+    assert_equal "Rome Day Trips", TravelTip.region_for("rome-day-trips")
+    assert_equal [ tip ], TravelTip.in_region("Vatican City").to_a
+  end
 end

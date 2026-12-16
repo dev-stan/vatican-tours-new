@@ -1,6 +1,7 @@
 <% content_for :title, "Travel Advisor — Vatican Tours Inc" %>
 <% content_for :description, "Smart travel decisions, made simple: find the right destination, plan a trip that fits you and get clear advice on timing, logistics and your options." %>
 
-<%= render "posts/index", posts: @posts, section: "Travel Advisor", cta: "Read the guide",
+<%= render "posts/index", posts: @posts, section: "Travel Advisor", cta: "Read the guide", noun: "guides",
+      regional: true, region: @region, columns: 4,
       heading: safe_join([ "Travel Advisor / ", tag.em("Smart travel decisions, made simple", class: "font-normal") ]),
       intro: "We help you find the right destination for your interests, budget and travel style, plan a trip that fits you - from places to stay to memorable things to do - and make travel decisions easier with clear advice on timing, logistics and your options." %>

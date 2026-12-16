@@ -1,6 +1,8 @@
 papal_tickets:
   title: "Papal Audience Tickets: Skip the Paperwork with Our Help"
   slug: papal-audience-tickets
+  region: Vatican City
+  hero_image_alt: The Pope waving from the popemobile
   excerpt: Papal audience tickets are free but required.
   status: published
   published_at: <%= 2.days.ago.to_fs(:db) %>

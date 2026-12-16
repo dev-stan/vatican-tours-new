@@ -1,0 +1,20 @@
+<%# locals: (heading:, text:) -%>
+<%# The newsletter sign-up under a blog post, with the post's own heading and text. Works like the footer's. %>
+<section class="mt-6 rounded-[18px] border border-line bg-white px-6 py-8 md:px-10" aria-labelledby="post-newsletter-heading" data-controller="newsletter">
+  <h2 id="post-newsletter-heading" class="font-serif text-[clamp(22px,2.4vw,26px)] leading-[1.2] font-medium text-balance"><%= heading %></h2>
+  <p class="mt-2 text-base leading-[1.6] text-pretty text-muted" data-newsletter-target="note"><%= text %></p>
+  <form class="mt-5" data-newsletter-target="form" data-action="newsletter#subscribe">
+    <label for="post-newsletter-email" class="text-[13px] font-semibold">Email address</label>
+    <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+      <input id="post-newsletter-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"
+             class="h-12 w-full min-w-0 rounded-full border border-ink/20 px-5 text-base placeholder:text-faint focus:border-navy focus:outline-none sm:flex-1">
+      <button type="submit" class="h-12 shrink-0 cursor-pointer rounded-full bg-navy px-8 text-base font-medium text-white transition-colors hover:bg-navy-deep">Subscribe</button>
+    </div>
+  </form>
+  <p class="mt-4 flex items-center gap-3 font-serif text-xl italic" role="status" data-newsletter-target="done" hidden>
+    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy text-white not-italic" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
+    </span>
+    Grazie! Your first letter is on its way.
+  </p>
+</section>

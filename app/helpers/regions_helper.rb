@@ -46,12 +46,14 @@ module RegionsHelper
 
   # The region bar atop each region page: "All Italy" (the home page's region cards) first, then [label, path] for
   # every region with a page, in the home page's order. Upcoming regions, with no page yet, are left out.
-  def region_nav
+  # Given a block, each region links where the block says instead (it gets the region's name), and "All Italy" to
+  # `all_path`: the Travel Advisor uses that to filter its guides.
+  def region_nav(all_path = root_path(anchor: "tours"))
     regions = PagesController.display_regions.filter_map do |name|
       page = RegionPage.for_region(name)
-      [ name.gsub(" and ", " & "), region_path(page) ] if page
+      [ name.gsub(" and ", " & "), block_given? ? yield(name) : region_path(page) ] if page
     end
-    [ [ "All Italy", root_path(anchor: "tours") ], *regions ]
+    [ [ "All Italy", all_path ], *regions ]
   end
 
   # A region page link; one not written yet (null or empty in the page's file) points nowhere for now.

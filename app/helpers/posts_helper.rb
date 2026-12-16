@@ -35,7 +35,11 @@ module PostsHelper
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: post_breadcrumbs(post).each_with_index.map { |(name, url), i| { "@type": "ListItem", position: i + 1, name:, item: url } }
     }
+    faqs = post.try(:faq_entries).presence&.then do |entries|
+      { "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: entries.map { |q, a| { "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } } } }
+    end
     # to_json escapes <, > and &, so the JSON can't close the script tag.
-    tag.script([ article, breadcrumbs ].to_json.html_safe, type: "application/ld+json")
+    tag.script([ article, breadcrumbs, faqs ].compact.to_json.html_safe, type: "application/ld+json")
   end
 end

@@ -2,6 +2,7 @@
 class TravelTip < ApplicationRecord
   include Publishable
   include PromotesTours
+  include Regional
 
   # Tour pages that list this post under "Further reading".
   has_many :planning_articles, as: :article, dependent: :destroy

@@ -1,5 +1,12 @@
-<%# locals: (posts:, section:, heading:, intro:, cta:) -%>
-<%# A section's list page (newsletter, blog, travel tips): breadcrumb, heading, intro and a grid of post cards. %>
+<%# locals: (posts:, section:, heading:, intro:, cta:, noun: "stories", regional: false, region: nil, columns: 3) -%>
+<%# A section's list page (newsletter, blog, travel tips): breadcrumb, heading, intro and a grid of post cards.
+    `regional: true` puts the region pages' bar above the grid, filtering it by ?region= (`region` is the one picked,
+    the controller's job); `columns: 4` makes a denser grid of smaller cards. `noun` names the posts, e.g. "guides". %>
+<% index_path = ->(region = nil) { polymorphic_path(posts.model, region: region&.parameterize) } %>
+<% if regional %>
+  <%# Filtered lists are the same page as far as search engines go %>
+  <% content_for :head, tag.link(rel: "canonical", href: polymorphic_url(posts.model)) %>
+<% end %>
 <%= render "shared/header" %>
 
 <%# Intro %>
@@ -12,13 +19,33 @@
   <p class="mt-5 max-w-[640px] text-[17px] leading-[1.5] text-pretty text-muted"><%= intro %></p>
 </section>
 
-<%# Posts %>
-<section class="mx-auto max-w-[1180px] px-6 pb-28" aria-label="<%= section %>">
-  <% if posts.any? %>
-    <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      <%= render partial: "posts/card", collection: posts, as: :post, locals: { cta: } %>
-    </div>
-  <% else %>
-    <p class="rounded-[18px] bg-surface p-8 text-base text-muted">New stories are on their way. Check back soon.</p>
+<%# Region filter: the region pages' bar, its links swapping just this frame (and the address), so the page keeps its
+    place. Cards and the empty state's links leave the frame. %>
+<%= turbo_frame_tag "posts", target: "_top", data: { turbo_action: "advance" }, class: "block" do %>
+  <% if regional %>
+    <section class="mx-auto mt-2 max-w-[1180px] px-6" aria-labelledby="region-filter-heading">
+      <h2 id="region-filter-heading" class="mb-[18px] font-serif text-[28px] leading-[1.2] font-medium">Choose where you’re going</h2>
+      <%= render "shared/region_nav", links: region_nav(index_path.()) { index_path.(_1) }, current: index_path.(region),
+            link_data: { turbo_frame: "posts" } %>
+    </section>
   <% end %>
-</section>
+
+  <%# Posts %>
+  <section class="mx-auto max-w-[1180px] px-6 pb-28 <%= "pt-10" if regional %>" aria-label="<%= section %>">
+    <% if posts.any? %>
+      <% grid = columns == 4 ? "gap-x-5 gap-y-8 min-[600px]:grid-cols-2 min-[900px]:grid-cols-3 min-[1200px]:grid-cols-4" : "gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" %>
+      <div class="grid <%= grid %>">
+        <%= render partial: "posts/card", collection: posts, as: :post, locals: { cta:, compact: columns == 4 } %>
+      </div>
+    <% else %>
+      <p class="rounded-[18px] bg-surface p-8 text-base text-muted">
+        <% if region %>
+          No <%= noun %> for <%= region.gsub(" and ", " & ") %> yet.
+          <%= link_to "See all #{noun}", index_path.(), class: "underline underline-offset-4 hover:text-navy", data: { turbo_frame: "posts" } %>
+        <% else %>
+          New <%= noun %> are on their way. Check back soon.
+        <% end %>
+      </p>
+    <% end %>
+  </section>
+<% end %>

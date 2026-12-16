@@ -61,6 +61,13 @@
   & .attachment-gallery .attachment__caption { @apply hidden; }
 }
 
+/* The blog post layout: a larger opening paragraph, and captions under photos set small, italic and flush left. */
+.article-body--story {
+  & .trix-content > div:first-child { @apply text-[20px] leading-[1.6] text-ink; }
+  & figure.attachment img { @apply rounded-[12px]; }
+  & .attachment__caption { @apply mt-2 text-left text-[13px] italic; }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

@@ -30,6 +30,14 @@ module Avo::PostResource
     field :meta_description, as: :textarea, hide_on: :index,
           help: "The snippet in Google results, up to 155 characters. Leave blank to use the excerpt."
     field :hero_image, as: :file, is_image: true, hide_on: :index, help: "The large photo behind the title."
+    field :hero_image_alt, as: :text, hide_on: :index, name: "Hero image description",
+          help: "What the photo shows, for screen readers and search engines, e.g. “The Pope waving from the popemobile”."
     field :body, as: :trix, help: "The story. Headings, links, lists and inline photos are all fine."
+  end
+
+  # For Regional posts. section: where the filter is, e.g. "the blog".
+  def region_field(section:)
+    field :region, as: :select, options: Regional::REGIONS.index_by(&:itself), include_blank: "All of Italy",
+          help: "Where the post is filed under #{section}'s region filter. Leave blank for posts about Italy as a whole."
   end
 end

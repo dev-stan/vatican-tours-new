@@ -4,6 +4,7 @@ meet_the_pope:
   excerpt: Wednesday audiences, the Sunday Angelus and free tickets.
   meta_title: "How to Meet the Pope in Rome: Audience, Angelus & Tips"
   meta_description: See Pope Leo XIV in Rome.
+  region: Vatican City
   status: published
   published_at: <%= 5.days.ago.to_fs(:db) %>
 

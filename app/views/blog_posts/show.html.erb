@@ -1,19 +1,92 @@
 <% post_page_meta @post %>
+<% post = @post %>
+<% hero = post.hero_image if post.hero_image.attached? %>
+<% kicker = [ (link_to(post.region.gsub(" and ", " & "), blog_posts_path(region: post.region.parameterize), class: "hover:text-navy-deep") if post.region), *post.topic_list ].compact %>
+<% published, revised = post.published_at.to_date, post.revised_on %>
 
-<%= render "posts/hero", post: @post, kicker: "Blog" %>
-<%= render layout: "posts/story", locals: { post: @post } do %>
-  <%= render "posts/booking", post: @post %>
+<%= render "shared/header" %>
 
-  <%# The travel tips guide this post supports %>
-  <% if (guide = @post.guide) %>
-    <aside class="relative mt-14 rounded-[18px] bg-surface p-6 md:p-8" aria-labelledby="guide-heading">
-      <p class="text-[13px] font-semibold tracking-[.18em] text-navy uppercase">Part of our guide</p>
-      <h2 id="guide-heading" class="mt-3 font-serif text-[26px] leading-[1.15] font-medium text-pretty">
-        <%= link_to guide.title, travel_tip_path(guide), class: "after:absolute after:inset-0 after:rounded-[18px] hover:text-navy" %>
-      </h2>
-      <% if guide.excerpt.present? %>
-        <p class="mt-3 text-[15px] leading-[1.55] text-pretty text-ink/75"><%= guide.excerpt %></p>
-      <% end %>
-    </aside>
+<article>
+  <%# Hero photo, the title card overlapping its foot %>
+  <% if hero %>
+    <div class="<%= ApplicationHelper::INSET_PANEL %>">
+      <%= image_tag hero, alt: post.hero_image_alt.to_s, fetchpriority: "high", decoding: "async",
+            width: hero.metadata["width"], height: hero.metadata["height"],
+            class: "block h-[300px] w-full #{ApplicationHelper::PANEL_RADIUS} object-cover sm:h-[380px] md:h-[440px]" %>
+    </div>
   <% end %>
-<% end %>
+
+  <header class="relative mx-auto max-w-[840px] rounded-t-[18px] bg-white px-6 pt-8 md:px-10 <%= hero ? "-mt-24 md:-mt-28" : "mt-10 md:mt-14" %>">
+    <% if kicker.any? %>
+      <p class="text-[12px] font-semibold tracking-[.16em] text-navy uppercase"><%= safe_join(kicker, " · ") %></p>
+    <% end %>
+    <h1 class="mt-4 font-serif text-[clamp(34px,5vw,52px)] leading-[1.08] font-medium tracking-[-.5px] text-balance"><%= post.title %></h1>
+    <p class="mt-4 text-sm text-muted">
+      <% if revised %>
+        Updated <time datetime="<%= revised.iso8601 %>"><%= revised.strftime("%-d %B %Y") %></time>
+      <% else %>
+        <time datetime="<%= published.iso8601 %>"><%= published.strftime("%-d %B %Y") %></time>
+      <% end %>
+      <span aria-hidden="true" class="mx-1.5 text-faint">·</span><%= post.reading_minutes %> min read
+    </p>
+    <% if hero && post.hero_image_caption.present? %>
+      <p class="mt-3 text-[13px] text-muted italic"><%= post.hero_image_caption %></p>
+    <% end %>
+  </header>
+
+  <div class="mx-auto max-w-[840px] px-6 pb-24 md:px-10">
+    <div class="article-body article-body--story mt-8">
+      <%= post.body %>
+    </div>
+
+    <% if (faqs = post.faq_entries).any? %>
+      <section class="mt-14" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="font-serif text-[clamp(26px,3vw,32px)] leading-[1.15] font-medium">Frequently asked questions</h2>
+        <dl class="mt-6 divide-y divide-line border-y border-line">
+          <% faqs.each do |question, answer| %>
+            <div class="py-5">
+              <dt class="text-base font-semibold"><%= question %></dt>
+              <dd class="mt-2 text-base leading-[1.6] text-pretty text-ink/85"><%= answer %></dd>
+            </div>
+          <% end %>
+        </dl>
+      </section>
+    <% end %>
+
+    <%# The travel tips guide this post supports %>
+    <% if (guide = post.guide) %>
+      <p class="mt-10 text-base leading-[1.6] text-ink/85">
+        Want the bigger picture? Read our guide
+        <%= link_to guide.title, travel_tip_path(guide), class: "underline decoration-1 underline-offset-4 hover:text-navy" %>,
+        or browse more <%= link_to "travel tips", travel_tips_path, class: "underline decoration-1 underline-offset-4 hover:text-navy" %>.
+      </p>
+    <% end %>
+
+    <%# Call to action: its own heading, text and buttons, or else the booking buttons picked in the admin %>
+    <% if post.cta_heading.present? %>
+      <section class="mt-14 rounded-[18px] bg-ink px-6 py-8 text-white md:px-10 md:py-10" aria-labelledby="cta-heading">
+        <h2 id="cta-heading" class="font-serif text-[clamp(24px,2.6vw,30px)] leading-[1.15] font-medium text-balance"><%= post.cta_heading %></h2>
+        <% if post.cta_text.present? %>
+          <p class="mt-3 text-base leading-[1.6] text-pretty text-white/80"><%= post.cta_text %></p>
+        <% end %>
+        <% if (buttons = post.cta_buttons).any? %>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <% buttons.each_with_index do |(label, url), i| %>
+              <%= link_to label, url, class: ["inline-flex min-h-12 items-center rounded-full px-7 text-[15px] font-medium transition-colors",
+                                              i.zero? ? "bg-white text-navy hover:bg-white/90" : "border border-white/35 text-white hover:border-white"] %>
+            <% end %>
+          </div>
+        <% end %>
+      </section>
+    <% else %>
+      <%= render "posts/booking", post: %>
+    <% end %>
+
+    <%= render "posts/newsletter", heading: post.newsletter_heading.presence || "Stay close to Italy",
+          text: post.newsletter_text.presence || "A monthly note with new tours, quieter times to visit and updates to our guides. No spam." %>
+
+    <% if post.footnote.present? %>
+      <p class="mt-8 text-[13px] leading-[1.6] text-pretty text-muted italic"><%= post.footnote %></p>
+    <% end %>
+  </div>
+</article>

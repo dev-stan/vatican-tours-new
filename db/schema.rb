@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_130200) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -61,6 +61,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "travel_tip_id"
+    t.string "region"
+    t.string "topics"
+    t.string "hero_image_caption"
+    t.json "faqs", default: {}, null: false
+    t.string "cta_heading"
+    t.text "cta_text"
+    t.json "cta_links", default: {}, null: false
+    t.string "newsletter_heading"
+    t.text "newsletter_text"
+    t.text "footnote"
+    t.string "hero_image_alt"
+    t.index ["region"], name: "index_blog_posts_on_region"
     t.index ["slug"], name: "index_blog_posts_on_slug", unique: true
     t.index ["status", "published_at"], name: "index_blog_posts_on_status_and_published_at"
     t.index ["travel_tip_id"], name: "index_blog_posts_on_travel_tip_id"
@@ -141,6 +153,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_120000) do
     t.string "promo_title"
     t.text "promo_text"
     t.string "promo_button"
+    t.string "hero_image_alt"
     t.index ["slug"], name: "index_newsletter_articles_on_slug", unique: true
     t.index ["status", "published_at"], name: "index_newsletter_articles_on_status_and_published_at"
     t.index ["tour_id"], name: "index_newsletter_articles_on_tour_id"
@@ -283,6 +296,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_120000) do
     t.string "meta_description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "region"
+    t.string "hero_image_alt"
+    t.index ["region"], name: "index_travel_tips_on_region"
     t.index ["slug"], name: "index_travel_tips_on_slug", unique: true
     t.index ["status", "published_at"], name: "index_travel_tips_on_status_and_published_at"
     t.check_constraint "status IN ('draft', 'published')", name: "travel_tips_status_valid"

@@ -1,6 +1,7 @@
 class BlogPostsController < ApplicationController
   def index
-    @posts = BlogPost.live.with_attached_hero_image
+    @region = BlogPost.region_for(params[:region])
+    @posts = BlogPost.live.in_region(@region).with_attached_hero_image
   end
 
   def show
