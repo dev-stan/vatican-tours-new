@@ -1,0 +1,25 @@
+<%# After the plan-your-trip form. Not for search: noindex, and left out of the sitemap. %>
+<% content_for :title, "Thank you — Vatican Tours Inc" %>
+<% content_for :head, tag.meta(name: "robots", content: "noindex") %>
+<% whatsapp = "https://wa.me/#{ContactHelper::CONTACT_PHONE.delete("^0-9")}" %>
+
+<%= render "shared/header" %>
+
+<%# The GA4 conversion fires only straight after a real request, not on a reload or a direct visit %>
+<%= tag.section class: "mx-auto max-w-[720px] px-6 pt-16 pb-24 text-center md:pt-24",
+      data: ({ controller: "analytics", analytics_event_value: "generate_lead" } if flash[:lead]) do %>
+  <p class="text-[12px] font-semibold tracking-[.16em] text-navy uppercase">Request received</p>
+  <h1 class="mt-3 font-serif text-[clamp(36px,5vw,56px)] leading-[1.05] font-medium tracking-[-.5px] text-balance">Grazie! We’ll be in touch <em class="font-normal">soon</em></h1>
+  <p class="mx-auto mt-5 max-w-[520px] text-[17px] leading-[1.55] text-pretty text-muted">
+    A planner will reply within 1 working day to book your free 15-minute call. If anything comes to mind in the meantime, just message us.
+  </p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <%= link_to whatsapp, target: "_blank", rel: "noopener",
+          data: { controller: "analytics", action: "analytics#track", analytics_event_param: "whatsapp_click" },
+          class: "flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-navy-deep" do %>
+      <%= contact_icon(:chat) %> Message us on WhatsApp
+    <% end %>
+    <%= link_to "Browse our tours", root_path(anchor: "regions"),
+          class: "rounded-full border border-ink/15 bg-white px-6 py-3 text-[15px] font-semibold transition-colors hover:border-ink/40" %>
+  </div>
+<% end %>

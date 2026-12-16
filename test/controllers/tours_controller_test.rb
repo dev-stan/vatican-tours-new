@@ -9,12 +9,24 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ "Age 18+", "Age 6–17", "Age 0–5" ], options["guests"].map { |ticket| ticket["ages"] }
     assert_equal [ 390_00 ], options["private"]["tiers"].map { |tier| tier["price_cents"] }
 
-    departure_ids = options.slice("group", "private").values.flat_map { |kind| kind["departures"].values.flatten.map { |departure| departure["id"] } }
+    departure_ids = options["group"]["departures"].values.flatten.map { |departure| departure["id"] }
     assert_includes departure_ids, departures(:group_open).id
-    assert_includes departure_ids, departures(:private_open).id
+    assert_not_includes departure_ids, departures(:private_open).id
     assert_not_includes departure_ids, departures(:group_closed).id
     assert_not_includes departure_ids, departures(:group_tomorrow_within_cutoff).id
     assert_not_includes departure_ids, departures(:food_private_open).id
+  end
+
+  test "private tours offer every day from the booking cutoff to a year ahead, with no set start times" do
+    travel_to Time.zone.local(2026, 12, 15, 15, 30) do
+      get tour_path(tours(:ancient_rome))
+    end
+
+    options = JSON.parse(css_select("[data-controller=booking]").first["data-booking-options-value"])
+    assert_equal tours(:ancient_rome).id, options["tour_id"]
+    assert_equal [ "2026-12-16", "2027-12-15", "2026-12-16T15:30" ], options["private"].values_at("first_date", "last_date", "earliest")
+    assert_nil options["private"]["departures"]
+    assert_select "label[for=booking-time]", "Choose your starting time"
   end
 
   test "tour page shows the tour's own content" do
@@ -111,7 +123,8 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
   test "tour page uses one accent colour: a plain header and no region colour" do
     get tour_path(tours(:ancient_rome))
 
-    assert_select "header.bg-white nav a.bg-navy[href=?]", contact_path
+    assert_select "header.bg-white nav a[href=?]", contact_path
+    assert_select "header .bg-navy", 0
     assert_select "[style*='--region']", 0
   end
 

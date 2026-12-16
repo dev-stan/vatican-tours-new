@@ -29,6 +29,31 @@ class BookingsControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ 5, 390_00 ], Booking.last.values_at(:guests, :total_cents)
   end
 
+  test "requests a private tour on any day at the guest's own starting time" do
+    date = 5.days.from_now.to_date
+    assert_difference -> { Departure.count } do
+      book(departure: nil, tour_id: tours(:ancient_rome).id, date: date.iso8601, time: "14:45",
+           tickets: { ticket_types(:private_group).id => 1 }, guests: 3)
+    end
+
+    assert_response :see_other
+    booking = Booking.last
+    assert booking.departure.kind_private?
+    assert_equal Time.zone.local(date.year, date.month, date.day, 14, 45), booking.departure.starts_at
+    assert_equal [ 3, 390_00 ], booking.values_at(:guests, :total_cents)
+  end
+
+  test "refuses a private request without a valid starting time" do
+    [ "", "25:00", "noon" ].each do |time|
+      assert_no_difference [ "Booking.count", "Departure.count" ] do
+        book(departure: nil, tour_id: tours(:ancient_rome).id, date: 5.days.from_now.to_date.iso8601, time: time,
+             tickets: { ticket_types(:private_group).id => 1 }, guests: 3)
+      end
+      assert_response :unprocessable_entity
+      assert_match "Please choose a date and starting time.", response.body
+    end
+  end
+
   test "streams the refusal into the booking card" do
     assert_no_difference -> { Booking.count } do
       book(departure: departures(:group_nearly_full), tickets: { ticket_types(:adult).id => 3 })

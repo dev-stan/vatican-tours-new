@@ -67,15 +67,24 @@ class Tour < ApplicationRecord
   scope :by_code, -> { order(Arel.sql("tours.code IS NULL"), :code, :id) }
   # "Private Tours" / "Small Group": the tour sells tickets of that kind.
   scope :offering, ->(kind) { where(id: TicketType.where(kind: kind).select(:tour_id)) }
-  # "Group size N": a departure that can still be booked has N seats free.
-  scope :with_seats_for, ->(guests) { where(id: Departure.bookable.with_seats(guests).select(:tour_id)) }
+  # "Group size N": a group departure that can still be booked has N seats free, or (private tours having no set
+  # start times) a private ticket takes a party of N. `kind` narrows it to one of the two.
+  scope :with_seats_for, ->(guests, kind = nil) {
+    group = where(id: Departure.bookable.for_kind("group").with_seats(guests).select(:tour_id))
+    party_fits = where(id: TicketType.for_kind("private").where("max_guests IS NULL OR max_guests >= ?", guests).select(:tour_id))
+    case kind.to_s
+    when "group" then group
+    when "private" then party_fits
+    else group.or(party_fits)
+    end
+  }
 
   # Listing-page filters. Every condition is a subquery on tours.id, so no duplicates.
   # A class method, not a scope: Relation#filter is Enumerable's, so call it as Tour.filter(...).
   def self.filter(tags: [], kind: nil, group_size: nil)
     relation = published.tagged_with(*Array(tags))
     relation = relation.offering(kind) if kind.present?
-    relation = relation.with_seats_for(group_size.to_i) if group_size.to_i.positive?
+    relation = relation.with_seats_for(group_size.to_i, kind) if group_size.to_i.positive?
     relation
   end
 

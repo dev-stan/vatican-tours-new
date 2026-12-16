@@ -44,15 +44,14 @@ module RegionsHelper
     end.compact)
   end
 
-  # The region bar atop each region page: [label, path] for every region with a page, in the home page's order.
-  # Upcoming regions are listed too, with no path until their page exists.
+  # The region bar atop each region page: "All Italy" (the home page's region cards) first, then [label, path] for
+  # every region with a page, in the home page's order. Upcoming regions, with no page yet, are left out.
   def region_nav
-    PagesController.display_regions.filter_map do |name|
+    regions = PagesController.display_regions.filter_map do |name|
       page = RegionPage.for_region(name)
-      next unless page || PagesController::UPCOMING_REGIONS.key?(name)
-
-      [ name.gsub(" and ", " & "), page && region_path(page) ]
+      [ name.gsub(" and ", " & "), region_path(page) ] if page
     end
+    [ [ "All Italy", root_path(anchor: "tours") ], *regions ]
   end
 
   # A region page link; one not written yet (null or empty in the page's file) points nowhere for now.

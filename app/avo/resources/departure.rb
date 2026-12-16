@@ -12,8 +12,8 @@ class Avo::Resources::Departure < Avo::BaseResource
     field :kind, as: :select, options: ::Departure.kinds.keys.index_by(&:humanize), format_display_using: -> { value.to_s.humanize }
     field :starts_at, as: :date_time, help: "Rome time.", sortable: true
     field :status, as: :select, options: ::Departure.statuses.keys.index_by(&:humanize), format_display_using: -> { value.to_s.humanize },
-          help: "Closed departures can't be booked on the site."
-    field :capacity, as: :number, help: "Seats for a group departure. A private departure is one slot: use 1."
+          help: "Closed departures can't be booked on the site. Close a private one to refuse that time."
+    field :capacity, as: :number, help: "Seats for a group departure. Private departures are made when a guest asks for a time, one slot per party."
     field :seats_booked, as: :number,
           help: "Kept up to date by bookings. Raise it by hand only to hold seats sold outside the site."
     field "Seats left", as: :number, only_on: [ :index, :show ] do

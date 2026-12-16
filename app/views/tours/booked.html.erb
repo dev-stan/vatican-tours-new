@@ -30,7 +30,7 @@
 
 <% details = [
   { label: "Date", value: @departure.starts_at.strftime("%A, %B %-d") },
-  { label: "Start time", value: @departure.starts_at.strftime("%-l:%M %p") },
+  { label: private_tour ? "Preferred start time" : "Start time", value: @departure.starts_at.strftime("%-l:%M %p") },
   { label: "Tour type", value: private_tour ? "Private" : "Small Group" },
   { label: "Guests", value: guests },
   { label: "Requested by", value: @booking.name },

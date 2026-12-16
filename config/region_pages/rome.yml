@@ -22,7 +22,8 @@ stats:
   - { value: "From %{from_price}", note: Per person on a group tour }
   - { value: "%{hours}", note: From an evening walk to the whole city }
   - { value: Group or private, note: "On foot, by car or by golf cart" }
-see_all: See all %{count} Rome tours
+see_all: Choose from %{count} Rome tours
+plan_label: Let us help customise your visit
 
 tours_title: All Rome tours
 tours_intro: Group prices are per person; private prices are for your whole party. Every card links to the full tour page.

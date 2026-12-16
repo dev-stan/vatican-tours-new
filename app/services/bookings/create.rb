@@ -6,6 +6,10 @@ module Bookings
   #
   # A private booking passes one private ticket plus `guests:`, the party size. Private tours priced by
   # party size have a ticket per size, and the booking must use the one for its party.
+  #
+  # Private tours have no set start times: pass `tour:` and the guest's `starts_at:` in place of `departure:`.
+  # The private departure at that time is found or made, and grows if another party already asked for it,
+  # as each private party gets its own guide. A manager can close it in the admin to refuse that time.
   # Returns a Result; check `success?`, then use `booking`, or `error` and `message`.
   class Create
     MESSAGES = {
@@ -15,7 +19,10 @@ module Bookings
       invalid_tickets: "Please choose valid tickets for this departure.",
       adult_required: "Group bookings need at least one adult.",
       party_too_large: "This party is too large for the private tour.",
-      invalid_contact: "Please check your contact details."
+      invalid_contact: "Please check your contact details.",
+      no_start_time: "Please choose a date and starting time.",
+      too_far_ahead: "Private tours can be requested up to a year ahead.",
+      time_unavailable: "This starting time isn't available. Please choose another."
     }.freeze
 
     Result = Data.define(:booking, :error, :message) do
@@ -33,8 +40,10 @@ module Bookings
 
     def self.call(...) = new(...).call
 
-    def initialize(departure:, tickets:, name:, email:, phone: nil, guests: nil)
+    def initialize(tickets:, name:, email:, departure: nil, tour: nil, starts_at: nil, phone: nil, guests: nil)
       @departure = departure
+      @tour = tour
+      @starts_at = starts_at
       @quantities = tickets.to_h.transform_keys(&:to_i).transform_values(&:to_i).reject { |_, qty| qty <= 0 }
       @contact = { name: name, email: email, phone: phone.presence }
       @private_party_size = guests.to_i
@@ -44,14 +53,20 @@ module Bookings
       booking = Booking.transaction do
         # SQLite: the transaction opens as BEGIN IMMEDIATE, so this connection already holds the
         # database write lock and lock! just reloads fresh counts. On Postgres it is SELECT ... FOR UPDATE.
+        # A private departure made here goes again if the booking is refused.
+        on_request = @departure.nil?
+        @departure ||= requested_private_departure
         @departure.lock!
-        refuse!(:closed) if @departure.status_closed?
+        refuse!(on_request ? :time_unavailable : :closed) if @departure.status_closed?
         refuse!(:too_late) if @departure.too_late_to_book?
 
         lines = ticket_lines
         guests = party_size(lines)
         seats = @departure.kind_private? ? 1 : guests
-        refuse!(:sold_out) if seats > @departure.seats_left
+        if seats > @departure.seats_left
+          refuse!(:sold_out) unless on_request
+          @departure.update!(capacity: @departure.seats_booked + seats)
+        end
 
         booking = Booking.new(@contact.merge(
           tour_id: @departure.tour_id, departure: @departure, guests: guests,
@@ -74,6 +89,14 @@ module Bookings
     private
       def refuse!(...)
         raise Refused.new(...)
+      end
+
+      def requested_private_departure
+        refuse!(:no_start_time) unless @tour && @starts_at
+        refuse!(:too_late) if @starts_at <= Departure.booking_cutoff
+        refuse!(:too_far_ahead) if @starts_at > Departure::PRIVATE_BOOKING_HORIZON.from_now.end_of_day
+
+        Departure.find_or_create_by!(tour: @tour, kind: "private", starts_at: @starts_at) { |departure| departure.capacity = 1 }
       end
 
       # Snapshot of the prices at booking time, so later price changes don't touch the booking.

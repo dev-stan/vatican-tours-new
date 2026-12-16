@@ -20,19 +20,14 @@
 
 <%= render "shared/header" %>
 
-<%# Every region page, one tap away; the current one filled navy. Upcoming regions show without a link. %>
+<%# All Italy, then every region page, one tap away; the current one filled navy. %>
 <nav aria-label="Regions" class="mx-auto max-w-[1180px] px-6">
   <ul class="no-scrollbar scroll-fade -mx-6 flex gap-2 overflow-x-auto px-6 py-1" data-controller="scroll-fade">
     <% region_nav.each do |label, path| %>
       <li class="shrink-0">
-        <% if path %>
-          <%= link_to label, path,
-                class: "block rounded-full border border-black/[.09] bg-white px-4 py-2 text-[13px] font-medium whitespace-nowrap transition hover:border-black/20 aria-[current=page]:border-navy aria-[current=page]:bg-navy aria-[current=page]:text-white",
-                aria: { current: ("page" if path == region_path(page)) } %>
-        <% else %>
-          <%# An upcoming region: shown in the bar, but no page to link to yet %>
-          <span class="block rounded-full border border-black/[.09] bg-white px-4 py-2 text-[13px] font-medium whitespace-nowrap"><%= label %></span>
-        <% end %>
+        <%= link_to label, path,
+              class: "block rounded-full border border-black/[.09] bg-white px-4 py-2 text-[13px] font-medium whitespace-nowrap transition hover:border-black/20 aria-[current=page]:border-navy aria-[current=page]:bg-navy aria-[current=page]:text-white",
+              aria: { current: ("page" if path == region_path(page)) } %>
       </li>
     <% end %>
   </ul>
@@ -80,6 +75,27 @@
       </li>
     <% end %>
   </ul>
+
+  <%# Banner: browse the tours below, or ask us to plan something private. Same on every region page for now, so it
+      says Italy. Laid out like the home page's banner. %>
+  <%# TODO: swap in planning_italy.webp once it's added to app/assets/images %>
+  <div class="mt-10 grid overflow-hidden rounded-[18px] bg-navy text-white md:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)]">
+    <%= image_tag "hero-images/tuscany.webp", alt: "", loading: "lazy", decoding: "async", class: "h-36 w-full object-cover md:h-full" %>
+    <div class="flex flex-col gap-6 px-6 py-7 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+      <div>
+        <p class="text-[13px] font-semibold tracking-[.16em] text-white/90 uppercase">Tours and private planning</p>
+        <h2 class="mt-2 max-w-[600px] font-serif text-[clamp(22px,2.3vw,28px)] leading-[1.2] font-medium text-balance">
+          Choose from tours and experiences below <em class="font-normal text-[#a9c4e4]">or</em> let us help plan your customized days in Italy.
+        </h2>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-3 lg:flex-col lg:items-stretch">
+        <a href="#tours" class="flex h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-medium text-navy transition-colors hover:bg-white/90">
+          Browse all tours <span aria-hidden="true">→</span>
+        </a>
+        <%= link_to "Let’s start planning", plan_path, class: "flex h-11 items-center justify-center rounded-full border border-white/50 px-6 text-[15px] font-medium transition-colors hover:border-white hover:bg-white hover:text-navy" %>
+      </div>
+    </div>
+  </div>
 
   <%# Tours, in groups; the category bar and travellers picker filter and reprice every group %>
   <section id="tours" class="<%= section_class %> scroll-mt-4" aria-labelledby="tours-heading"

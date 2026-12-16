@@ -113,15 +113,22 @@ class TourTest < ActiveSupport::TestCase
     assert_equal [ tours(:ancient_rome), tours(:food_tour) ].sort, Tour.filter(kind: "private").sort
   end
 
-  test "filter by group size uses seats left on bookable departures" do
-    # Ancient Rome group_open has 12 free; food tour has only a private slot (1 seat).
+  test "filter by group size uses seats left on bookable group departures" do
+    # Ancient Rome group_open has 12 free; its private tour takes 8, the food tour's 6.
     assert_equal [ tours(:ancient_rome) ], Tour.filter(group_size: 12).to_a
     assert_empty Tour.filter(group_size: 13)
 
     departures(:group_open).update!(seats_booked: 11)
     # group_tomorrow_within_cutoff has 12 seats but can no longer be booked.
     assert_empty Tour.filter(group_size: 12)
-    assert_equal [ tours(:ancient_rome) ], Tour.filter(group_size: 2).to_a
+    assert_equal [ tours(:ancient_rome) ], Tour.filter(kind: "group", group_size: 2).to_a
+  end
+
+  test "filter by group size takes private tours the party fits, whatever their departures" do
+    Departure.where(kind: "private").delete_all
+    assert_equal [ tours(:ancient_rome), tours(:food_tour) ].sort, Tour.filter(kind: "private", group_size: 6).sort
+    assert_equal [ tours(:ancient_rome) ], Tour.filter(kind: "private", group_size: 7).to_a
+    assert_empty Tour.filter(kind: "private", group_size: 9)
   end
 
   test "filter by group size ignores closed and past departures" do

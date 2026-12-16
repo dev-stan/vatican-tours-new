@@ -104,6 +104,45 @@ class Bookings::CreateTest < ActiveSupport::TestCase
     assert_equal :sold_out, book(departure: departure, tickets: { ticket_types(:private_group).id => 1 }, guests: 2).error
   end
 
+  test "a private tour can be requested at any time, and two parties can ask for the same one" do
+    starts_at = 5.days.from_now.change(hour: 16, min: 15)
+    request = ->(guests) { book(departure: nil, tour: tours(:ancient_rome), starts_at:, tickets: { ticket_types(:private_group).id => 1 }, guests:) }
+
+    first = request.(4)
+    assert first.success?
+    departure = first.booking.departure
+    assert departure.kind_private?
+    assert_equal starts_at, departure.starts_at
+    assert_equal [ 1, 1 ], departure.values_at(:capacity, :seats_booked)
+
+    second = request.(2)
+    assert second.success?
+    assert_equal departure, second.booking.departure
+    assert_equal [ 2, 2 ], departure.reload.values_at(:capacity, :seats_booked)
+  end
+
+  test "a private request at an existing departure's time uses it, and a closed one refuses the time" do
+    departure = departures(:private_open)
+    result = book(departure: nil, tour: departure.tour, starts_at: departure.starts_at, tickets: { ticket_types(:private_group).id => 1 }, guests: 2)
+    assert_equal departure, result.booking.departure
+
+    departure.update!(status: "closed")
+    result = book(departure: nil, tour: departure.tour, starts_at: departure.starts_at, tickets: { ticket_types(:private_group).id => 1 }, guests: 2)
+    assert_equal :time_unavailable, result.error
+  end
+
+  test "a private request must be after the booking cutoff and within a year, and leaves nothing behind when refused" do
+    request = ->(starts_at, guests: 2, **options) { book(departure: nil, tour: tours(:ancient_rome), starts_at:, tickets: { ticket_types(:private_group).id => 1 }, guests:, **options) }
+
+    assert_no_difference -> { Departure.count } do
+      assert_equal :too_late, request.(20.hours.from_now).error
+      assert_equal :too_far_ahead, request.(13.months.from_now).error
+      assert_equal :no_start_time, request.(nil).error
+      assert_equal :party_too_large, request.(5.days.from_now, guests: 9).error
+      assert_equal :invalid_contact, request.(5.days.from_now, email: "nope").error
+    end
+  end
+
   test "private booking respects the party size limit and needs a party size" do
     departure = departures(:private_open)
     assert_equal :party_too_large, book(departure: departure, tickets: { ticket_types(:private_group).id => 1 }, guests: 9).error

@@ -132,32 +132,32 @@
           </div>
         </section>
       <% end %>
+
+      <%# What you'll see on the route %>
+      <% if @tour.route_stops.any? %>
+        <section class="<%= section_class %>" aria-labelledby="route-heading">
+          <h2 id="route-heading" class="<%= heading_class %>">What you’ll see on the route</h2>
+          <ol class="mt-4 max-w-[720px] space-y-3">
+            <% @tour.route_stops.each.with_index(1) do |stop, number| %>
+              <li class="flex gap-4">
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-stepper text-sm font-semibold" aria-hidden="true"><%= number %></span>
+                <div class="pt-1">
+                  <h3 class="text-base font-semibold"><span class="sr-only">Stop <%= number %>: </span><%= stop.title %></h3>
+                  <% if stop.body.present? %>
+                    <p class="mt-1 text-[15px] leading-[1.55] text-muted"><%= stop.body %></p>
+                  <% end %>
+                </div>
+              </li>
+            <% end %>
+          </ol>
+        </section>
+      <% end %>
     </div>
 
     <% if @booking_options %>
       <%= render "tours/booking_card", tour: @tour, quote: reviews.first %>
     <% end %>
   </div>
-
-  <%# What you'll see on the route %>
-  <% if @tour.route_stops.any? %>
-    <section class="<%= section_class %>" aria-labelledby="route-heading">
-      <h2 id="route-heading" class="<%= heading_class %>">What you’ll see on the route</h2>
-      <ol class="mt-4 max-w-[720px] space-y-3">
-        <% @tour.route_stops.each.with_index(1) do |stop, number| %>
-          <li class="flex gap-4">
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-stepper text-sm font-semibold" aria-hidden="true"><%= number %></span>
-            <div class="pt-1">
-              <h3 class="text-base font-semibold"><span class="sr-only">Stop <%= number %>: </span><%= stop.title %></h3>
-              <% if stop.body.present? %>
-                <p class="mt-1 text-[15px] leading-[1.55] text-muted"><%= stop.body %></p>
-              <% end %>
-            </div>
-          </li>
-        <% end %>
-      </ol>
-    </section>
-  <% end %>
 
   <%# What travellers say %>
   <% if reviews.any? %>

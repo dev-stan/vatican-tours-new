@@ -1,6 +1,8 @@
 class Departure < ApplicationRecord
   # Bookings close this long before the start time.
   BOOKING_CUTOFF = 1.day
+  # Private tours have no set start times: the guest asks for any day up to this far ahead, at a time of their choosing.
+  PRIVATE_BOOKING_HORIZON = 1.year
 
   belongs_to :tour
   has_many :bookings, dependent: :restrict_with_error

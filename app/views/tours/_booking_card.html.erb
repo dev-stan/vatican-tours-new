@@ -72,9 +72,23 @@
       <div class="mt-1 grid grid-cols-7" data-booking-target="days"></div>
     </div>
 
-    <%# Start times %>
-    <p id="times-label" class="mt-5 text-sm font-semibold">Start time</p>
-    <div class="mt-2 space-y-2" role="group" aria-labelledby="times-label" data-booking-target="slots"></div>
+    <%# Group start times: the departures on the chosen day %>
+    <div data-booking-target="slotsField">
+      <p id="times-label" class="mt-5 text-sm font-semibold">Start time</p>
+      <div class="mt-2 space-y-2" role="group" aria-labelledby="times-label" data-booking-target="slots"></div>
+    </div>
+
+    <%# Private tours have no set start times: the guest asks for their own %>
+    <div data-booking-target="timeField" hidden>
+      <label for="booking-time" class="mt-5 block text-sm font-semibold">Choose your starting time</label>
+      <div class="relative mt-2">
+        <input type="time" id="booking-time" step="900" aria-describedby="booking-time-note"
+               class="h-12 w-full cursor-pointer rounded-[10px] border border-line bg-white pr-4 pl-11 text-[15px] outline-none transition-colors hover:border-ink/40 focus:border-ink/60"
+               data-booking-target="time" data-action="input->booking#selectTime change->booking#selectTime">
+        <svg class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4v4.3l2.6 1.6"/></svg>
+      </div>
+      <p id="booking-time-note" class="mt-2 text-[13px] text-muted" aria-live="polite" data-booking-target="timeNote"></p>
+    </div>
 
     <button type="button" class="mt-5 h-[52px] w-full cursor-pointer rounded-full bg-navy text-base text-white transition-colors hover:bg-navy-deep disabled:cursor-default disabled:opacity-40"
             data-booking-target="bookButton" data-action="booking#book">Book Now</button>
@@ -119,7 +133,7 @@
     <%# One review beside the booking button %>
     <% if quote %>
       <figure class="mt-5 border-t border-line pt-4">
-        <blockquote class="font-serif text-[17px] leading-[1.45]">“<%= quote.body.truncate(140, separator: " ") %>”</blockquote>
+        <blockquote class="font-serif text-[17px] leading-[1.45]">“<%= quote.body %>”</blockquote>
         <figcaption class="mt-2 text-[13px] text-muted"><%= [ quote.author_name, quote.author_origin.presence ].compact.join(", ") %></figcaption>
       </figure>
     <% end %>

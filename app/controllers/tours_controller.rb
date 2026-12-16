@@ -35,15 +35,18 @@ class ToursController < ApplicationController
       { guests:, children: params[:children].to_i.clamp(0, guests - 1) }
     end
 
-    # Everything the booking card needs: ticket prices per kind the tour sells and the bookable departures,
-    # grouped by Rome date. Party-size checks against seats_left happen in the browser and again in Bookings::Create.
+    # Everything the booking card needs: ticket prices per kind the tour sells, the bookable group departures
+    # grouped by Rome date, and the days a private tour can be asked for. Private tours have no set start times:
+    # any day from the booking cutoff to a year ahead, at the guest's own time, no earlier than `earliest`
+    # (Rome wall-clock time, compared as text in the browser). Party-size checks against seats_left happen in
+    # the browser and again in Bookings::Create.
     # `guests` are the steppers: the group tickets, or a single "Guest" for a private-only tour.
     def booking_options(tour, group_tickets, private_tickets)
-      departures = tour.departures.bookable.chronological.group_by(&:kind)
+      departures = tour.departures.bookable.for_kind("group").chronological.group_by(&:kind)
       guests = group_tickets.map { |ticket| { id: ticket.id, name: ticket.name, ages: ticket.age_label, price_cents: ticket.price_cents, adult: ticket.adult? } }
       guests = [ { id: 0, name: "Guest", ages: nil, price_cents: 0, adult: true } ] if guests.empty?
 
-      options = { guests: guests }
+      options = { tour_id: tour.id, guests: guests }
       if group_tickets.any?
         options[:group] = {
           max_guests: departures.fetch("group", []).map(&:capacity).max || 1,
@@ -54,7 +57,9 @@ class ToursController < ApplicationController
         options[:private] = {
           tiers: private_tickets.map { |ticket| { ticket_id: ticket.id, max_guests: ticket.max_guests, price_cents: ticket.price_cents } },
           max_guests: private_tickets.last.max_guests,
-          departures: departure_days(departures["private"])
+          first_date: Departure.booking_cutoff.to_date.iso8601,
+          last_date: Departure::PRIVATE_BOOKING_HORIZON.from_now.to_date.iso8601,
+          earliest: Departure.booking_cutoff.strftime("%Y-%m-%dT%H:%M")
         }
       end
       options

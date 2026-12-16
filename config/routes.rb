@@ -15,8 +15,11 @@ Rails.application.routes.draw do
 
   get "about" => "pages#about", as: :about
   get "privacy" => "pages#privacy", as: :privacy
-  # Tailor-made private trips; linked from the home page banner, not the header (yet).
-  get "plan-your-trip" => "pages#plan", as: :plan
+  # Trip planning. Its one address is /plan-your-trip/ with the slash (plan_path writes it; the page 301s there).
+  get "plan-your-trip" => "pages#plan", as: :plan, trailing_slash: true
+  post "plan-your-trip/request" => "trip_requests#create", as: :trip_requests
+  get "plan-your-trip/thank-you" => "trip_requests#thanks", as: :plan_thanks
+  get "sitemap.xml" => "sitemaps#show", as: :sitemap, defaults: { format: :xml }
   resource :contact, only: %i[show create]
 
   # The travel newsletter: /newsletter and /newsletter/<slug>.

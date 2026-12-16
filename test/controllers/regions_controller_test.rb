@@ -53,14 +53,21 @@ class RegionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#reviews", text: /#{rating}/
   end
 
-  test "the region bar links every region page and marks the current one" do
+  test "the region bar links All Italy and every region page, and marks the current one" do
     get "/vatican-tours"
-    assert_select "nav[aria-label=Regions] a", RegionPage.all.size
+    assert_select "nav[aria-label=Regions] a", RegionPage.all.size + 1
+    assert_select "nav[aria-label=Regions] li:first-child a[href='/#tours']:not([aria-current])", "All Italy"
     assert_select "nav[aria-label=Regions] a[aria-current=page][href='/vatican-tours']", "Vatican City"
     assert_select "nav[aria-label=Regions] a[href='/naples-pompeii-amalfi-coast-tours']", "Naples, Pompeii & Amalfi Coast"
-    assert_select "nav[aria-label=Regions] li span", "Emilia-Romagna & Bologna"
-    labels = css_select("nav[aria-label=Regions] li").map { _1.text.strip }
-    assert_equal "Emilia-Romagna & Bologna", labels[labels.index("Umbria") + 1]
+    assert_select "nav[aria-label=Regions] li span", 0
+    assert_select "nav[aria-label=Regions]", text: /Emilia-Romagna/, count: 0
+  end
+
+  test "every region page has the tours and private planning banner" do
+    get "/vatican-tours"
+    assert_select "p", "Tours and private planning"
+    assert_select "a[href='#tours']", /Browse all tours/
+    assert_select "a[href=?]", plan_path, "Let’s start planning"
   end
 
   test "links to pages not written yet point nowhere" do

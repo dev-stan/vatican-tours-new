@@ -48,4 +48,33 @@ class BookingTest < ApplicationSystemTestCase
     assert_button "9:00 AM"
     assert_button "10:30 AM Only 2 left", disabled: true
   end
+
+  test "requesting a private tour on any day at the guest's own starting time" do
+    Departure.where(kind: "private").delete_all
+    visit tour_path(tours(:ancient_rome))
+    within("aside") { click_on "Private" }
+
+    assert_no_text "Start time"
+    assert_button "Book Now", disabled: true
+
+    # Any day is open, not just ones with departures.
+    date = 10.days.from_now.to_date
+    find("[data-booking-target=dateToggle]").click
+    click_on "Next month" if date.month != Date.current.month
+    find("button[data-date='#{date.iso8601}']").click
+
+    time = find_field("Choose your starting time")
+    execute_script("arguments[0].value = '14:30'; arguments[0].dispatchEvent(new Event('input', { bubbles: true }))", time)
+    fill_in_details
+
+    assert_enqueued_emails 2 do
+      click_on "Request Booking · €390"
+      assert_text "Thank You"
+    end
+
+    booking = Booking.last
+    assert booking.departure.kind_private?
+    assert_equal Time.zone.local(date.year, date.month, date.day, 14, 30), booking.departure.starts_at
+    assert_text "2:30 PM"
+  end
 end

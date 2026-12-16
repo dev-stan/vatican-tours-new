@@ -6,14 +6,16 @@ const FEW_LEFT = 4
 const CLOCK_ICON = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4v4.3l2.6 1.6"/></svg>`
 
 // Tour page booking card: group/private toggle (for tours selling both), guest steppers, a calendar (opened from the
-// "Preferred date" field, closed again once a day is picked) and start times built from
-// the tour's bookable departures, and a running total. Book Now expands the contact form, which Turbo
+// "Preferred date" field, closed again once a day is picked) and a running total. Group tours offer the start times
+// of their bookable departures; private tours have none set: every day in range is open and the guest
+// chooses their own starting time. Book Now expands the contact form, which Turbo
 // submits to BookingsController. On wide screens the card sticks like Airbnb's: a card taller than
 // the window scrolls until its bottom is in view, then holds there.
 export default class extends Controller {
   static targets = [
     "card", "mode", "fromPrice", "count", "step", "note",
-    "dateToggle", "calendar", "month", "prev", "next", "days", "dateLabel", "slots", "total", "totalLabel",
+    "dateToggle", "calendar", "month", "prev", "next", "days", "dateLabel", "slotsField", "slots",
+    "timeField", "time", "timeNote", "total", "totalLabel",
     "bookButton", "details", "form", "fields", "name", "submitTotal",
     "bar", "barTotal", "barDate"
   ]
@@ -28,6 +30,8 @@ export default class extends Controller {
     this.month = firstOfMonth(this.today)
     this.date = null
     this.departure = null
+    // The private tour's starting time, "HH:MM"; the field keeps it when Turbo restores the page from cache.
+    this.time = this.hasTimeTarget ? this.timeTarget.value : ""
     this.calendarOpen = false
 
     // A page restored from Turbo's cache may still have the form open, or busy from the last submit.
@@ -123,8 +127,13 @@ export default class extends Controller {
     this.render()
   }
 
+  selectTime(event) {
+    this.time = event.currentTarget.value
+    this.render()
+  }
+
   book() {
-    if (!this.departure) return
+    if (!this.canBook) return
     this.detailsTarget.inert = false
     this.detailsTarget.dataset.expanded = ""
     this.bookButtonTarget.hidden = true
@@ -169,7 +178,10 @@ export default class extends Controller {
 
     this.renderCalendar()
     this.renderCalendarState()
-    this.renderSlots()
+    this.slotsFieldTarget.hidden = !group
+    this.timeFieldTarget.hidden = group
+    if (group) this.renderSlots()
+    else this.renderTime()
     this.renderSummary()
     this.renderFields()
   }
@@ -178,8 +190,9 @@ export default class extends Controller {
     const year = this.month.getFullYear()
     const month = this.month.getMonth()
     const thisMonth = firstOfMonth(this.today)
-    const lastDay = Object.keys(this.departures).sort().at(-1)
-    const lastMonth = lastDay ? firstOfMonth(parseDate(lastDay)) : thisMonth
+    const lastMonth = this.lastDay ? firstOfMonth(parseDate(this.lastDay)) : thisMonth
+    // Every private day is open, so only group departures mark theirs with a dot.
+    const dot = this.mode === "group" ? `<span class="mt-[3px] size-1 rounded-full bg-navy group-aria-pressed:invisible"></span>` : ""
 
     this.monthTarget.textContent = this.month.toLocaleDateString("en-US", { month: "long", year: "numeric" })
     this.prevTarget.disabled = this.month <= thisMonth
@@ -205,7 +218,7 @@ export default class extends Controller {
         data-action="booking#selectDate" data-date="${formatDate(day)}" aria-pressed="${selected}"
         aria-label="${day.toLocaleDateString("en-US", DAY_LABEL)}">
         <span class="flex size-8 items-center justify-center rounded-full transition-colors group-hover:bg-stepper group-aria-pressed:bg-navy group-aria-pressed:text-white">${day.getDate()}</span>
-        <span class="mt-[3px] size-1 rounded-full bg-navy group-aria-pressed:invisible"></span>
+        ${dot}
       </button>`
     }
     this.daysTarget.innerHTML = html
@@ -241,6 +254,15 @@ export default class extends Controller {
     }).join("")
   }
 
+  renderTime() {
+    if (this.timeTarget.value !== this.time) this.timeTarget.value = this.time
+    this.timeTarget.setAttribute("aria-invalid", this.timeTooSoon)
+    this.timeNoteTarget.textContent = this.timeTooSoon
+      ? "Bookings close 24 hours before the start time. Please choose a later time or day."
+      : "Any time that suits you, in Rome time. We'll confirm it with you."
+    this.timeNoteTarget.classList.toggle("text-navy", this.timeTooSoon)
+  }
+
   renderSummary() {
     const group = this.mode === "group"
     const size = this.partySize
@@ -252,22 +274,25 @@ export default class extends Controller {
     this.totalLabelTarget.textContent = group ? `Total · ${plural(size, "ticket")}` : `Total · private, ${plural(size, "guest")}`
     this.totalTarget.textContent = money(amount)
     this.submitTotalTarget.textContent = money(amount)
-    this.bookButtonTarget.disabled = !this.departure
+    this.bookButtonTarget.disabled = !this.canBook
 
     if (this.hasBarTotalTarget) {
+      const time = group ? this.departure?.time : this.time && clockTime(this.time)
       this.barTotalTarget.textContent = money(amount)
       this.barDateTarget.textContent = this.date
-        ? [this.date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }), this.departure?.time].filter(Boolean).join(" · ")
+        ? [this.date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }), time].filter(Boolean).join(" · ")
         : "No dates available"
     }
   }
 
   // Hidden inputs carrying the selection, in the shape Bookings::Create takes.
   renderFields() {
-    const fields = { "booking[departure_id]": this.departure?.id ?? "" }
+    let fields
     if (this.mode === "group") {
+      fields = { "booking[departure_id]": this.departure?.id ?? "" }
       this.tickets.forEach(ticket => { if (this.guests[ticket.id] > 0) fields[`booking[tickets][${ticket.id}]`] = this.guests[ticket.id] })
     } else {
+      fields = { "booking[tour_id]": this.options.tour_id, "booking[date]": this.date ? formatDate(this.date) : "", "booking[time]": this.time }
       fields[`booking[tickets][${this.privateTier.ticket_id}]`] = 1
       fields["booking[guests]"] = this.partySize
     }
@@ -279,14 +304,22 @@ export default class extends Controller {
   // Keeps the chosen date and departure valid for the current mode and party size: moves to the next
   // open day if the date no longer has room, and prefers the same start time on the new date.
   ensureSelection() {
-    const days = Object.keys(this.departures).filter(day => this.departures[day].some(departure => this.fits(departure))).sort()
+    const days = this.mode === "group"
+      ? Object.keys(this.departures).filter(day => this.departures[day].some(departure => this.fits(departure))).sort()
+      : this.privateDays
     this.openDays = new Set(days)
+    this.lastDay = days.at(-1)
 
     const key = this.date && formatDate(this.date)
     if (!this.openDays.has(key)) {
       const day = days.find(day => day >= (key ?? formatDate(this.today))) ?? days[0]
       this.date = day ? parseDate(day) : null
       if (this.date) this.month = firstOfMonth(this.date)
+    }
+
+    if (this.mode === "private") {
+      this.departure = null
+      return
     }
 
     const fitting = this.departuresOn(this.date).filter(departure => this.fits(departure))
@@ -336,7 +369,28 @@ export default class extends Controller {
   }
 
   get departures() {
-    return this.options[this.mode].departures
+    return this.options.group.departures
+  }
+
+  // Every day a private tour can be asked for, first to last, built once.
+  get privateDays() {
+    if (!this._privateDays) {
+      const { first_date, last_date } = this.options.private
+      this._privateDays = []
+      for (let day = parseDate(first_date); formatDate(day) <= last_date; day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1)) {
+        this._privateDays.push(formatDate(day))
+      }
+    }
+    return this._privateDays
+  }
+
+  // Too close to now: earliest is the booking cutoff as Rome wall-clock "YYYY-MM-DDTHH:MM", which sorts as text.
+  get timeTooSoon() {
+    return Boolean(this.date && this.time) && `${formatDate(this.date)}T${this.time}` <= this.options.private.earliest
+  }
+
+  get canBook() {
+    return this.mode === "group" ? Boolean(this.departure) : Boolean(this.date && this.time) && !this.timeTooSoon
   }
 
   departuresOn(date) {
@@ -374,6 +428,12 @@ function money(cents) {
 // "From €95 per guest", the price set large.
 function priceHeadline(before, cents, after) {
   return `${before} <span class="font-serif text-[32px] leading-none font-medium text-ink">${money(cents)}</span> ${after}`
+}
+
+// "14:30" => "2:30 PM", as the group start times read.
+function clockTime(time) {
+  const [hours, minutes] = time.split(":").map(Number)
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`
 }
 
 function plural(count, word) {

@@ -1,0 +1,16 @@
+<p><strong>New trip planning request.</strong> Reply to this email, or call or WhatsApp them, to book their free 15-minute call.</p>
+
+<p>
+  Name: <%= @request[:name] %><br>
+  Email: <%= mail_to @request[:email] %><br>
+  Phone / WhatsApp: <%= @request[:phone].presence || "–" %>
+</p>
+
+<p><strong>Dates and length of stay</strong><br><%= @request[:dates] %></p>
+
+<% TripRequest::DETAILS.each do |key, label| %>
+  <% if @request[key].present? %>
+    <p><strong><%= label %></strong></p>
+    <%= simple_format @request[key] %>
+  <% end %>
+<% end %>

@@ -20,6 +20,27 @@ module ContactHelper
     ]
   end
 
+  # Site-wide TravelAgency structured data: the same name, phone, email and city as the footer and the Google
+  # Business Profile. No reviews or ratings (Google ignores a business's own). Add the TripAdvisor, Google profile and
+  # social pages to SAME_AS once their addresses are confirmed.
+  SAME_AS = [].freeze
+
+  def organization_json_ld
+    data = {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      name: "Vatican Tours Inc",
+      url: root_url,
+      logo: "#{root_url.chomp("/")}/icon.png",
+      telephone: CONTACT_PHONE,
+      email: CONTACT_EMAIL,
+      address: { "@type": "PostalAddress", addressLocality: "Rome", addressCountry: "IT" },
+      sameAs: SAME_AS.presence
+    }.compact
+    # to_json escapes <, > and &, so the JSON can't close the script tag.
+    tag.script(data.to_json.html_safe, type: "application/ld+json")
+  end
+
   def contact_icon(name)
     tag.svg(CONTACT_ICONS.fetch(name).html_safe, width: 16, height: 16, viewBox: "0 0 16 16", fill: "none",
             stroke: "currentColor", "stroke-width": 1.1, "aria-hidden": true)

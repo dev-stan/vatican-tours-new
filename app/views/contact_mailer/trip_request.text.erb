@@ -1,0 +1,9 @@
+NEW TRIP PLANNING REQUEST. Reply to this email, or call or WhatsApp them, to book their free 15-minute call.
+
+Name:  <%= @request[:name] %>
+Email: <%= @request[:email] %>
+Phone / WhatsApp: <%= @request[:phone].presence || "–" %>
+Dates and length of stay: <%= @request[:dates] %>
+<% TripRequest::DETAILS.each do |key, label| %>
+<%= label %>: <%= @request[key].presence || "–" %>
+<% end %>

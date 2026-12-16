@@ -39,15 +39,57 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "ul#tours li", PagesController::REGIONS.size - 1 + PagesController::UPCOMING_REGIONS.size
   end
 
-  test "trip planning page pushes visitors to get in touch" do
+  test "the trip planning page lives at one address, with the slash" do
+    assert_equal "/plan-your-trip/", plan_path
+    get "/plan-your-trip"
+    assert_redirected_to "http://www.example.com/plan-your-trip/"
+    assert_response :moved_permanently
+    get "/plan-your-trip?utm_source=newsletter"
+    assert_redirected_to "http://www.example.com/plan-your-trip/?utm_source=newsletter"
+  end
+
+  test "trip planning page: one h1, canonical, breadcrumbs and no rating markup" do
     get plan_path
     assert_response :success
-    assert_select "h1", /Made to Measure/
-    assert_select "a[href='#start']"
-    assert_select "#start form[action=?]", contact_path
-    assert_select "#start a[href^='https://wa.me/']"
-    assert_select "#start a[href^='mailto:']"
-    assert_select "header nav a[href=?]", plan_path, count: 0
+    assert_select "title", "Plan Your Italy Trip | Custom Itineraries by Local Planners | Vatican Tours Inc"
+    assert_select "h1", 1
+    assert_select "h1", "Plan your trip to Italy, tailored for you"
+    assert_select "h1 em", "for you"
+    assert_select "link[rel=canonical][href=?]", plan_url
+    assert_select "meta[name=robots]", 0
+    %w[og:title og:description og:url og:image].each { assert_select "meta[property=?]", _1 }
+    assert_select "nav[aria-label=Breadcrumb] a[href=?]", root_path, "Home"
+    assert_select "script[type='application/ld+json']", text: /BreadcrumbList/
+    assert_select "script[type='application/ld+json']", text: /TravelAgency/
+    assert_no_match(/AggregateRating|"Review"/, response.body)
+    assert_select "img[fetchpriority=high][width][height]:not([loading=lazy])", 1
+  end
+
+  test "trip planning page: buttons are links to the form, WhatsApp and the reviews" do
+    get plan_path
+    assert_select "a[href='#tell-us']", text: "Start planning"
+    %w[Book\ my\ free\ call Choose\ day-by-day Choose\ full\ planning].each { assert_select "a[href='#tell-us']", text: /#{_1}/ }
+    assert_select "a[href='https://wa.me/393344386561'][data-analytics-event-param=whatsapp_click]", 2
+    assert_select "a[href='#reviews']", 2
+    assert_select "section#reviews h2", "What travellers say"
+    assert_select "a[href=?] h3", region_path("day-trips-from-rome"), "Day trips"
+    assert_select "h2", "Planning FAQ"
+    assert_select "h3", "What if I cancel?"
+  end
+
+  test "trip planning form has a label for every field" do
+    get plan_path
+    assert_select "section#tell-us h2", "Tell us about your trip"
+    assert_select "#tell-us form[action=?]", trip_requests_path
+    css_select("#tell-us form input:not([type=hidden]):not([type=submit]), #tell-us form textarea").each do |field|
+      assert_select "#tell-us label[for=?]", field["id"]
+    end
+  end
+
+  test "Plan your trip is in the header and the footer" do
+    get root_path
+    assert_select "header nav a[href=?]", plan_path, "Plan your trip"
+    assert_select "footer a[href=?]", plan_path, "Plan your trip"
   end
 
   test "about and privacy pages render" do

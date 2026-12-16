@@ -282,8 +282,13 @@ class PagesController < ApplicationController
   def privacy
   end
 
+  # One address for the page, /plan-your-trip/: without the slash it redirects there for good. (The router drops a
+  # trailing slash from request.path, so look at the path as sent.) Query strings such as utm_ tags are kept; the
+  # canonical tag covers them.
   def plan
-    @region_count = REGIONS.excluding("All Regions").size
-    @contact_message = ContactMessage.new
+    path, query = request.original_fullpath.split("?", 2)
+    return redirect_to [ plan_path, query ].compact.join("?"), status: :moved_permanently unless path == plan_path
+
+    @trip_request = TripRequest.new
   end
 end
