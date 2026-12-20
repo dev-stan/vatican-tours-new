@@ -1,5 +1,8 @@
 # Newsletter articles. body is HTML for the ActionText rich text; images live in app/assets/images/tours.
+# status defaults to published; draft keeps a story off the site (e.g. once it has moved to the blog).
 - slug: venetian-lagoon-wineries
+  # Moved to /blog/venetian-lagoon-wineries; its old address 301s there (config/routes.rb).
+  status: draft
   title: The Wineries of the Venetian Lagoon
   published_at: 2026-11-07 09:00
   excerpt: Golden Dorona grapes behind medieval walls, vines rooted in salty sand, and a glass of wine poured a short walk from where it grew.

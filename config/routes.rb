@@ -22,6 +22,18 @@ Rails.application.routes.draw do
   get "sitemap.xml" => "sitemaps#show", as: :sitemap, defaults: { format: :xml }
   resource :contact, only: %i[show create]
 
+  # Newsletter stories since moved to the blog: their old address 301s to the new one, so links in sent emails and
+  # search rankings carry over. Before the newsletter routes, so these win. Old slug => blog slug.
+  {
+    "venetian-lagoon-wineries" => "venetian-lagoon-wineries",
+    "music-of-st-peters-basilica" => "music-of-st-peters-basilica",
+    "eremito-vacation-for-the-soul-umbria" => "eremito-vacation-for-the-soul-umbria",
+    "baia-roman-resort-you-visit-in-a-wetsuit" => "baia-roman-resort-you-visit-in-a-wetsuit",
+    "gardens-fit-for-popes-and-cardinals" => "papal-gardens-day-trips-from-rome",
+    "best-masserie-in-puglia" => "best-masserie-in-puglia"
+  }.each do |old_slug, slug|
+    get "newsletter/#{old_slug}", to: redirect("/blog/#{slug}", status: 301)
+  end
   # The travel newsletter: /newsletter and /newsletter/<slug>.
   resources :newsletter_articles, path: "newsletter", only: %i[index show], param: :slug
   # The current email newsletter edition, as sent through Elastic Email, for previewing in a browser.

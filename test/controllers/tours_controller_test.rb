@@ -26,7 +26,8 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     assert_equal tours(:ancient_rome).id, options["tour_id"]
     assert_equal [ "2026-12-16", "2027-12-15", "2026-12-16T15:30" ], options["private"].values_at("first_date", "last_date", "earliest")
     assert_nil options["private"]["departures"]
-    assert_select "label[for=booking-time]", "Choose your starting time"
+    assert_select "#time-label", "Choose your starting time"
+    assert_select "button[aria-controls=booking-times][aria-haspopup=listbox]"
   end
 
   test "tour page shows the tour's own content" do

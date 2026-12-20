@@ -13,6 +13,18 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_select "header nav a[aria-current=page][href=?]", newsletter_articles_path
   end
 
+  test "a story moved to the blog redirects there for good" do
+    get "/newsletter/venetian-lagoon-wineries"
+    assert_redirected_to "/blog/venetian-lagoon-wineries"
+    assert_response :moved_permanently
+  end
+
+  test "a story moved to the blog under a new name redirects to that name" do
+    get "/newsletter/gardens-fit-for-popes-and-cardinals"
+    assert_redirected_to "/blog/papal-gardens-day-trips-from-rome"
+    assert_response :moved_permanently
+  end
+
   test "an article shows its story and promotes its tour" do
     get newsletter_article_path(newsletter_articles(:lagoon_wineries))
     assert_response :success

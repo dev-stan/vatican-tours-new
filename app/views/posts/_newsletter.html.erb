@@ -1,7 +1,8 @@
 <%# locals: (heading:, text:) -%>
 <%# The newsletter sign-up under a blog post, with the post's own heading and text. Works like the footer's. %>
 <section class="mt-6 rounded-[18px] border border-line bg-white px-6 py-8 md:px-10" aria-labelledby="post-newsletter-heading" data-controller="newsletter">
-  <h2 id="post-newsletter-heading" class="font-serif text-[clamp(22px,2.4vw,26px)] leading-[1.2] font-medium text-balance"><%= heading %></h2>
+  <%# h3: a sign-up box, not a section of the story %>
+  <h3 id="post-newsletter-heading" class="font-serif text-[clamp(22px,2.4vw,26px)] leading-[1.2] font-medium text-balance"><%= heading %></h3>
   <p class="mt-2 text-base leading-[1.6] text-pretty text-muted" data-newsletter-target="note"><%= text %></p>
   <form class="mt-5" data-newsletter-target="form" data-action="newsletter#subscribe">
     <label for="post-newsletter-email" class="text-[13px] font-semibold">Email address</label>

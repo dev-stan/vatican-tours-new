@@ -48,6 +48,18 @@ class BlogPostsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#cta-heading", count: 0
   end
 
+  test "a post's story keeps its comparison tables" do
+    post = blog_posts(:papal_tickets)
+    post.update!(body: %(<div class="table-scroll"><table><thead><tr><th scope="col">Tour</th></tr></thead>) +
+                       %(<tbody><tr><td>Pompeii + Oplontis</td></tr></tbody></table></div>))
+    get blog_post_path(post)
+
+    assert_select ".article-body .table-scroll table" do
+      assert_select "th[scope=col]", "Tour"
+      assert_select "tbody td", "Pompeii + Oplontis"
+    end
+  end
+
   test "a post's topics, FAQs, call to action, newsletter box and footnote" do
     post = blog_posts(:papal_tickets)
     post.update!(topics: "Papal audience, Planning ahead", hero_image_caption: "St. Peter's Square.",
@@ -77,6 +89,37 @@ class BlogPostsControllerTest < ActionDispatch::IntegrationTest
 
     get blog_post_path(blog_posts(:papal_tickets))
     assert_select "p", text: /Want the bigger picture/, count: 0
+  end
+
+  test "a post's byline, share card and structured data" do
+    post = blog_posts(:papal_tickets)
+    post.update!(author_name: "Bianca Foscari", author_role: "a licensed guide in Venice",
+                 meta_title: "Papal tickets | Vatican Tours Inc", cta_heading: "Let us help")
+    get blog_post_path(post)
+
+    assert_select "header p", /By Bianca Foscari, a licensed guide in Venice/
+    assert_select "header p time[datetime]"
+    assert_select "h1", count: 1
+    # The boxes after the story aren't sections of it
+    assert_select "h3#cta-heading", "Let us help"
+    assert_select "h3#post-newsletter-heading"
+    assert_select "meta[property='og:title'][content=?]", "Papal tickets | Vatican Tours Inc"
+    assert_select "meta[property='og:url'][content=?]", blog_post_url(post)
+    assert_select "meta[name='twitter:card']"
+
+    data = JSON.parse(css_select("script[type='application/ld+json']").first.text)
+    article = data.find { _1["@type"] == "BlogPosting" }
+    assert_equal({ "@type" => "Person", "name" => "Bianca Foscari", "description" => "a licensed guide in Venice" }, article["author"])
+    crumbs = data.find { _1["@type"] == "BreadcrumbList" }["itemListElement"]
+    assert_equal [ "Home", "Blog", "Vatican City", post.title ], crumbs.map { _1["name"] }
+    assert_equal blog_posts_url(region: "vatican-city"), crumbs[2]["item"]
+  end
+
+  test "a post without an author is by the company" do
+    get blog_post_path(blog_posts(:papal_tickets))
+    assert_select "header p", text: /By /, count: 0
+    article = JSON.parse(css_select("script[type='application/ld+json']").first.text).find { _1["@type"] == "BlogPosting" }
+    assert_equal "Organization", article.dig("author", "@type")
   end
 
   test "future posts are not found" do

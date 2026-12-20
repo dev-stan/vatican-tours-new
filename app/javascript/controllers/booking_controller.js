@@ -3,6 +3,11 @@ import { Controller } from "@hotwired/stimulus"
 const DAY_LABEL = { weekday: "long", month: "long", day: "numeric", year: "numeric" }
 // Group departures with this many seats or fewer say how many are left.
 const FEW_LEFT = 4
+// The private tour's start times on offer: every quarter hour from 7 AM to 7 PM, Rome time.
+const PRIVATE_TIMES = Array.from({ length: 49 }, (_, i) => {
+  const minutes = 7 * 60 + i * 15
+  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`
+})
 const CLOCK_ICON = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4v4.3l2.6 1.6"/></svg>`
 
 // Tour page booking card: group/private toggle (for tours selling both), guest steppers, a calendar (opened from the
@@ -15,7 +20,7 @@ export default class extends Controller {
   static targets = [
     "card", "mode", "fromPrice", "count", "step", "note",
     "dateToggle", "calendar", "month", "prev", "next", "days", "dateLabel", "slotsField", "slots",
-    "timeField", "time", "timeNote", "total", "totalLabel",
+    "timeField", "time", "timeToggle", "timeLabel", "timeList", "timeNote", "total", "totalLabel",
     "bookButton", "details", "form", "fields", "name", "submitTotal",
     "bar", "barTotal", "barDate"
   ]
@@ -33,6 +38,7 @@ export default class extends Controller {
     // The private tour's starting time, "HH:MM"; the field keeps it when Turbo restores the page from cache.
     this.time = this.hasTimeTarget ? this.timeTarget.value : ""
     this.calendarOpen = false
+    this.timesOpen = false
 
     // A page restored from Turbo's cache may still have the form open, or busy from the last submit.
     this.collapseDetails()
@@ -127,9 +133,42 @@ export default class extends Controller {
     this.render()
   }
 
+  toggleTimes() {
+    this.timesOpen = !this.timesOpen
+    this.renderTime()
+    if (!this.timesOpen) return
+    const option = this.timeListTarget.querySelector("[aria-selected=true]:not(:disabled)") ?? this.timeListTarget.querySelector("button:not(:disabled)")
+    option?.scrollIntoView({ block: "center" })
+    option?.focus({ preventScroll: true })
+  }
+
+  // Clicks inside the time field open, pick or toggle; any other click, or Escape, closes the dropdown.
+  closeTimes(event) {
+    if (!this.timesOpen) return
+    if (event.type === "click" && event.target.isConnected && this.timeFieldTarget.contains(event.target)) return
+    const hadFocus = this.timeListTarget.contains(document.activeElement)
+    this.timesOpen = false
+    this.renderTime()
+    if (hadFocus) this.timeToggleTarget.focus()
+  }
+
+  // Arrow keys move through the grid of times, three to a row.
+  navigateTimes(event) {
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[event.key]
+    if (!step) return
+    event.preventDefault()
+    const options = [...this.timeListTarget.querySelectorAll("button")]
+    let index = options.indexOf(document.activeElement)
+    do index += step
+    while (options[index]?.disabled)
+    options[index]?.focus()
+  }
+
   selectTime(event) {
-    this.time = event.currentTarget.value
+    this.time = event.currentTarget.dataset.time
+    this.timesOpen = false
     this.render()
+    this.timeToggleTarget.focus()
   }
 
   book() {
@@ -256,7 +295,19 @@ export default class extends Controller {
 
   renderTime() {
     if (this.timeTarget.value !== this.time) this.timeTarget.value = this.time
-    this.timeTarget.setAttribute("aria-invalid", this.timeTooSoon)
+    this.timeLabelTarget.textContent = this.time ? clockTime(this.time) : "Select a time"
+    this.timeLabelTarget.classList.toggle("text-muted", !this.time)
+    this.timeToggleTarget.setAttribute("aria-invalid", this.timeTooSoon)
+    this.timeToggleTarget.setAttribute("aria-expanded", this.timesOpen)
+    this.timeListTarget.hidden = !this.timesOpen
+
+    const day = this.date && formatDate(this.date)
+    this.timeListTarget.innerHTML = PRIVATE_TIMES.map(time => {
+      const tooSoon = Boolean(day) && `${day}T${time}` <= this.options.private.earliest
+      return `<button type="button" role="option" aria-selected="${time === this.time}" data-time="${time}"
+        class="h-10 cursor-pointer rounded-[8px] text-[14px] transition-colors hover:bg-stepper aria-selected:bg-navy aria-selected:text-white disabled:cursor-default disabled:text-faint disabled:hover:bg-transparent"
+        data-action="booking#selectTime" ${tooSoon ? "disabled" : ""}>${clockTime(time)}</button>`
+    }).join("")
     this.timeNoteTarget.textContent = this.timeTooSoon
       ? "Bookings close 24 hours before the start time. Please choose a later time or day."
       : "Any time that suits you, in Rome time. We'll confirm it with you."

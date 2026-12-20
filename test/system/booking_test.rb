@@ -63,8 +63,9 @@ class BookingTest < ApplicationSystemTestCase
     click_on "Next month" if date.month != Date.current.month
     find("button[data-date='#{date.iso8601}']").click
 
-    time = find_field("Choose your starting time")
-    execute_script("arguments[0].value = '14:30'; arguments[0].dispatchEvent(new Event('input', { bubbles: true }))", time)
+    find("[data-booking-target=timeToggle]").click
+    within("#booking-times") { find("[role=option]", text: "2:30 PM").click }
+    assert_no_selector "#booking-times"
     fill_in_details
 
     assert_enqueued_emails 2 do

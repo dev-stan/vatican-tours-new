@@ -1,6 +1,7 @@
 lagoon_wineries:
   title: The Wineries of the Venetian Lagoon
-  slug: venetian-lagoon-wineries
+  # Not venetian-lagoon-wineries: that address now redirects to the blog.
+  slug: lagoon-wineries-story
   excerpt: Golden grapes behind medieval walls.
   status: published
   published_at: <%= 2.days.ago.to_fs(:db) %>

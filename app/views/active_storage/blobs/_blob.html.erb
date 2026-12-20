@@ -1,4 +1,6 @@
-<figure class="attachment attachment--<%= blob.representable? ? "preview" : "file" %> attachment--<%= blob.filename.extension %>">
+<%# A photo much narrower than the story's column (under 400px) is shown at its own size, not stretched soft %>
+<% small = blob.representable? && blob.metadata["width"].to_i.between?(1, 399) && !local_assigns[:in_gallery] %>
+<figure class="attachment attachment--<%= blob.representable? ? "preview" : "file" %> attachment--<%= blob.filename.extension %><%= " attachment--small" if small %>">
   <% if blob.representable? %>
     <% limit = local_assigns[:in_gallery] ? [ 800, 800 ] : [ 1024, 768 ] %>
     <%# Its size once scaled to fit `limit`, when the image has been analyzed, so the page doesn't jump as it loads %>
@@ -6,6 +8,18 @@
     <% if width && height %>
       <% scale = [ limit[0].fdiv(width), limit[1].fdiv(height), 1 ].min %>
       <% size = { width: (width * scale).round, height: (height * scale).round } %>
+      <%# Also a smaller copy for phones and a double-size one for sharp screens, each no bigger than the original.
+          A story's column is at most 760px wide. %>
+      <% unless local_assigns[:in_gallery] %>
+        <% copies = [ 0.625, 1, 2 ].to_h do |factor|
+             box = limit.map { (_1 * factor).round }
+             [ (width * [ box[0].fdiv(width), box[1].fdiv(height), 1 ].min).round, box ]
+           end %>
+        <% if copies.size > 1 %>
+          <% size[:srcset] = copies.map { |w, box| "#{main_app.polymorphic_path(blob.representation(resize_to_limit: box))} #{w}w" }.join(", ") %>
+          <% size[:sizes] = "(min-width: 840px) 760px, 100vw" %>
+        <% end %>
+      <% end %>
     <% end %>
     <%# main_app: this partial also renders inside Avo's isolated engine, whose routes lack ActiveStorage's resolvers.
         Alt text lives in the blob's metadata ("alt"), set when the photo was added, so editing the story keeps it. %>

@@ -78,14 +78,25 @@
       <div class="mt-2 space-y-2" role="group" aria-labelledby="times-label" data-booking-target="slots"></div>
     </div>
 
-    <%# Private tours have no set start times: the guest asks for their own %>
+    <%# Private tours have no set start times: the guest asks for their own, from a dropdown of quarter hours %>
     <div data-booking-target="timeField" hidden>
-      <label for="booking-time" class="mt-5 block text-sm font-semibold">Choose your starting time</label>
-      <div class="relative mt-2">
-        <input type="time" id="booking-time" step="900" aria-describedby="booking-time-note"
-               class="h-12 w-full cursor-pointer rounded-[10px] border border-line bg-white pr-4 pl-11 text-[15px] outline-none transition-colors hover:border-ink/40 focus:border-ink/60"
-               data-booking-target="time" data-action="input->booking#selectTime change->booking#selectTime">
-        <svg class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4v4.3l2.6 1.6"/></svg>
+      <p id="time-label" class="mt-5 text-sm font-semibold">Choose your starting time</p>
+      <div class="relative mt-2" data-action="click@window->booking#closeTimes keydown.esc@window->booking#closeTimes">
+        <input type="hidden" data-booking-target="time">
+        <button type="button" class="flex h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-line bg-white px-4 text-left text-[15px] transition-colors hover:border-ink/40 aria-expanded:border-ink/60 aria-invalid:border-navy"
+                aria-haspopup="listbox" aria-expanded="false" aria-controls="booking-times"
+                aria-labelledby="time-label time-value" aria-describedby="booking-time-note"
+                data-booking-target="timeToggle" data-action="booking#toggleTimes">
+          <span class="flex items-center gap-3">
+            <svg class="shrink-0 text-muted" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4v4.3l2.6 1.6"/></svg>
+            <span id="time-value" data-booking-target="timeLabel"></span>
+          </span>
+          <svg class="shrink-0 text-muted transition-transform [[aria-expanded=false]>&]:rotate-180" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5l5-5 5 5"/></svg>
+        </button>
+
+        <div id="booking-times" role="listbox" aria-labelledby="time-label" hidden
+             class="absolute top-[calc(100%+8px)] right-0 left-0 z-20 grid max-h-[264px] grid-cols-3 gap-1 overflow-y-auto overscroll-contain rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgba(0,0,0,.12)]"
+             data-booking-target="timeList" data-action="keydown->booking#navigateTimes"></div>
       </div>
       <p id="booking-time-note" class="mt-2 text-[13px] text-muted" aria-live="polite" data-booking-target="timeNote"></p>
     </div>

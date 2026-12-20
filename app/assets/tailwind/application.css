@@ -53,12 +53,35 @@
   & .attachment__caption { @apply mt-3 block text-center text-sm text-muted; }
   & .attachment__name, & .attachment__size { @apply hidden; }
 
+  /* A small photo (the partial marks those under 400px) at its own size, its caption wrapping to the photo's width */
+  & figure.attachment--small { @apply table w-px; }
+  & figure.attachment--small img { @apply w-auto max-w-none; }
+
+  /* A facts box, e.g. dates, hours and prices: <table class="facts"> with a <th scope="row"> heading each row */
+  & table.facts { @apply w-full border-collapse overflow-hidden rounded-[12px] bg-white text-[15px] leading-[1.55] shadow-[0_1px_3px_rgb(0_0_0/0.08)]; }
+  & table.facts tr + tr { @apply border-t border-line; }
+  & table.facts th { @apply w-1/3 px-4 py-3 text-left align-top font-semibold text-ink; }
+  & table.facts td { @apply px-4 py-3 align-top; }
+
+  /* A table of contents: <div class="toc"><strong>In this article</strong><ol> of jump links </ol></div> */
+  & .toc { @apply rounded-[12px] border border-line bg-white px-6 py-5 text-[15px] md:px-7; }
+  & .toc > strong { @apply block text-[12px] font-semibold tracking-[.16em] text-navy uppercase; }
+  & .toc ol { @apply mt-3 gap-x-10 marker:text-navy sm:columns-2; }
+  & .toc li { @apply break-inside-avoid; }
+  & .toc a { @apply no-underline hover:text-navy hover:underline; }
+
   /* Several images dropped into the editor at once: a grid of square photos without captions (2 across, 3 when there are 3) */
   & .attachment-gallery { @apply my-10 grid grid-cols-2 gap-3 md:gap-4; }
   & .attachment-gallery--3 { @apply md:grid-cols-3; }
   & .attachment-gallery figure.attachment { @apply my-0; }
   & .attachment-gallery figure.attachment img { @apply aspect-square rounded-[12px] object-cover; }
   & .attachment-gallery .attachment__caption { @apply hidden; }
+
+  /* A comparison table, in <div class="table-scroll"> so it scrolls sideways on phones rather than squashing */
+  & .table-scroll { @apply my-8 overflow-x-auto; }
+  & table { @apply w-full min-w-[520px] border-collapse text-left text-[15px] leading-[1.5]; }
+  & th { @apply border-b-2 border-navy px-4 py-3 align-bottom text-[14px] font-semibold text-navy; }
+  & td { @apply border-b border-line px-4 py-3.5 align-top; }
 }
 
 /* The blog post layout: a larger opening paragraph, and captions under photos set small, italic and flush left. */
@@ -66,6 +89,30 @@
   & .trix-content > div:first-child { @apply text-[20px] leading-[1.6] text-ink; }
   & figure.attachment img { @apply rounded-[12px]; }
   & .attachment__caption { @apply mt-2 text-left text-[13px] italic; }
+
+  /* Photos side by side (an attachment gallery) keep a landscape shape, with one caption for the pair after them:
+     <div class="gallery-caption"> */
+  & .attachment-gallery figure.attachment img { @apply aspect-[3/2]; }
+  & .attachment-gallery:has(+ .gallery-caption) { @apply mb-0; }
+  & .trix-content > .gallery-caption { @apply mt-2 text-[13px] text-muted italic; }
+
+  /* A grey italic line under a heading, e.g. a composer's dates: <div class="note"> */
+  & .trix-content > .note { @apply mt-2 text-[15px] text-muted italic; }
+
+  /* A numbered list of places, e.g. six hotels. Each opens with a label above a rule, "1 of 6 · Spa · Beach club":
+     <div class="kicker">, then its <h3> set as large as a section heading, and closes with <div class="best-for">. */
+  & .trix-content > .kicker { @apply mt-14 border-t border-line pt-10 text-[12px] font-semibold tracking-[.16em] text-navy uppercase; }
+  & .trix-content > .kicker + h3 { @apply mt-2 font-serif text-[clamp(26px,3vw,32px)] leading-[1.15] font-medium; }
+  & .trix-content > .best-for { @apply rounded-[8px] border border-line bg-white px-5 py-3.5 text-[15px] leading-[1.55]; }
+
+  /* "Recommended listening": <blockquote class="listening"> with an album cover (an attached 192px image) first.
+     The cover sits left at 96px and the text wraps around it on narrow screens. */
+  & blockquote.listening {
+    @apply flow-root rounded-r-[6px] border-l-[3px] border-navy bg-white py-4 pr-5 pl-5 font-sans text-[16px] leading-[1.6] text-ink/85 not-italic shadow-[0_1px_3px_rgb(0_0_0/0.08)];
+  }
+  & blockquote.listening figure.attachment { @apply float-left my-0 mr-4 mb-1 size-24; }
+  & blockquote.listening figure.attachment img { @apply size-24 rounded-[4px] object-cover; }
+  & blockquote.listening .attachment__caption { @apply hidden; }
 }
 
 .no-scrollbar {

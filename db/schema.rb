@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_130200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_150000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -72,6 +72,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_130200) do
     t.text "newsletter_text"
     t.text "footnote"
     t.string "hero_image_alt"
+    t.string "author_name"
+    t.string "author_role"
+    t.text "inspired_by"
     t.index ["region"], name: "index_blog_posts_on_region"
     t.index ["slug"], name: "index_blog_posts_on_slug", unique: true
     t.index ["status", "published_at"], name: "index_blog_posts_on_status_and_published_at"

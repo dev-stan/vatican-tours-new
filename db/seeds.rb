@@ -133,7 +133,7 @@ YAML.load_file(Rails.root.join("db/seeds/newsletter_articles.yml")).each do |dat
     **data.slice("title", "excerpt", "body").symbolize_keys,
     published_at: Time.zone.parse(data["published_at"].to_s),
     tour: data["tour"] && Tour.find_by!(slug: data["tour"]),
-    status: "published"
+    status: data.fetch("status", "published")
   )
 
   %w[hero_image promo_image].each do |name|
