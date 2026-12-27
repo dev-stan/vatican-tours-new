@@ -6,6 +6,8 @@ class BlogPost < ApplicationRecord
 
   # Tour pages that list this post under "Further reading".
   has_many :planning_articles, as: :article, dependent: :destroy
+  # Its places in newsletter issues.
+  has_many :newsletter_issue_stories, dependent: :destroy
 
   belongs_to :travel_tip, optional: true
 

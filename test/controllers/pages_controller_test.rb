@@ -106,7 +106,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     [ root_path, about_path, privacy_path, contact_path, tour_path(tours(:ancient_rome)) ].each do |path|
       get path
       assert_select "header nav a[href=?]", travel_tips_path
-      assert_select "header nav a[href=?]", newsletter_articles_path
+      assert_select "header nav a[href=?]", newsletter_path
       assert_select "header nav a[href=?]", blog_posts_path
       assert_select "footer a[href=?]", travel_tips_path
       assert_select "footer a[href=?]", blog_posts_path
@@ -116,6 +116,9 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_select "footer a[href=?]", about_path
       assert_select "footer a[href=?]", contact_path
       assert_select "footer a[href=?]", privacy_path
+      assert_select "footer input#newsletter-first-name[required]"
+      assert_select "footer input#newsletter-country[type=text][required]"
+      assert_select "footer input#newsletter-email[type=email][required]"
     end
   end
 

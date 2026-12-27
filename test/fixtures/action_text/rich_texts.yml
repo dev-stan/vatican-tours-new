@@ -1,8 +1,3 @@
-lagoon_wineries_body:
-  record: lagoon_wineries (NewsletterArticle)
-  name: body
-  body: <h2>The golden grape</h2><div>Vines have grown in the lagoon since the Middle Ages.</div>
-
 meet_the_pope_body:
   record: meet_the_pope (TravelTip)
   name: body

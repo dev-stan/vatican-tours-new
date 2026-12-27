@@ -1,5 +1,5 @@
 <%# locals: (posts:, section:, heading:, intro:, cta:, noun: "stories", regional: false, region: nil, columns: 3) -%>
-<%# A section's list page (newsletter, blog, travel tips): breadcrumb, heading, intro and a grid of post cards.
+<%# A section's list page (blog, travel tips): breadcrumb, heading, intro and a grid of post cards.
     `regional: true` puts the region pages' bar above the grid, filtering it by ?region= (`region` is the one picked,
     the controller's job); `columns: 4` makes a denser grid of smaller cards. `noun` names the posts, e.g. "guides". %>
 <% index_path = ->(region = nil) { polymorphic_path(posts.model, region: region&.parameterize) } %>

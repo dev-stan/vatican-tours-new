@@ -19,8 +19,8 @@ class AdminTest < ActionDispatch::IntegrationTest
   end
 
   test "every resource lists, shows and edits" do
-    records = [ bookings(:confirmed), departures(:group_open), tours(:ancient_rome), ticket_types(:adult), newsletter_articles(:lagoon_wineries),
-                blog_posts(:papal_tickets), travel_tips(:meet_the_pope), promoted_tours(:guide_main) ]
+    records = [ bookings(:confirmed), departures(:group_open), tours(:ancient_rome), ticket_types(:adult), newsletter_issues(:january),
+                blog_posts(:papal_tickets), travel_tips(:meet_the_pope), promoted_tours(:guide_main), newsletter_issue_stories(:featured) ]
     records << tours(:ancient_rome).highlights.create!(title: "Palatine Hill")
     records << tours(:ancient_rome).inclusions.create!(label: "Licensed guide")
     records << tours(:ancient_rome).tour_facts.create!(label: "Bring ID", body: "Checked at the gate.")
@@ -38,6 +38,9 @@ class AdminTest < ActionDispatch::IntegrationTest
       assert_response :success, "#{base} show"
       get "#{base}/#{record.to_param}/edit", headers: AUTH
       assert_response :success, "#{base} edit"
+      # Avo renders help text as HTML: a stray tag such as <title> hides every field after it.
+      assert_equal 1, response.body.scan(/<title[\s>]/).size, "#{base} edit has a <title> tag outside the head"
+      assert_select ".field-wrapper__help slug, .field-wrapper__help tour", false, "#{base} edit help text holds a placeholder tag"
     end
   end
 

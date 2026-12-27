@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_130000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -141,26 +141,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_150000) do
     t.index ["tour_id", "position"], name: "index_inclusions_on_tour_id_and_position"
   end
 
-  create_table "newsletter_articles", force: :cascade do |t|
-    t.string "title", null: false
-    t.string "slug", null: false
-    t.string "status", default: "draft", null: false
-    t.datetime "published_at"
-    t.text "excerpt"
-    t.integer "tour_id"
+  create_table "newsletter_issue_stories", force: :cascade do |t|
+    t.integer "newsletter_issue_id", null: false
+    t.integer "blog_post_id", null: false
+    t.integer "position", default: 0, null: false
+    t.string "title"
+    t.string "label"
+    t.text "summary"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "meta_title"
-    t.string "meta_description"
-    t.string "promo_url"
-    t.string "promo_title"
-    t.text "promo_text"
-    t.string "promo_button"
-    t.string "hero_image_alt"
-    t.index ["slug"], name: "index_newsletter_articles_on_slug", unique: true
-    t.index ["status", "published_at"], name: "index_newsletter_articles_on_status_and_published_at"
-    t.index ["tour_id"], name: "index_newsletter_articles_on_tour_id"
-    t.check_constraint "status IN ('draft', 'published')", name: "newsletter_articles_status_valid"
+    t.index ["blog_post_id"], name: "index_newsletter_issue_stories_on_blog_post_id"
+    t.index ["newsletter_issue_id"], name: "index_newsletter_issue_stories_on_newsletter_issue_id"
+  end
+
+  create_table "newsletter_issues", force: :cascade do |t|
+    t.integer "number", null: false
+    t.date "month", null: false
+    t.string "status", default: "draft", null: false
+    t.date "featured_until"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["number"], name: "index_newsletter_issues_on_number", unique: true
+    t.check_constraint "status IN ('draft', 'published')", name: "newsletter_issues_status_valid"
   end
 
   create_table "planning_articles", force: :cascade do |t|
@@ -325,7 +327,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_150000) do
   add_foreign_key "departures", "tours"
   add_foreign_key "highlights", "tours"
   add_foreign_key "inclusions", "tours"
-  add_foreign_key "newsletter_articles", "tours", on_delete: :nullify
+  add_foreign_key "newsletter_issue_stories", "blog_posts"
+  add_foreign_key "newsletter_issue_stories", "newsletter_issues"
   add_foreign_key "planning_articles", "tours"
   add_foreign_key "promoted_tours", "tours", on_delete: :cascade
   add_foreign_key "reviews", "tours"

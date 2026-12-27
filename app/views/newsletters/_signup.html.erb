@@ -1,0 +1,35 @@
+<%# locals: (id:, button:) -%>
+<%# The Eye for Italy sign-up: first name and country side by side, then email. `id` prefixes the fields' ids.
+    Works like the footer's: on submit the form is swapped for a thank-you note (newsletter_controller.js). %>
+<% label_class = "text-[13px] font-medium text-ink" %>
+<% input_class = "mt-1.5 h-11 w-full min-w-0 rounded-[12px] border border-line bg-white px-4 text-base text-ink outline-none transition-colors placeholder:text-faint focus:border-ink/60" %>
+
+<div data-controller="newsletter">
+  <form class="mt-5 grid gap-3.5 sm:grid-cols-2" data-newsletter-target="form" data-action="newsletter#subscribe">
+    <div>
+      <label for="<%= id %>-first-name" class="<%= label_class %>">First name</label>
+      <input id="<%= id %>-first-name" type="text" name="first_name" required autocomplete="given-name" placeholder="Your first name" class="<%= input_class %>">
+    </div>
+    <div>
+      <label for="<%= id %>-country" class="<%= label_class %>">Country</label>
+      <input id="<%= id %>-country" type="text" name="country" required autocomplete="country-name" placeholder="Your country" class="<%= input_class %>">
+    </div>
+    <div class="sm:col-span-2">
+      <label for="<%= id %>-email" class="<%= label_class %>">Email address</label>
+      <input id="<%= id %>-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="<%= input_class %>">
+    </div>
+    <button type="submit" class="mt-1.5 h-12 w-full cursor-pointer rounded-full bg-navy px-6 text-base font-medium text-white transition-colors hover:bg-navy-deep sm:col-span-2"><%= button %></button>
+  </form>
+
+  <p class="mt-3 text-[13px] leading-[1.5] text-muted" data-newsletter-target="note">
+    Once a month, no spam. Unsubscribe whenever you like.
+    <%= link_to "Privacy policy", privacy_path, class: "whitespace-nowrap underline underline-offset-2 hover:text-ink" %>
+  </p>
+
+  <p class="mt-6 flex items-center gap-3 font-serif text-xl italic" role="status" data-newsletter-target="done" hidden>
+    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy text-white not-italic" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
+    </span>
+    Grazie! Your first issue is on its way, and we’ll be in touch about your free consultation.
+  </p>
+</div>

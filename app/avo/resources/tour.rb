@@ -27,7 +27,7 @@ class Avo::Resources::Tour < Avo::BaseResource
           help: "Drag the photos (or use the arrows) to change their order, then save. The first is the tour's main image; the photo descriptions below move with their photos."
     field :photo_alts, as: :textarea, hide_on: :index, name: "Photo descriptions",
           help: "Alt text for search engines and screen readers: one line per photo, in the same order as the photos, e.g. Roman mausoleums in the necropolis beneath St. Peter's Basilica."
-    field :slug, as: :text, hide_on: :index, help: "The tour's web address: /tours/<slug>. Changing it breaks old links."
+    field :slug, as: :text, hide_on: :index, help: "The tour's web address: /tours/your-tour-slug. Changing it breaks old links."
     field :region, as: :select, options: PagesController::REGIONS.excluding("All Regions").index_by(&:itself)
     field :duration_minutes, as: :number, name: "Duration (minutes)"
     field :rating, as: :number, step: 0.1, min: 1, max: 5, hide_on: :index, name: "Star rating",
@@ -38,7 +38,7 @@ class Avo::Resources::Tour < Avo::BaseResource
     field :tagline, as: :text, hide_on: :index
     field :finer_details, as: :textarea, hide_on: :index, help: "Shown under \"About this tour\". Leave a blank line between paragraphs."
     field :meta_title, as: :text, hide_on: :index,
-          help: "The title in Google results, up to 60 characters. Leave blank for \"<title> — Vatican Tours Inc\"."
+          help: "The title in Google results, up to 60 characters. Leave blank for \"Tour title — Vatican Tours Inc\"."
     field :meta_description, as: :textarea, hide_on: :index,
           help: "The snippet under it in Google results, up to 155 characters. Leave blank to use the subtitle."
     field :meeting_point, as: :text, hide_on: :index

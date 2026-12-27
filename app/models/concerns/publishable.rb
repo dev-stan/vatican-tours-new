@@ -1,4 +1,4 @@
-# What every post type shares (newsletter articles, blog posts, travel tips): a rich-text story with a hero photo,
+# What every post type shares (blog posts, travel tips): a rich-text story with a hero photo,
 # reached by its slug, that goes live once published and its publish date has come.
 module Publishable
   extend ActiveSupport::Concern

@@ -1,4 +1,4 @@
-# What the newsletter, blog and travel tips admin screens share, so the three stay alike. Include it in the resource,
+# What the blog and travel tips admin screens share, so the two stay alike. Include it in the resource,
 # then call post_fields in #fields and add the section's own fields after it.
 module Avo::PostResource
   def self.included(resource)
@@ -23,7 +23,7 @@ module Avo::PostResource
           help: "Only published posts appear in #{section}."
     field :published_at, as: :date_time, sortable: true, name: "Published",
           help: "Set automatically when first published. A future date keeps the post hidden until then."
-    field :slug, as: :text, hide_on: :index, help: "The post's web address: #{path}/<slug>. Changing it breaks old links."
+    field :slug, as: :text, hide_on: :index, help: "The post's web address: #{path}/your-post-slug. Changing it breaks old links."
     field :excerpt, as: :textarea, hide_on: :index, help: "One or two sentences for the card on the #{path} page."
     field :meta_title, as: :text, hide_on: :index,
           help: "The title in Google results, up to 60 characters. Leave blank to use the title."

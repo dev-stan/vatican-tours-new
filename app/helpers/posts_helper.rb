@@ -1,7 +1,7 @@
-# Shared by the newsletter, blog and travel tips pages.
+# Shared by the blog and travel tips pages.
 module PostsHelper
   SITE_NAME = "Vatican Tours Inc"
-  SECTION_NAMES = { "NewsletterArticle" => "Newsletter", "BlogPost" => "Blog", "TravelTip" => "Travel Advisor" }.freeze
+  SECTION_NAMES = { "BlogPost" => "Blog", "TravelTip" => "Travel Advisor" }.freeze
 
   # The section's name in breadcrumbs, e.g. "Travel Advisor".
   def post_section_name(post) = SECTION_NAMES.fetch(post.class.name)

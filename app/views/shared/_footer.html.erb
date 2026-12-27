@@ -1,7 +1,7 @@
 <% page_links = [
   { label: "Travel Advisor", path: travel_tips_path },
   { label: "Blog", path: blog_posts_path },
-  { label: "Travel Newsletter", path: newsletter_articles_path },
+  { label: "Travel Newsletter", path: newsletter_path },
   { label: "About Us", path: about_path },
   { label: "Contact", path: contact_path },
   { label: "Privacy Policy", path: privacy_path }
@@ -26,11 +26,17 @@
       </div>
 
       <div data-controller="newsletter">
-        <form class="flex flex-col gap-3 sm:flex-row" data-newsletter-target="form" data-action="newsletter#subscribe">
-          <label for="newsletter-email" class="sr-only">Email address</label>
-          <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="Your email address"
-                 class="h-12 w-full min-w-0 rounded-full sm:flex-1 border border-white/25 bg-white/[.06] px-6 text-base text-white placeholder:text-white/50 focus:border-white/70 focus:outline-none">
-          <button type="submit" class="h-12 shrink-0 cursor-pointer rounded-full bg-white px-8 text-base font-medium text-navy transition-colors hover:bg-white/90">Sign Up</button>
+        <% field_class = "h-12 w-full min-w-0 rounded-full border border-white/25 bg-white/[.06] px-6 text-base text-white placeholder:text-white/50 focus:border-white/70 focus:outline-none" %>
+        <form class="grid gap-3 sm:grid-cols-2" data-newsletter-target="form" data-action="newsletter#subscribe">
+          <label for="newsletter-first-name" class="sr-only">First name</label>
+          <input id="newsletter-first-name" type="text" name="first_name" required autocomplete="given-name" placeholder="First name" class="<%= field_class %>">
+          <label for="newsletter-country" class="sr-only">Country</label>
+          <input id="newsletter-country" type="text" name="country" required autocomplete="country-name" placeholder="Country" class="<%= field_class %>">
+          <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="Your email address" class="<%= field_class %> sm:flex-1">
+            <button type="submit" class="h-12 shrink-0 cursor-pointer rounded-full bg-white px-8 text-base font-medium text-navy transition-colors hover:bg-white/90">Sign Up</button>
+          </div>
         </form>
         <p class="mt-2 pl-6 text-[13px] text-white/50" data-newsletter-target="note">No spam. Unsubscribe whenever you like.</p>
         <p class="flex items-center gap-3 font-serif text-xl italic" role="status" data-newsletter-target="done" hidden>

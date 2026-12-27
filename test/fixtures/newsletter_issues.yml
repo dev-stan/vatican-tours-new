@@ -1,0 +1,10 @@
+january:
+  number: 1
+  month: 2027-01-01
+  status: published
+  featured_until: <%= 1.month.from_now.to_date.to_fs(:db) %>
+
+draft_issue:
+  number: 2
+  month: 2027-02-01
+  status: draft

@@ -1,0 +1,19 @@
+featured:
+  newsletter_issue: january
+  blog_post: papal_tickets
+  position: 1
+  label: Vatican · Planning ahead
+  title: Papal audience tickets, made easy
+  summary: How to get a seat in St Peter’s Square.
+
+coming_soon:
+  newsletter_issue: january
+  blog_post: future_post
+  position: 2
+  label: Rome · Day trips
+
+# No title or summary of its own: the card falls back to the post's.
+untitled:
+  newsletter_issue: january
+  blog_post: papal_tickets
+  position: 3

@@ -30,12 +30,15 @@ Rails.application.routes.draw do
     "eremito-vacation-for-the-soul-umbria" => "eremito-vacation-for-the-soul-umbria",
     "baia-roman-resort-you-visit-in-a-wetsuit" => "baia-roman-resort-you-visit-in-a-wetsuit",
     "gardens-fit-for-popes-and-cardinals" => "papal-gardens-day-trips-from-rome",
-    "best-masserie-in-puglia" => "best-masserie-in-puglia"
+    "best-masserie-in-puglia" => "best-masserie-in-puglia",
+    "tenuta-vannulo-best-buffalo-mozzarella" => "tenuta-vannulo-best-buffalo-mozzarella"
   }.each do |old_slug, slug|
     get "newsletter/#{old_slug}", to: redirect("/blog/#{slug}", status: 301)
   end
-  # The travel newsletter: /newsletter and /newsletter/<slug>.
-  resources :newsletter_articles, path: "newsletter", only: %i[index show], param: :slug
+  # Eye for Italy, the monthly newsletter: its current issue, whose stories are blog posts. The other old newsletter
+  # stories were retired, so their addresses lead to the newsletter page.
+  get "newsletter" => "newsletters#show", as: :newsletter
+  get "newsletter/*story", to: redirect("/newsletter", status: 301), format: false
   # The current email newsletter edition, as sent through Elastic Email, for previewing in a browser.
   get "newsletter-preview" => "newsletter_previews#show", as: :newsletter_preview
   # Travel tips guides (header) and the blog (footer), whose posts each support a guide.
