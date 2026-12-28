@@ -4,7 +4,7 @@
 <% content_for :description, page[:meta_description] if page[:meta_description] %>
 <% content_for :head, tag.link(rel: "canonical", href: region_url(page)) %>
 <% content_for :head, tag.meta(name: "robots", content: "noindex") if @grouped %>
-<%# In-page links (#tours, #plan, #reviews) glide rather than jump, unless the visitor prefers reduced motion %>
+<%# In-page links (#tours, #reviews) glide rather than jump, unless the visitor prefers reduced motion %>
 <% content_for :html_class, "motion-safe:scroll-smooth" %>
 
 <% section_class = "mt-20 md:mt-24" %>
@@ -38,7 +38,7 @@
           <%= region_fill(page[:see_all] || "See all %{count} tours", figures) %>
         </a>
         <span class="font-serif text-[15px] text-muted-serif italic">or</span>
-        <a href="#plan" class="rounded-full border border-ink/15 bg-white px-6 py-3 text-[15px] font-semibold transition-colors hover:border-ink/40"><%= page[:plan_label] || "Plan your visit" %></a>
+        <%= link_to plan_path, class: "rounded-full border border-ink/15 bg-white px-6 py-3 text-[15px] font-semibold transition-colors hover:border-ink/40" do %><%= page[:plan_label] || "Plan your visit" %><% end %>
       </div>
     </div>
 

@@ -109,7 +109,7 @@ class RegionsControllerTest < ActionDispatch::IntegrationTest
     get "/day-trips-from-rome"
     assert_response :success
     assert_select "a[href='#tours']", /See all \d+ day trips/
-    assert_select "a[href='#plan']", "Plan your trip"
+    assert_select "a[href='/plan-your-trip/']", "Plan your trip"
   end
 
   test "stats without a figure are left out, and [label](path) copy becomes links" do

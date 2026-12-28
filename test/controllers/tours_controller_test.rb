@@ -46,7 +46,7 @@ class ToursControllerTest < ActionDispatch::IntegrationTest
     assert_select "nav[aria-label=Breadcrumb] li[aria-current=page]", "Ancient Rome Walking Tour"
     assert_select "ul[aria-label='Tour at a glance'] li", /Small group or private/
     assert_select "ul[aria-label='Tour at a glance'] li", "3 hours"
-    assert_select "ul[aria-label='Tour at a glance'] li", "Live guide: English"
+    assert_select "ul[aria-label='Tour at a glance'] li", "Live guide: English | Other languages on request"
     assert_select "ul[aria-label='Tour at a glance'] li", "Entry tickets included"
     assert_select "#details-heading ~ div p", 2
     assert_select "#included-heading ~ ul li", 2

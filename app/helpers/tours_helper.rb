@@ -92,11 +92,6 @@ module ToursHelper
   end
 
   # "English, Spanish, or French"
-  def tour_languages(tour)
-    tour.languages.map { |code| LANGUAGE_NAMES.fetch(code, code) }
-        .to_sentence(two_words_connector: " or ", last_word_connector: ", or ")
-  end
-
   # "The Finer Details" on the tour page, one paragraph per blank-line-separated block.
   def tour_finer_details(tour)
     tour.finer_details.to_s.split(/\n{2,}/).map(&:strip).compact_blank
@@ -112,11 +107,10 @@ module ToursHelper
       elsif kinds.include?("group") then [ "Small group", ("up to #{group_capacity}" if group_capacity) ].compact.join(" · ")
       elsif kinds.include?("private") then "Private tour"
       end
-    languages = tour.languages.map { |code| LANGUAGE_NAMES.fetch(code, code) }.join(" / ")
     entry = tour.inclusions.any? { |item| item.included && item.label.match?(/\b(entry|admission|tickets?)\b/i) && !item.label.match?(/train/i) }
 
     [ format, tour_duration(tour),
-      ("#{tour.tags.include?("self_guided") ? "Languages" : "Live guide"}: #{languages}" if languages.present?),
+      "#{tour.tags.include?("self_guided") ? "Languages" : "Live guide"}: English | Other languages on request",
       ("Entry tickets included" if entry) ].compact
   end
 
